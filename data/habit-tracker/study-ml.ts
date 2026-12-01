@@ -252,6 +252,7 @@ const studyMl = [
   { date: '2026-11-25', count: 1, level: 4 },
   { date: '2026-11-26', count: 1, level: 4 },
   { date: '2026-11-27', count: 1, level: 4 },
+  { date: '2026-11-30', count: 1, level: 4 },
   { date: '2026-12-31', count: 0, level: 0 },
 ];
 
