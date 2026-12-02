@@ -161,6 +161,7 @@ const absWorkout = [
   { date: '2026-11-24', count: 1, level: 4 },
   { date: '2026-11-25', count: 1, level: 4 },
   { date: '2026-11-26', count: 1, level: 4 },
+  { date: '2026-12-01', count: 1, level: 4 },
   { date: '2026-12-31', count: 0, level: 0 },
 ];
 
