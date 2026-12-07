@@ -6,9 +6,15 @@ type HeadPropTypes = {
   title: string;
   description: string;
   imageUrl?: string;
+  noindex?: boolean;
 };
 
-export const Head = ({ title, description, imageUrl }: HeadPropTypes) => {
+export const Head = ({
+  title,
+  description,
+  imageUrl,
+  noindex,
+}: HeadPropTypes) => {
   const canonicalURL = useCanonicalURL();
 
   return (
@@ -23,7 +29,10 @@ export const Head = ({ title, description, imageUrl }: HeadPropTypes) => {
       <link rel="canonical" href={canonicalURL} />
       <link rel="icon" href="/favicon.ico" />
 
-      <meta name="robots" content="index,follow" />
+      <meta
+        name="robots"
+        content={noindex ? 'noindex,follow' : 'index,follow'}
+      />
       <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
       <meta name="HandheldFriendly" content="True" />
       <meta name="description" content={description} />
