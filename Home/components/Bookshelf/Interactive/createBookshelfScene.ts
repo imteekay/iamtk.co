@@ -17,7 +17,6 @@ import { bookArtwork } from './bookArtwork';
 import type { Book } from 'data/bookshelf/sampleBooks';
 
 const viewHeight = 3.9;
-const summaryBreakpoint = 560;
 const spineFacing = Math.PI / 2;
 const cameraSlope = 0.19;
 const frontOfShelf = 0.86;
@@ -170,7 +169,6 @@ export function createBookshelfScene(
   let targetPan = 0;
   let panLimit = 0;
   let viewWidth = 0;
-  let selectionX = 0;
   let frame: number | null = null;
   let lastFrame = 0;
   let drag: {
@@ -213,7 +211,7 @@ export function createBookshelfScene(
       const present = smoothstep(volume.progress, 0.42, 1);
       const forward = lerp(z + 1.78 * pull, 3.05, present);
       group.position.set(
-        lerp(x, pan + selectionX, present),
+        lerp(x, pan, present),
         lerp(height / 2 + 0.09 * pull, 1.23 + forward * cameraSlope, present),
         forward + volume.nudge * 0.23 * (1 - pull),
       );
@@ -241,7 +239,6 @@ export function createBookshelfScene(
     viewWidth = (width / height) * viewHeight;
     panLimit = Math.max(0, (shelfWidth + 0.64 - viewWidth) / 2);
     targetPan = clamp(targetPan, -panLimit, panLimit);
-    selectionX = width >= summaryBreakpoint ? -viewWidth * 0.22 : 0;
     camera.left = -viewWidth / 2;
     camera.right = viewWidth / 2;
     camera.top = viewHeight / 2;

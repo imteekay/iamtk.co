@@ -9,11 +9,6 @@ const BookshelfScene = dynamic(() => import('./BookshelfScene'), {
   ssr: false,
 });
 
-const Stage = styled.div`
-  position: relative;
-  container-type: inline-size;
-`;
-
 const View = styled.div`
   position: relative;
   height: clamp(280px, 51vw, 350px);
@@ -84,32 +79,12 @@ const Detail = styled.aside`
   border: 1px solid var(--color-border-default);
   border-radius: 6px;
   background: var(--color-canvas-default);
-
-  /* Match the renderer's side-by-side breakpoint (the view has a 1px border). */
-  @container (min-width: 562px) {
-    &[data-overlay='true'] {
-      position: absolute;
-      inset: 1rem 1rem 1rem auto;
-      width: 41%;
-      margin: auto 0;
-      align-content: center;
-      height: fit-content;
-      max-height: calc(100% - 2rem);
-      overflow: auto;
-    }
-  }
-`;
-
-const Eyebrow = styled.p`
-  margin: 0 0 0.4rem;
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
 `;
 
 const Title = styled.h2`
   margin: 0;
-  font: normal 1.65rem/1.1 Georgia, serif;
+  font-size: 1.2rem;
+  line-height: 1.3;
 `;
 
 const Author = styled.p`
@@ -119,7 +94,6 @@ const Author = styled.p`
 
 const Synopsis = styled.p`
   margin: 0 0 0.8rem;
-  font: 1rem/1.45 Georgia, serif;
 `;
 
 const Button = styled.button`
@@ -144,21 +118,13 @@ const Button = styled.button`
   }
 `;
 
-const BookIndex = styled.details`
-  summary {
-    width: fit-content;
-    font-size: 0.85rem;
-    cursor: pointer;
-  }
-
-  ul {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-    gap: 0.5rem;
-    list-style: none;
-    margin: 0.75rem 0 0;
-    padding: 0;
-  }
+const BookIndex = styled.ul`
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 
   ${Button} {
     width: 100%;
@@ -173,14 +139,13 @@ export function Bookshelf() {
     'loading',
   );
   const book = selected === null ? null : sampleBooks[selected];
-  const ready = status === 'ready';
   const unavailable = status === 'unavailable';
 
   function returnBook(section: HTMLElement | null) {
     if (selected === null) return;
     const target =
       section?.querySelector<HTMLButtonElement>(
-        'details[open] [aria-pressed="true"]',
+        'button[aria-pressed="true"]',
       ) ?? section?.querySelector<HTMLCanvasElement>('canvas');
     target?.focus({ preventScroll: true });
     setSelected(null);
@@ -196,8 +161,27 @@ export function Bookshelf() {
         }
       }}
     >
-      <Stage>
-        {!unavailable && (
+      {unavailable ? (
+        <>
+          <Hint>
+            The 3D shelf is unavailable. Choose a book to read its summary.
+          </Hint>
+          <BookIndex aria-label="Books">
+            {sampleBooks.map((entry, index) => (
+              <li key={entry.id}>
+                <Button
+                  type="button"
+                  aria-pressed={selected === index}
+                  onClick={() => setSelected(selected === index ? null : index)}
+                >
+                  {entry.title}
+                </Button>
+              </li>
+            ))}
+          </BookIndex>
+        </>
+      ) : (
+        <>
           <View>
             <BookshelfScene
               books={sampleBooks}
@@ -210,53 +194,34 @@ export function Bookshelf() {
               <Loading role="status">Setting out the books…</Loading>
             )}
           </View>
-        )}
-        <Announcer role="status">
-          {highlighted === null ? '' : sampleBooks[highlighted].title}
-        </Announcer>
-        <div aria-live="polite">
-          {book && (
-            <Detail data-overlay={ready} aria-labelledby="selected-book">
-              <Eyebrow>Book summary</Eyebrow>
-              <Title id="selected-book">{book.title}</Title>
-              <Author>{book.author}</Author>
-              <Synopsis>{book.summary}</Synopsis>
-              <Button
-                type="button"
-                onClick={(event) =>
-                  returnBook(event.currentTarget.closest('section'))
-                }
-              >
-                Return to shelf
-              </Button>
-            </Detail>
-          )}
-        </div>
-      </Stage>
-      <Hint id="bookshelf-controls">
-        {unavailable
-          ? 'The 3D shelf is unavailable. Choose a book below to read its summary.'
-          : 'Pick a book to read its summary. Drag to browse or turn it. On the keyboard, use ←/→ and Enter; Esc puts it back.'}
-      </Hint>
-      <BookIndex
-        key={unavailable ? 'fallback' : 'interactive'}
-        open={unavailable || undefined}
-      >
-        <summary>Browse book titles</summary>
-        <ul>
-          {sampleBooks.map((entry, index) => (
-            <li key={entry.id}>
-              <Button
-                type="button"
-                aria-pressed={selected === index}
-                onClick={() => setSelected(selected === index ? null : index)}
-              >
-                {entry.title}
-              </Button>
-            </li>
-          ))}
-        </ul>
-      </BookIndex>
+          <Announcer id="bookshelf-controls">
+            Use the arrow keys to pick a book and Enter to open it. Escape puts
+            it back.
+          </Announcer>
+          <Announcer role="status">
+            {highlighted === null ? '' : sampleBooks[highlighted].title}
+          </Announcer>
+        </>
+      )}
+      <div aria-live="polite">
+        {book ? (
+          <Detail aria-labelledby="selected-book">
+            <Title id="selected-book">{book.title}</Title>
+            <Author>{book.author}</Author>
+            <Synopsis>{book.summary}</Synopsis>
+            <Button
+              type="button"
+              onClick={(event) =>
+                returnBook(event.currentTarget.closest('section'))
+              }
+            >
+              Return to shelf
+            </Button>
+          </Detail>
+        ) : !unavailable ? (
+          <Hint>Select a book to read its summary.</Hint>
+        ) : null}
+      </div>
     </section>
   );
 }

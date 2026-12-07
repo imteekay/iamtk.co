@@ -19,8 +19,13 @@ describe('WIP bookshelf', () => {
     );
     cy.contains('The 3D shelf is unavailable').should('be.visible');
     cy.get('canvas[aria-label="3D bookshelf"]').should('not.exist');
+    cy.contains('Browse book titles').should('not.exist');
     cy.contains('button', 'Braiding Sweetgrass').click();
-    cy.get('#selected-book').should('have.text', 'Braiding Sweetgrass');
+    cy.focused().should('have.text', 'Braiding Sweetgrass');
+    cy.get('ul[aria-label="Books"] + div #selected-book').should(
+      'have.text',
+      'Braiding Sweetgrass',
+    );
     cy.contains('Robin Wall Kimmerer').should('be.visible');
     cy.contains('button', 'Return to shelf').click();
     cy.get('#selected-book').should('not.exist');
