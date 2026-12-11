@@ -296,6 +296,7 @@ const drinkWater = [
   { date: '2026-12-06', count: 1, level: 4 },
   { date: '2026-12-07', count: 1, level: 4 },
   { date: '2026-12-09', count: 1, level: 4 },
+  { date: '2026-12-10', count: 1, level: 4 },
   { date: '2026-12-31', count: 0, level: 0 },
 ];
 
