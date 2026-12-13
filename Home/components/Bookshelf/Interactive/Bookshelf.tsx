@@ -3,7 +3,7 @@ import { useState } from 'react';
 
 import styled from '@emotion/styled';
 
-import { sampleBooks } from 'data/bookshelf/sampleBooks';
+import { reviewedBooks } from 'data/bookshelf/sampleBooks';
 
 const BookshelfScene = dynamic(() => import('./BookshelfScene'), {
   ssr: false,
@@ -92,8 +92,14 @@ const Author = styled.p`
   font-size: 0.75rem;
 `;
 
-const Synopsis = styled.p`
+const Summary = styled.p`
   margin: 0 0 0.8rem;
+`;
+
+const ReviewLink = styled.a`
+  display: block;
+  width: fit-content;
+  margin-bottom: 0.8rem;
 `;
 
 const Button = styled.button`
@@ -138,7 +144,7 @@ export function Bookshelf() {
   const [status, setStatus] = useState<'loading' | 'ready' | 'unavailable'>(
     'loading',
   );
-  const book = selected === null ? null : sampleBooks[selected];
+  const book = selected === null ? null : reviewedBooks[selected];
   const unavailable = status === 'unavailable';
 
   function returnBook(section: HTMLElement | null) {
@@ -164,10 +170,10 @@ export function Bookshelf() {
       {unavailable ? (
         <>
           <Hint>
-            The 3D shelf is unavailable. Choose a book to read its summary.
+            The 3D shelf is unavailable. Choose a book to preview its review.
           </Hint>
           <BookIndex aria-label="Books">
-            {sampleBooks.map((entry, index) => (
+            {reviewedBooks.map((entry, index) => (
               <li key={entry.id}>
                 <Button
                   type="button"
@@ -184,7 +190,7 @@ export function Bookshelf() {
         <>
           <View>
             <BookshelfScene
-              books={sampleBooks}
+              books={reviewedBooks}
               selected={selected}
               onSelect={setSelected}
               onHighlight={setHighlighted}
@@ -199,7 +205,7 @@ export function Bookshelf() {
             it back.
           </Announcer>
           <Announcer role="status">
-            {highlighted === null ? '' : sampleBooks[highlighted].title}
+            {highlighted === null ? '' : reviewedBooks[highlighted].title}
           </Announcer>
         </>
       )}
@@ -208,7 +214,12 @@ export function Bookshelf() {
           <Detail aria-labelledby="selected-book">
             <Title id="selected-book">{book.title}</Title>
             <Author>{book.author}</Author>
-            <Synopsis>{book.summary}</Synopsis>
+            <Summary>{book.summary}</Summary>
+            <ReviewLink
+              href={book.readingLink?.href ?? `/bookshelf/${book.id}`}
+            >
+              {book.readingLink?.label ?? 'Read the full review'}
+            </ReviewLink>
             <Button
               type="button"
               onClick={(event) =>
@@ -219,7 +230,7 @@ export function Bookshelf() {
             </Button>
           </Detail>
         ) : !unavailable ? (
-          <Hint>Select a book to read its summary.</Hint>
+          <Hint>Select a book to preview its review.</Hint>
         ) : null}
       </div>
     </section>
