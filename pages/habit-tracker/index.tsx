@@ -6,6 +6,7 @@ import backWorkout from 'data/habit-tracker/back-workout';
 import drinkWater from 'data/habit-tracker/drink-water';
 import meditation from 'data/habit-tracker/meditation';
 import moisturizer from 'data/habit-tracker/moisturizer';
+import plyometrics from 'data/habit-tracker/plyometrics';
 import practiceGuitar from 'data/habit-tracker/practice-guitar';
 import readBook from 'data/habit-tracker/read-book';
 import running from 'data/habit-tracker/running';
@@ -28,6 +29,7 @@ export const getStaticProps: GetStaticProps<Props> = () => {
         'study-ml': studyMl,
         'back-workout': backWorkout,
         'abs-workout': absWorkout,
+        plyometrics,
         running,
         'practice-guitar': practiceGuitar,
         'read-book': readBook,
