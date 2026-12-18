@@ -9,6 +9,7 @@ import {
 import { faEnvelope } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
+import { CommandHint } from 'Base/components/CommandHint';
 import { Divider } from 'Base/components/Divider';
 
 const Wrapper = styled.div`
@@ -89,6 +90,7 @@ export const About: FC = () => (
       </Topics>
     </div>
     <Socials />
+    <CommandHint />
     <Divider />
   </AboutSection>
 );

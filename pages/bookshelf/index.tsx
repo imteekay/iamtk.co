@@ -2,23 +2,23 @@ import type { NextPage } from 'next';
 
 import { BackLink } from 'Base/components/BackLink';
 import { Head } from 'Base/components/Head';
-import { Bookshelf } from 'Home/components/Bookshelf/Bookshelf';
+import { Title } from 'Base/components/Title';
+import { Bookshelf } from 'Home/components/Bookshelf/Interactive/Bookshelf';
 
 const Page: NextPage = () => (
   <>
     <Head
       title="TK —— Bookshelf"
-      description="Learning & Improving with TK —— Bookshelf"
+      description="An interactive shelf of books to explore."
       imageUrl="/bookshelf.jpg"
     />
-    <>
-      <main id="main">
-        <div className="content">
-          <BackLink />
-          <Bookshelf />
-        </div>
-      </main>
-    </>
+    <main id="main">
+      <div className="content">
+        <BackLink />
+        <Title text="bookshelf" />
+        <Bookshelf />
+      </div>
+    </main>
   </>
 );
 

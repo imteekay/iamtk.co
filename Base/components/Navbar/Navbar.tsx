@@ -3,9 +3,8 @@ import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 
 import styled from '@emotion/styled';
-import { faBars, faSearch, faTimes } from '@fortawesome/free-solid-svg-icons';
+import { faBars, faTimes } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { useKBar } from 'kbar';
 
 import { SettingsToggle } from 'Base/components/Settings';
 import { mediaQuery } from 'Base/mediaQuery';
@@ -15,7 +14,6 @@ export const NAV_LINKS = [
   { href: '/series', label: 'Series' },
   { href: '/projects', label: 'Projects' },
   { href: '/bookshelf', label: 'Bookshelf' },
-  { href: '/notes', label: 'Notes' },
   { href: '/commonplace', label: 'Commonplace' },
 ];
 
@@ -34,13 +32,28 @@ const Header = styled.header`
 `;
 
 const Logo = styled(Link)`
+  display: flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 10px;
+  margin-left: -10px;
+  border-radius: var(--radius);
+  font-size: 26px;
   font-weight: 700;
-  font-size: 16px;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--color-heading);
   text-decoration: none;
-  border: 1px solid;
-  padding: 8px 10px;
-  color: var(--color-text);
   flex-shrink: 0;
+  transition: background-color 0.3s ease-in-out;
+
+  &:hover {
+    background-color: var(--color-surface-hover);
+  }
+
+  span {
+    transform: translateY(-1px);
+  }
 `;
 
 const DesktopNav = styled.nav`
@@ -62,21 +75,21 @@ const DesktopNav = styled.nav`
 const NavLink = styled(Link)`
   display: inline-flex;
   align-items: center;
-  min-height: var(--tap-size);
-  padding: 0 var(--space-2);
+  height: 36px;
+  padding: 0 var(--space-3);
   font-size: 13px;
   color: var(--color-text-muted);
   text-decoration: none;
   border-radius: var(--radius);
+  transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
 
-  &:hover,
-  &[aria-current='page'] {
+  &:hover {
     color: var(--color-text);
+    background-color: var(--color-surface-hover);
   }
 
   &[aria-current='page'] {
-    text-decoration: underline;
-    text-underline-offset: 6px;
+    color: var(--color-text);
   }
 `;
 
@@ -141,7 +154,6 @@ const Drawer = styled.nav`
 
 export const Navbar = () => {
   const { pathname, events } = useRouter();
-  const { query } = useKBar();
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -162,7 +174,7 @@ export const Navbar = () => {
   return (
     <Header>
       <Logo href="/" aria-label="TK — home">
-        TK
+        <span>tk</span>
       </Logo>
       <DesktopNav aria-label="Main">
         <ul>
@@ -179,14 +191,6 @@ export const Navbar = () => {
         </ul>
       </DesktopNav>
       <Actions>
-        <IconButton
-          type="button"
-          onClick={() => query.toggle()}
-          aria-label="Search (⌘K)"
-          title="Search (⌘K)"
-        >
-          <FontAwesomeIcon icon={faSearch} size="sm" />
-        </IconButton>
         <SettingsToggle />
         <MenuButton
           type="button"

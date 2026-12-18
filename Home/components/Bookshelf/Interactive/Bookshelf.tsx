@@ -229,8 +229,6 @@ export function Bookshelf() {
               Return to shelf
             </Button>
           </Detail>
-        ) : !unavailable ? (
-          <Hint>Select a book to preview its review.</Hint>
         ) : null}
       </div>
     </section>

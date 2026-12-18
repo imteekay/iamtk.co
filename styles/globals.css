@@ -136,6 +136,12 @@ article h3 {
 
 article img {
   width: 100%;
+  height: auto;
+}
+
+article img.full,
+article video.full {
+  border-radius: var(--radius);
 }
 
 article img.round {
@@ -225,13 +231,19 @@ article span.katex-display {
 }
 
 @media (min-width: 992px) {
+  /* Break out of the text column, centered on the column (works for any
+     user-chosen content width). Inspired by zenorocha.com. */
   article.post .side-by-side {
-    margin: 30px 0;
-    margin-left: calc(-1 * (90vw - 760px) / 2);
     display: flex;
-    width: 75vw;
     align-items: center;
     justify-content: center;
+    gap: 16px;
+    width: min(85vw, 1200px);
+    max-width: none;
+    margin: 40px 0;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
   }
 
   article.post .videos-side-by-side {
@@ -250,17 +262,15 @@ article span.katex-display {
     width: 200px;
   }
 
-  article.post img.full {
-    margin: 30px 0;
-    margin-left: calc(-1 * (70vw - 800px) / 2);
-    width: 60vw;
-  }
-
+  article.post img.full,
   article.post video.full {
-    margin: 30px 0;
-    margin-left: calc(-1 * (70vw - 760px) / 2);
-    width: 60vw;
-    display: flex;
+    display: block;
+    width: min(70vw, 1100px);
+    max-width: none;
+    margin: 40px 0;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
   }
 }
 

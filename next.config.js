@@ -14,6 +14,11 @@ module.exports = {
   async redirects() {
     return [
       {
+        source: '/wip-bookshelf',
+        destination: '/bookshelf',
+        permanent: true,
+      },
+      {
         source: '/github',
         destination: 'https://github.com/imteekay',
         permanent: false,

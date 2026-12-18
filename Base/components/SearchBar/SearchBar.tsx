@@ -11,20 +11,6 @@ import {
 
 import { Icon } from './Icon';
 import { RenderResults } from './RenderResults';
-import { seriesList } from 'Home/components/Series/seriesList';
-import { postsList } from 'Home/components/Writings/postsList';
-
-const SECTIONS = [
-  { id: 'series', name: 'Series', href: '/series' },
-  { id: 'bookshelf', name: 'Bookshelf', href: '/bookshelf' },
-  { id: 'notes', name: 'Notes', href: '/notes' },
-  { id: 'commonplace', name: 'Commonplace Book', href: '/commonplace' },
-  { id: 'microblog', name: 'Microblog', href: '/microblog' },
-  { id: 'experiments', name: 'Experiments', href: '/experiments' },
-  { id: 'habit-tracker', name: 'Habit Tracker', href: '/habit-tracker' },
-  { id: 'tags', name: 'Tags', href: '/tags' },
-  { id: 'support', name: 'Support', href: '/support' },
-];
 
 const positionerStyle: CSSProperties = {
   position: 'fixed',
@@ -93,26 +79,6 @@ export const SearchBar: FC = ({ children }) => {
         perform: () => router.push('/projects'),
         icon: <Icon src="/lightbulb.svg" />,
       },
-      ...SECTIONS.map(({ id, name, href }) => ({
-        id,
-        name,
-        keywords: `go-${id}`,
-        section: 'Go To',
-        perform: () => router.push(href),
-      })),
-      ...seriesList.map(({ link, title, description }) => ({
-        id: `series:${link}`,
-        name: title,
-        keywords: description,
-        section: 'Series',
-        perform: () => router.push(link),
-      })),
-      ...postsList.map(({ link, title }) => ({
-        id: `post:${link}`,
-        name: title,
-        section: 'Writing',
-        perform: () => router.push(link),
-      })),
       {
         id: 'github',
         name: 'Github',
