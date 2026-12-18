@@ -1,7 +1,6 @@
 import { FC } from 'react';
 
 import { cx } from '@emotion/css';
-import Balancer from 'react-wrap-balancer';
 
 import { articleTitleStyle, titleStyle } from './style';
 
@@ -23,6 +22,6 @@ export const Title: FC<TitleProps> = ({
       className,
     )}
   >
-    <Balancer>{text}</Balancer>
+    {text}
   </h1>
 );

@@ -7,6 +7,7 @@ const base = css`
   color: var(--color-heading);
   display: block;
   text-transform: none;
+  text-wrap: balance;
 `;
 
 /** Page / section title (index pages and home sections). */
