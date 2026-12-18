@@ -14,7 +14,7 @@ const NewTabLink = ({ children, href }: NewTabLinkProps) => (
 );
 
 export const Footer: FC = () => (
-  <footer id="footer" className="footer">
+  <footer id="footer" className="footer" data-preview-off>
     <div className="footer-left">
       Copyright &copy; {new Date().getFullYear()} TK
     </div>

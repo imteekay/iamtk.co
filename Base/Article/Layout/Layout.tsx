@@ -7,6 +7,7 @@ import { Footer } from 'Base/Article/Layout/Footer';
 import { Meta } from 'Base/Article/Meta';
 import { SocialLinks } from 'Base/Article/SocialLinks';
 import { BackLink } from 'Base/components/BackLink';
+import { ReadingProgress } from 'Base/components/ReadingProgress';
 import { useSettings } from 'Base/components/Settings';
 import { Title } from 'Base/components/Title';
 import {
@@ -24,10 +25,13 @@ type LayoutPropTypes = {
   alternativeArticle: AlternativeArticleType;
   coverImage?: CoverImageType;
   minutes: number;
+  words?: number;
   /** Parent page for the back link. Defaults to home. */
   backLink?: { href: string; label: string };
   showNewsletter?: boolean;
   linksOut?: number;
+  status?: 'seedling' | 'growing' | 'evergreen';
+  updated?: string;
 };
 
 export const Layout: FC<LayoutPropTypes> = ({
@@ -40,9 +44,12 @@ export const Layout: FC<LayoutPropTypes> = ({
   coverImage,
   alternativeArticle,
   minutes,
+  words,
   backLink = { href: '/', label: 'Home' },
   showNewsletter = true,
   linksOut,
+  status,
+  updated,
 }) => {
   const { settings } = useSettings();
 
@@ -56,6 +63,7 @@ export const Layout: FC<LayoutPropTypes> = ({
   return (
     <>
       <>
+        <ReadingProgress />
         <div className="content" style={contentStyle}>
           <BackLink href={backLink.href} label={backLink.label} />
           <article
@@ -70,7 +78,10 @@ export const Layout: FC<LayoutPropTypes> = ({
                 tags={tags}
                 alternativeArticle={alternativeArticle}
                 minutes={minutes}
+                words={words}
                 linksOut={linksOut}
+                status={status}
+                updated={updated}
               />
             </header>
 

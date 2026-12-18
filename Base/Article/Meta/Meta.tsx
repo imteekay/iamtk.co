@@ -15,8 +15,11 @@ type MetaPropTypes = {
   tags: TagPropTypes[];
   alternativeArticle: AlternativeArticleType;
   minutes: number;
+  words?: number;
   /** How many outside links the post uses. */
   linksOut?: number;
+  status?: 'seedling' | 'growing' | 'evergreen';
+  updated?: string;
 };
 
 export const Meta: FC<MetaPropTypes> = ({
@@ -24,7 +27,10 @@ export const Meta: FC<MetaPropTypes> = ({
   tags,
   alternativeArticle,
   minutes,
+  words,
   linksOut,
+  status,
+  updated,
 }) => (
   <div style={metaStyle}>
     {date && <Author />}
@@ -37,8 +43,16 @@ export const Meta: FC<MetaPropTypes> = ({
         `}
       >
         • {minutes} min read
+        {words ? ` · ${words.toLocaleString('en-US')} words` : ''}
         {linksOut ? ` · ${linksOut} links out` : ''}
       </span>
+    ) : null}
+    {status || updated ? (
+      <div style={{ fontSize: '0.85rem', color: 'var(--color-text-muted)' }}>
+        {status ? `status: ${status}` : null}
+        {status && updated ? ' · ' : null}
+        {updated ? `updated ${updated}` : null}
+      </div>
     ) : null}
     <div>
       {tags.length > 0 && <Tags tags={tags} hasTagIcon />}

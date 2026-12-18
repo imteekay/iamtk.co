@@ -5,7 +5,12 @@ import { css } from '@emotion/css';
 
 import { itemStyle } from './style';
 
-type PostPropType = { datetime: string; link: string; title: string };
+type PostPropType = {
+  datetime: string;
+  link: string;
+  title: string;
+  description?: string;
+};
 
 const datetimeStyle = css`
   display: block;
@@ -15,13 +20,27 @@ const datetimeStyle = css`
   margin-right: 16px;
 `;
 
-export const Post: FC<PostPropType> = ({ datetime, link, title }) => (
+const descriptionStyle = css`
+  display: block;
+  font-size: 14px;
+  color: var(--color-text-muted);
+`;
+
+export const Post: FC<PostPropType> = ({
+  datetime,
+  link,
+  title,
+  description,
+}) => (
   <li style={itemStyle}>
     <div className={datetimeStyle}>
       <time>{datetime}</time>
     </div>
     <span>
       <Link href={link}>{title}</Link>
+      {description ? (
+        <span className={descriptionStyle}>{description}</span>
+      ) : null}
     </span>
   </li>
 );

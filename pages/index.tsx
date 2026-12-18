@@ -1,14 +1,15 @@
 import styled from '@emotion/styled';
-import type { NextPage } from 'next';
+import type { GetStaticProps, NextPage } from 'next';
 
 import { Head } from 'Base/components/Head';
 import { Title } from 'Base/components/Title';
 import { About } from 'Home/components/About';
 import { Experiments } from 'Home/components/Experiments';
+import { Latest } from 'Home/components/Latest';
 import { Projects } from 'Home/components/Projects';
 import { Series } from 'Home/components/Series';
 import { SkipLink } from 'Home/components/SkipLink';
-import { Writings } from 'Home/components/Writings';
+import { getLatest, LatestItem } from 'src/lib/getLatest';
 
 const LayoutFade = styled.div`
   position: fixed;
@@ -20,7 +21,9 @@ const LayoutFade = styled.div`
   pointer-events: none;
 `;
 
-const Page: NextPage = () => (
+type PageProps = { latest: LatestItem[] };
+
+const Page: NextPage<PageProps> = ({ latest }) => (
   <>
     <Head
       title="TK's website about software engineering, web development, and career in tech"
@@ -33,7 +36,7 @@ const Page: NextPage = () => (
         <div className="content">
           <Title text="TK Kinoshita" />
           <About />
-          <Writings />
+          <Latest items={latest} />
           <Series />
           <Projects />
           <Experiments />
@@ -43,5 +46,9 @@ const Page: NextPage = () => (
     </>
   </>
 );
+
+export const getStaticProps: GetStaticProps<PageProps> = async () => ({
+  props: { latest: getLatest() },
+});
 
 export default Page;

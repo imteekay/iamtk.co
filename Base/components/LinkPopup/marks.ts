@@ -9,7 +9,6 @@ const IMAGE = /\.(png|jpe?g|gif|webp|avif|svg)$/i;
 export function iconOf(url: URL): string | undefined {
   const h = url.hostname.replace(/^www\./, '');
   const on = (d: string) => h === d || h.endsWith(`.${d}`);
-  if (on('github.com')) return 'github';
   if (on('twitter.com') || on('x.com')) return 'x';
   if (on('linkedin.com')) return 'linkedin';
   if (on('youtube.com') || h === 'youtu.be') return 'youtube';
@@ -49,6 +48,7 @@ export function marksFor(
   if (!/^https?:\/\//.test(href)) return {}; // relative: this site
   if (origin && url.origin === origin) return {};
   if (/^(www\.)?iamtk\.co$/.test(url.hostname)) return {};
+  if (/(^|\.)github\.com$/.test(url.hostname)) return {}; // no icon or mark
   if (isPdf(url)) return { mark: 'PDF' };
   const icon = iconOf(url);
   if (icon) return { icon };

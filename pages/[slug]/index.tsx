@@ -7,7 +7,7 @@ import { ParsedUrlQuery } from 'querystring';
 
 import { Layout } from 'Base/Article/Layout';
 import { Head } from 'Base/components/Head';
-import { Content, linksOutCount, MDX } from 'Base/components/MDX';
+import { Content, MDX } from 'Base/components/MDX';
 import { serializeMDX } from 'Base/components/MDX/serialize';
 import { getPaths } from 'src/lib';
 import { getPostContent } from 'src/lib/getPostContent';
@@ -21,9 +21,15 @@ type PageProps = {
   content: Content;
   postMetadata: PostMetadata;
   minutes: number;
+  words: number;
 };
 
-const Page: NextPage<PageProps> = ({ content, postMetadata, minutes }) => {
+const Page: NextPage<PageProps> = ({
+  content,
+  postMetadata,
+  minutes,
+  words,
+}) => {
   useEffect(() => {
     const lazyVideos = [].slice.call(document.querySelectorAll('video.lazy'));
 
@@ -59,10 +65,10 @@ const Page: NextPage<PageProps> = ({ content, postMetadata, minutes }) => {
         alternativeArticle={postMetadata.alternativeArticle}
         showSocialLinks
         minutes={minutes}
-        linksOut={linksOutCount(content)}
+        words={words}
         coverImage={postMetadata.coverImage}
       >
-        <MDX content={content} showLinksOut />
+        <MDX content={content} />
       </Layout>
     </>
   );
@@ -79,7 +85,7 @@ export const getStaticProps: GetStaticProps<PageProps, Params> = async (
   context,
 ) => {
   const { slug } = context.params!;
-  const { postContent, minutes } = getPostContent(slug);
+  const { postContent, minutes, words } = getPostContent(slug);
   const postMetadata = getPostMetadata(slug);
   const content = await serializeMDX(postContent);
   const plaiceholder = postMetadata.coverImage?.src
@@ -100,6 +106,7 @@ export const getStaticProps: GetStaticProps<PageProps, Params> = async (
         }),
       },
       minutes,
+      words,
     },
   };
 };

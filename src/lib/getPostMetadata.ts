@@ -33,6 +33,10 @@ export type PostMetadata = {
   tags: Tag[];
   coverImage?: CoverImage;
   alternativeArticle: AlternativeArticle;
+  /** Optional maturity of the piece, shown under the title. */
+  status?: 'seedling' | 'growing' | 'evergreen';
+  /** Optional ISO date of the last meaningful update. */
+  updated?: string;
 };
 
 export function getPostMetadata(

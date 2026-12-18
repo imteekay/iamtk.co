@@ -4,7 +4,7 @@ import { ParsedUrlQuery } from 'querystring';
 
 import { Layout } from 'Base/Article/Layout';
 import { Head } from 'Base/components/Head';
-import { Content, linksOutCount, MDX } from 'Base/components/MDX';
+import { Content, MDX } from 'Base/components/MDX';
 import { serializeMDX } from 'Base/components/MDX/serialize';
 import {
   getNestedPaths,
@@ -21,9 +21,15 @@ type PageProps = {
   content: Content;
   postMetadata: PostMetadata;
   minutes: number;
+  words: number;
 };
 
-const Page: NextPage<PageProps> = ({ content, postMetadata, minutes }) => (
+const Page: NextPage<PageProps> = ({
+  content,
+  postMetadata,
+  minutes,
+  words,
+}) => (
   <>
     <Head
       title={postMetadata.title}
@@ -38,10 +44,12 @@ const Page: NextPage<PageProps> = ({ content, postMetadata, minutes }) => (
       alternativeArticle={postMetadata.alternativeArticle}
       showSocialLinks
       minutes={minutes}
-      linksOut={linksOutCount(content)}
+      words={words}
+      status={postMetadata.status}
+      updated={postMetadata.updated}
       coverImage={postMetadata.coverImage}
     >
-      <MDX content={content} showLinksOut />
+      <MDX content={content} />
     </Layout>
   </>
 );
@@ -57,7 +65,7 @@ export const getStaticProps: GetStaticProps<PageProps, Params> = async (
   context,
 ) => {
   const { essay } = context.params!;
-  const { postContent, minutes } = getNestedPostContent('essay', essay);
+  const { postContent, minutes, words } = getNestedPostContent('essay', essay);
   const postMetadata = getNestedPostMetadata('essay', essay);
   const content = await serializeMDX(postContent);
 
@@ -66,6 +74,7 @@ export const getStaticProps: GetStaticProps<PageProps, Params> = async (
       content,
       postMetadata,
       minutes,
+      words,
     },
   };
 };

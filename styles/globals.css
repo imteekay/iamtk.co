@@ -128,7 +128,6 @@ article h1 {
   line-height: 1.25;
 }
 
-
 article h2 {
   position: relative;
   font-size: 1.7em;
@@ -142,7 +141,6 @@ article h2 {
   line-height: 40px;
 }
 
-
 article h3 {
   margin-top: 0.9rem;
   margin-bottom: 0.5rem;
@@ -151,7 +149,6 @@ article h3 {
   color: var(--color-heading);
   line-height: 30px;
 }
-
 
 article img {
   width: 100%;
@@ -182,7 +179,6 @@ article blockquote {
   line-height: 30px;
 }
 
-
 article blockquote::before {
   color: var(--color-heading);
   content: '\201C';
@@ -193,7 +189,6 @@ article blockquote::before {
   position: absolute;
   left: -15px;
 }
-
 
 a,
 article a {
@@ -207,8 +202,6 @@ article a {
 a:hover {
   text-decoration-color: var(--color-text);
 }
-
-
 
 article .series ul,
 article .tags ul {
@@ -337,12 +330,10 @@ a.icon:hover {
   );
 }
 
-
 p a.icon:hover,
 a.icon:hover {
   color: var(--color-text);
 }
-
 
 p.no-margin {
   margin: 0;
@@ -415,7 +406,6 @@ code {
   background-color: var(--color-code-bg);
 }
 
-
 pre code {
   background: none;
 }
@@ -480,7 +470,6 @@ a.link {
   color: var(--color-text);
   text-decoration: none;
 }
-
 
 .footer .footer-right {
   margin-bottom: 20px;
@@ -578,4 +567,26 @@ article iframe {
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
+}
+
+/* Motion tokens and reduced-motion handling */
+:root {
+  --duration-fast: 150ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+a {
+  transition: color var(--duration-fast) var(--ease-out),
+    text-decoration-color var(--duration-fast) var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

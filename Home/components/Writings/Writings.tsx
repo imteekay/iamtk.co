@@ -8,9 +8,15 @@ import { Title } from 'Base/components/Title';
 import { titleStyle } from 'Base/components/Title/style';
 
 type Header = 'h1' | 'h2';
-type WritingsPropTypes = { header?: Header };
+type WritingsPropTypes = {
+  header?: Header;
+  descriptions?: Record<string, string>;
+};
 
-export const Writings: FC<WritingsPropTypes> = ({ header = 'h2' }) => (
+export const Writings: FC<WritingsPropTypes> = ({
+  header = 'h2',
+  descriptions = {},
+}) => (
   <section id="writings">
     {header === 'h1' ? (
       <Title text="writings" />
@@ -26,6 +32,7 @@ export const Writings: FC<WritingsPropTypes> = ({ header = 'h2' }) => (
           datetime={post.datetime}
           link={post.link}
           title={post.title}
+          description={descriptions[post.link]}
         />
       ))}
     </ul>
