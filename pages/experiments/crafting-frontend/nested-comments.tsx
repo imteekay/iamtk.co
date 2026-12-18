@@ -2,7 +2,9 @@ import { useState, createContext, useContext, ChangeEvent } from 'react';
 
 import type { NextPage } from 'next';
 
+import { BackLink } from 'Base/components/BackLink';
 import { Head } from 'Base/components/Head';
+import { Title } from 'Base/components/Title';
 
 interface Comment {
   text: string;
@@ -125,7 +127,9 @@ interface CommentTextWrapperPropTypes {
 }
 
 const CommentTextWrapper = ({ children }: CommentTextWrapperPropTypes) => (
-  <div style={{ display: 'flex', gap: '8px' }}>{children}</div>
+  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+    {children}
+  </div>
 );
 
 interface CommentTextPropTypes {
@@ -242,9 +246,13 @@ const Page: NextPage = () => (
       description="Learning & Improving with TK —— Crafting Frontend — Nested Comments"
       imageUrl="/logo.jpeg"
     />
-    <CommentsProvider initialComments={initialComments}>
-      <Wrapper />
-    </CommentsProvider>
+    <main id="main" className="content">
+      <BackLink href="/experiments" label="Experiments" />
+      <Title text="nested comments" />
+      <CommentsProvider initialComments={initialComments}>
+        <Wrapper />
+      </CommentsProvider>
+    </main>
   </>
 );
 

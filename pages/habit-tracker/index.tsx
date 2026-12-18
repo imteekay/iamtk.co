@@ -1,6 +1,10 @@
+import styled from '@emotion/styled';
 import { GetStaticProps } from 'next';
 import { ActivityCalendar } from 'react-activity-calendar';
 
+import { BackLink } from 'Base/components/BackLink';
+import { Head } from 'Base/components/Head';
+import { Title } from 'Base/components/Title';
 import absWorkout from 'data/habit-tracker/abs-workout';
 import backWorkout from 'data/habit-tracker/back-workout';
 import drinkWater from 'data/habit-tracker/drink-water';
@@ -41,21 +45,47 @@ export const getStaticProps: GetStaticProps<Props> = () => {
   };
 };
 
+const CalendarScroller = styled.div`
+  overflow-x: auto;
+  padding-bottom: var(--space-2);
+  margin-bottom: var(--space-5);
+  -webkit-overflow-scrolling: touch;
+`;
+
+const HabitTitle = styled.h2`
+  font-size: 1.1em;
+  text-transform: capitalize;
+  margin: var(--space-5) 0 var(--space-2);
+`;
+
 export default function HabitTracker({ data }: Props) {
   return (
-    <div style={{ margin: '0px auto', textAlign: 'center', width: '80%' }}>
-      <h1>Habit Tracker</h1>
-      {Object.entries(data).map(([habit, entry]) => (
-        <>
-          <h2>{habit}</h2>
-          <ActivityCalendar
-            data={entry}
-            key={habit}
-            showMonthLabels
-            style={{ margin: '0px auto' }}
-          />
-        </>
-      ))}
-    </div>
+    <>
+      <Head
+        title="TK —— Habit Tracker"
+        description="Learning & Improving with TK —— Habit Tracker"
+        imageUrl="/logo.jpeg"
+      />
+      <main id="main">
+        <div className="content" style={{ maxWidth: 'min(960px, 100%)' }}>
+          <BackLink href="/projects" label="Projects" />
+          <Title text="habit tracker" />
+          {Object.entries(data).map(([habit, entry]) => (
+            <section key={habit}>
+              <HabitTitle>{habit.replace(/-/g, ' ')}</HabitTitle>
+              <CalendarScroller>
+                <ActivityCalendar
+                  data={entry}
+                  showMonthLabels
+                  blockSize={11}
+                  blockMargin={3}
+                  fontSize={12}
+                />
+              </CalendarScroller>
+            </section>
+          ))}
+        </div>
+      </main>
+    </>
   );
 }

@@ -3,14 +3,12 @@ import { CSSProperties, FC } from 'react';
 import { NewsletterAlert } from '../Newsletter/NewsletterAlert';
 
 import { CoverImage } from 'Base/Article/CoverImage';
-import { HomeLink } from 'Base/Article/HomeLink';
 import { Footer } from 'Base/Article/Layout/Footer';
 import { Meta } from 'Base/Article/Meta';
 import { SocialLinks } from 'Base/Article/SocialLinks';
-import { Title } from 'Base/Article/Title';
-import { AnimationLayout } from 'Base/components/Layout/AnimationLayout';
-import { Navbar } from 'Base/components/Navbar';
+import { BackLink } from 'Base/components/BackLink';
 import { useSettings } from 'Base/components/Settings';
+import { Title } from 'Base/components/Title';
 import {
   Tag,
   AlternativeArticle as AlternativeArticleType,
@@ -26,6 +24,9 @@ type LayoutPropTypes = {
   alternativeArticle: AlternativeArticleType;
   coverImage?: CoverImageType;
   minutes: number;
+  /** Parent page for the back link. Defaults to home. */
+  backLink?: { href: string; label: string };
+  showNewsletter?: boolean;
 };
 
 export const Layout: FC<LayoutPropTypes> = ({
@@ -38,6 +39,8 @@ export const Layout: FC<LayoutPropTypes> = ({
   coverImage,
   alternativeArticle,
   minutes,
+  backLink = { href: '/', label: 'Home' },
+  showNewsletter = true,
 }) => {
   const { settings } = useSettings();
 
@@ -50,17 +53,16 @@ export const Layout: FC<LayoutPropTypes> = ({
 
   return (
     <>
-      <Navbar />
-      <AnimationLayout>
+      <>
         <div className="content" style={contentStyle}>
-          <HomeLink />
+          <BackLink href={backLink.href} label={backLink.label} />
           <article
             className="post"
             itemScope
             itemType="http://schema.org/BlogPosting"
           >
             <header>
-              <Title text={title} />
+              <Title text={title} variant="article" />
               <Meta
                 date={date}
                 tags={tags}
@@ -82,12 +84,12 @@ export const Layout: FC<LayoutPropTypes> = ({
             )}
 
             {children}
-            <NewsletterAlert />
+            {showNewsletter && <NewsletterAlert />}
             {showSocialLinks && <SocialLinks />}
           </article>
           <Footer tags={tags} />
         </div>
-      </AnimationLayout>
+      </>
     </>
   );
 };

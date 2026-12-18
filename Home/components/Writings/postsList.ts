@@ -92,6 +92,11 @@ export const postsList: Post[] = [
     title: 'Training ML Models for Cancer Tumor Classification',
   },
   {
+    datetime: '2024-08-19',
+    link: '/math-symbols',
+    title: 'Math Symbols',
+  },
+  {
     datetime: '2024-08-14',
     link: '/essays/applying-books-in-my-life',
     title: 'Applying Books in My Life',
@@ -110,6 +115,16 @@ export const postsList: Post[] = [
     datetime: '2024-07-08',
     link: '/series/mathematics-for-machine-learning',
     title: 'Mathematics for Machine Learning',
+  },
+  {
+    datetime: '2024-07-07',
+    link: '/essays/ten-thousand-hour-as-a-metaphor',
+    title: '10,000-hour Rule as a Metaphor',
+  },
+  {
+    datetime: '2024-06-22',
+    link: '/essays/on-losing-and-getting-better',
+    title: 'On Losing and Getting Better',
   },
   {
     datetime: '2024-06-14',

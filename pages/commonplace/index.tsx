@@ -6,9 +6,9 @@ import styled from '@emotion/styled';
 import { motion } from 'framer-motion';
 import type { GetStaticProps, NextPage } from 'next';
 
-import { HomeLink } from 'Base/Article/HomeLink';
+import { BackLink } from 'Base/components/BackLink';
 import { Head } from 'Base/components/Head';
-import { Navbar } from 'Base/components/Navbar';
+import { Title } from 'Base/components/Title';
 import { ResourceCard } from 'Home/components/Commonplace/ResourceCard';
 import {
   Connection,
@@ -101,11 +101,10 @@ const Page: NextPage<Props> = ({ resources, topics, connections }) => {
         description="A growing map of everything I learn, by topic"
         imageUrl="/logo.jpeg"
       />
-      <Navbar />
       <main id="main">
         <div className="content">
-          <HomeLink />
-          <h1>Commonplace Book</h1>
+          <BackLink />
+          <Title text="commonplace book" />
           <p>
             {resources.length} resources · {totalIdeas} ideas ·{' '}
             {topics.filter((t) => t.resourceCount).length}/{topics.length}{' '}

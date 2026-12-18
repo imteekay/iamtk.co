@@ -14,7 +14,10 @@ describe('Home', () => {
         cy.contains(title).click();
       });
 
-      cy.get('[data-testid="home-link"]').click();
+      // Back links point to the parent page (e.g. a series post goes back
+      // to /series), so check it exists, then return home directly.
+      cy.get('[data-testid="home-link"]').should('be.visible');
+      cy.visit('/');
     });
   });
 
@@ -28,7 +31,10 @@ describe('Home', () => {
         cy.contains(title).click();
       });
 
-      cy.get('[data-testid="home-link"]').click();
+      // Back links point to the parent page (e.g. a series post goes back
+      // to /series), so check it exists, then return home directly.
+      cy.get('[data-testid="home-link"]').should('be.visible');
+      cy.visit('/');
     });
   });
 });

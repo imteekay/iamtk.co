@@ -6,7 +6,7 @@ export const itemStyle = {
 export const timeWrapperStyle = {
   display: 'block',
   fontSize: '14px',
-  color: '#c1c1c1',
+  color: 'var(--color-text-muted)',
   minWidth: '100px',
   marginRight: '16px',
 };

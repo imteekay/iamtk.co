@@ -2,12 +2,12 @@ import { useRouter } from 'next/router';
 
 import type { NextPage } from 'next';
 
-import { HomeLink } from 'Base/Article/HomeLink';
 import { Post } from 'Base/Microblog/Post';
 import { posts } from 'Base/Microblog/Post/posts';
 import { postWrapperStyle } from 'Base/Microblog/Post/styles';
+import { BackLink } from 'Base/components/BackLink';
 import { Head } from 'Base/components/Head';
-import { AnimationLayout } from 'Base/components/Layout/AnimationLayout';
+import { Title } from 'Base/components/Title';
 
 function toSlug(str: string) {
   return str.toLocaleLowerCase().split(' ').join('-');
@@ -28,14 +28,14 @@ const MicroblogHead = () => {
 };
 
 const Page: NextPage = () => (
-  <AnimationLayout>
+  <>
     <MicroblogHead />
 
     <main id="main">
       <div className="content">
-        <HomeLink />
+        <BackLink />
 
-        <h1>Microblog</h1>
+        <Title text="microblog" />
 
         {posts.map((post, index) => {
           const postTitleSlug = toSlug(post.title);
@@ -57,7 +57,7 @@ const Page: NextPage = () => (
         })}
       </div>
     </main>
-  </AnimationLayout>
+  </>
 );
 
 export default Page;

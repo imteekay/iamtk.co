@@ -9,6 +9,7 @@ import {
 import { faEnvelope } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
+import { CommandHint } from 'Base/components/CommandHint';
 import { Divider } from 'Base/components/Divider';
 
 const Wrapper = styled.div`
@@ -73,11 +74,7 @@ const AboutSection = styled.section`
 `;
 
 const Topics = styled.p`
-  color: #c1c1c1;
-
-  html[data-theme='light'] & {
-    color: #333;
-  }
+  color: var(--color-text-muted);
 `;
 
 export const About: FC = () => (
@@ -93,6 +90,7 @@ export const About: FC = () => (
       </Topics>
     </div>
     <Socials />
+    <CommandHint />
     <Divider />
   </AboutSection>
 );

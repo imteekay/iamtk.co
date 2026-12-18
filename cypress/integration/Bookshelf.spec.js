@@ -1,7 +1,7 @@
-describe('WIP bookshelf', () => {
+describe('Bookshelf', () => {
   it('lets readers browse and dismiss review summaries without WebGL', () => {
     cy.viewport('iphone-x');
-    cy.visit('/wip-bookshelf', {
+    cy.visit('/bookshelf', {
       onBeforeLoad(win) {
         const getContext = win.HTMLCanvasElement.prototype.getContext;
         win.HTMLCanvasElement.prototype.getContext = function (type, ...args) {
@@ -15,7 +15,7 @@ describe('WIP bookshelf', () => {
     cy.get('meta[name="robots"]').should(
       'have.attr',
       'content',
-      'noindex,follow',
+      'index,follow',
     );
     cy.contains('The 3D shelf is unavailable').should('be.visible');
     cy.get('canvas[aria-label="3D bookshelf"]').should('not.exist');

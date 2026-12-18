@@ -2,8 +2,9 @@ import Link from 'next/link';
 
 import type { GetStaticPaths, GetStaticProps, NextPage } from 'next';
 
+import { BackLink } from 'Base/components/BackLink';
 import { Head } from 'Base/components/Head';
-import { Navbar } from 'Base/components/Navbar';
+import { Title } from 'Base/components/Title';
 import { topicsBySlug } from 'data/commonplace/topics';
 import { getAllResources, getResource, Resource } from 'src/lib/commonplace';
 
@@ -14,11 +15,10 @@ const Page: NextPage<{ resource: Resource }> = ({ resource }) => (
       description={`Notes on ${resource.title}`}
       imageUrl="/logo.jpeg"
     />
-    <Navbar />
     <main id="main">
       <div className="content">
-        <Link href="/commonplace">← Commonplace Book</Link>
-        <h1>{resource.title}</h1>
+        <BackLink href="/commonplace" label="Commonplace Book" />
+        <Title text={resource.title} />
         <p>
           {resource.author} · {resource.type} · {resource.date}
           {resource.url && (

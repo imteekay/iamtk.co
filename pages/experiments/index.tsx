@@ -1,20 +1,20 @@
 import type { NextPage } from 'next';
 
-import { HomeLink } from 'Base/Article/HomeLink';
+import { BackLink } from 'Base/components/BackLink';
 import { Head } from 'Base/components/Head';
 import { Experiments } from 'Home/components/Experiments/Experiments';
 
 const Page: NextPage = () => (
   <>
     <Head
-      title="TK —— Projects"
-      description="Learning & Improving with TK —— Projects"
+      title="TK —— Experiments"
+      description="Learning & Improving with TK —— Experiments"
       imageUrl="/logo.jpeg"
     />
 
     <main id="main">
       <div className="content">
-        <HomeLink />
+        <BackLink />
         <Experiments />
       </div>
     </main>

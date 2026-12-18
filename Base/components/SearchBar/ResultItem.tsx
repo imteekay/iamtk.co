@@ -10,8 +10,8 @@ type ResultItemProps = {
 const kbdStyle: CSSProperties = {
   padding: '4px 8px',
   textTransform: 'uppercase',
-  color: 'white',
-  background: 'rgba(255, 255, 255, .1)',
+  color: 'var(--color-text)',
+  background: 'var(--color-surface-hover)',
   borderRadius: '4px',
   fontSize: '14px',
 };
@@ -35,13 +35,13 @@ const actionRowStyle: CSSProperties = {
 
 const getResultStyle = (active: boolean) => ({
   padding: '8px 16px',
-  background: active ? 'rgba(255, 255, 255, 0.1)' : '#1b1b1b',
+  background: active ? 'var(--color-surface-hover)' : 'var(--color-surface)',
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'space-between',
   margin: 0,
   cursor: 'pointer',
-  color: 'white',
+  color: 'var(--color-text)',
 });
 
 export const ResultItem = forwardRef<HTMLInputElement, ResultItemProps>(

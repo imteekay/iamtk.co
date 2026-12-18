@@ -11,7 +11,7 @@ export const skipLink: SkipLink = {
   position: 'absolute',
   top: '-40px',
   left: 0,
-  color: 'white',
+  color: 'var(--color-text)',
   padding: '8px',
   zIndex: 100,
 };

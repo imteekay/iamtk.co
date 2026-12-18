@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 
+import styled from '@emotion/styled';
 import { faTimes } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import styled from '@emotion/styled';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useTheme } from 'next-themes';
 
@@ -17,7 +17,7 @@ import {
 const Backdrop = styled(motion.div)`
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.5);
+  background: var(--color-overlay);
   z-index: 100;
 `;
 
@@ -27,16 +27,11 @@ const Panel = styled(motion.aside)`
   right: 0;
   bottom: 0;
   width: min(320px, 100%);
-  background: black;
-  border-left: 1px solid #333;
+  background: var(--color-bg);
+  border-left: 1px solid var(--color-border);
   z-index: 101;
   padding: 24px;
   overflow-y: auto;
-
-  html[data-theme='light'] & {
-    background: white;
-    border-left: 1px solid #ddd;
-  }
 `;
 
 const Header = styled.div`

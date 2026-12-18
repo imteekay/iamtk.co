@@ -64,13 +64,21 @@ export const TopicGraph = ({ topics, connections }: Props) => {
 
   return (
     <div
-      style={{ height: 560, border: '1px solid var(--color-border-default)' }}
+      style={{
+        height: 'min(560px, 70vh)',
+        minHeight: 320,
+        border: '1px solid var(--color-border)',
+        borderRadius: 'var(--radius)',
+        overflow: 'hidden',
+      }}
     >
       <ReactFlow
         nodes={nodes}
         edges={edges}
         fitView
         nodesConnectable={false}
+        preventScrolling={false}
+        panOnDrag={false}
         onNodeClick={(_, node) => router.push(`/commonplace/${node.id}`)}
       />
     </div>
