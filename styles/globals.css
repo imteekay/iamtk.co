@@ -67,6 +67,17 @@ body {
   --page-padding: clamp(16px, 4vw, 32px);
   --navbar-height: 72px;
   --tap-size: 44px;
+  /* Link popups (styles/link-popup.css): noghartt.dev's black and white, in this
+     site's colours. */
+  --lp-ink: #e6edf3;
+  --lp-ground: #0d1117;
+  --lp-card: #0d1117;
+  --lp-muted: #9aa4ae;
+  --lp-rule: #30363d;
+  --lp-faint: #161b22;
+  /* The logos are drawn black: lit up on a dark page. */
+  --lp-icon-filter: invert(1);
+  --lp-icon-filter-on: none;
 }
 
 html[data-theme='light'] {
@@ -89,6 +100,14 @@ html[data-theme='light'] {
   --color-canvas-subtle: #f6f8fa;
   --color-border-default: #d0d7de;
   --color-border-muted: hsla(210, 18%, 87%, 1);
+  --lp-ink: #111111;
+  --lp-ground: #fdfdfb;
+  --lp-card: #ffffff;
+  --lp-muted: #555555;
+  --lp-rule: #cfcfcf;
+  --lp-faint: #e9e9e3;
+  --lp-icon-filter: none;
+  --lp-icon-filter-on: invert(1);
 }
 
 div#__next {

@@ -19,16 +19,21 @@ export const CONTENT_WIDTH_DEFAULT = 680;
 
 export const FADE_IN_DEFAULT = true;
 
+export const LINK_PREVIEWS_DEFAULT = true;
+
 interface Settings {
   fontSize: number;
   fadeIn: boolean;
   contentWidth: number;
+  /** Hovering (or tapping) a link opens a popup with what it points to. */
+  linkPreviews: boolean;
 }
 
 const DEFAULT_SETTINGS: Settings = {
   fontSize: FONT_SIZE_DEFAULT,
   fadeIn: FADE_IN_DEFAULT,
   contentWidth: CONTENT_WIDTH_DEFAULT,
+  linkPreviews: LINK_PREVIEWS_DEFAULT,
 };
 
 interface SettingsContextValue {
@@ -40,6 +45,7 @@ interface SettingsContextValue {
   setFontSize: (fontSize: number) => void;
   setFadeIn: (fadeIn: boolean) => void;
   setContentWidth: (contentWidth: number) => void;
+  setLinkPreviews: (linkPreviews: boolean) => void;
   resetSettings: () => void;
 }
 
@@ -93,6 +99,7 @@ export const SettingsProvider: FC = ({ children }) => {
     setFontSize: (fontSize) => updateSettings({ fontSize }),
     setFadeIn: (fadeIn) => updateSettings({ fadeIn }),
     setContentWidth: (contentWidth) => updateSettings({ contentWidth }),
+    setLinkPreviews: (linkPreviews) => updateSettings({ linkPreviews }),
     resetSettings: () => setSettings(DEFAULT_SETTINGS),
   };
 

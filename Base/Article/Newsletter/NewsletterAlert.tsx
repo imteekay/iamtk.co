@@ -93,6 +93,9 @@ export const NewsletterAlert = () => {
   const [animated, setAnimated] = useState(false);
 
   useEffect(() => {
+    // Not inside a link popup's frame: it would show there, and mark itself shown.
+    if (window.self !== window.top) return;
+
     const onScroll = debounce(() => {
       const currentPosition = document.documentElement.scrollTop;
       const height = document.body.scrollHeight;
@@ -122,7 +125,11 @@ export const NewsletterAlert = () => {
   };
 
   return (
-    <NewsletterAlertContainer id="test" className={animated ? 'animated' : ''}>
+    <NewsletterAlertContainer
+      id="test"
+      data-newsletter-alert
+      className={animated ? 'animated' : ''}
+    >
       <NewsletterAlertBox>
         <ContentHolder>
           Hey! You may like this{' '}

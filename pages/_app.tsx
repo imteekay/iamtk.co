@@ -4,6 +4,7 @@ import Script from 'next/script';
 import { ReactNode, useEffect } from 'react';
 
 import '../styles/globals.css';
+import '../styles/link-popup.css';
 import '../styles/night-owl.min.css';
 import { config } from '@fortawesome/fontawesome-svg-core';
 import '@fortawesome/fontawesome-svg-core/styles.css';
@@ -12,6 +13,7 @@ import 'katex/dist/katex.min.css';
 import { ThemeProvider, ThemeProviderProps } from 'next-themes';
 
 import { FullBleedLayout, Layout } from 'Base/components/Layout';
+import { LinkPopups } from 'Base/components/LinkPopup';
 import { SearchBar } from 'Base/components/SearchBar';
 import { SettingsProvider, SettingsSidebar } from 'Base/components/Settings';
 import { pageview, GA_TRACKING_ID } from 'src/lib/tracking/gtag';
@@ -81,6 +83,7 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
           </LayoutComponent>
         </SearchBar>
         <SettingsSidebar />
+        <LinkPopups />
       </SettingsProvider>
     </AppThemeProvider>
   );

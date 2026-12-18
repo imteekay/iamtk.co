@@ -103,6 +103,7 @@ export const SettingsSidebar = () => {
     setFontSize,
     setFadeIn,
     setContentWidth,
+    setLinkPreviews,
     resetSettings,
   } = useSettings();
 
@@ -190,6 +191,18 @@ export const SettingsSidebar = () => {
                   type="checkbox"
                   checked={settings.fadeIn}
                   onChange={(event) => setFadeIn(event.target.checked)}
+                />
+              </SwitchLabel>
+            </Field>
+
+            <Field>
+              <SwitchLabel htmlFor="settings-link-previews">
+                <span>Link previews</span>
+                <input
+                  id="settings-link-previews"
+                  type="checkbox"
+                  checked={settings.linkPreviews}
+                  onChange={(event) => setLinkPreviews(event.target.checked)}
                 />
               </SwitchLabel>
             </Field>

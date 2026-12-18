@@ -27,6 +27,7 @@ type LayoutPropTypes = {
   /** Parent page for the back link. Defaults to home. */
   backLink?: { href: string; label: string };
   showNewsletter?: boolean;
+  linksOut?: number;
 };
 
 export const Layout: FC<LayoutPropTypes> = ({
@@ -41,6 +42,7 @@ export const Layout: FC<LayoutPropTypes> = ({
   minutes,
   backLink = { href: '/', label: 'Home' },
   showNewsletter = true,
+  linksOut,
 }) => {
   const { settings } = useSettings();
 
@@ -68,6 +70,7 @@ export const Layout: FC<LayoutPropTypes> = ({
                 tags={tags}
                 alternativeArticle={alternativeArticle}
                 minutes={minutes}
+                linksOut={linksOut}
               />
             </header>
 

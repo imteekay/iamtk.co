@@ -4,7 +4,8 @@ import { ParsedUrlQuery } from 'querystring';
 
 import { MicroblogLayout } from 'Base/Article/Layout/MicroblogLayout';
 import { Head } from 'Base/components/Head';
-import { Content, MDX, serializeMDX } from 'Base/components/MDX';
+import { Content, MDX } from 'Base/components/MDX';
+import { serializeMDX } from 'Base/components/MDX/serialize';
 import {
   getNestedPaths,
   getNestedPostContent,
