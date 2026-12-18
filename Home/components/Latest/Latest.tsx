@@ -37,7 +37,7 @@ const allStyle = css`
 
 export const Latest: FC<{ items: LatestItem[] }> = ({ items }) => (
   <section id="latest">
-    <h2 className={titleStyle}>latest</h2>
+    <h2 className={titleStyle}>writings</h2>
     <ul className={listStyle}>
       {items.map((item) => (
         <li key={item.link} className={itemStyle}>

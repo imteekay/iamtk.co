@@ -28,12 +28,6 @@ export const Footer: FC = () => (
             <Link href="/writings">Writing</Link>
           </li>
           <li>
-            <Link href="/now">Now</Link>
-          </li>
-          <li>
-            <Link href="/uses">Uses</Link>
-          </li>
-          <li>
             <Link href="/support">Support</Link>
           </li>
           <li>

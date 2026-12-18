@@ -65,9 +65,6 @@ a.is-previewed[data-icon]::after {
 [data-icon='devdotto'] {
   --icon: url(/icons/devdotto.svg);
 }
-[data-icon='github'] {
-  --icon: url(/icons/github.svg);
-}
 [data-icon='google'] {
   --icon: url(/icons/google.svg);
 }

@@ -44,8 +44,6 @@ export type Content = MDXRemoteSerializeResult<
 
 interface MDXPropTypes {
   content: Content;
-  /** End with the post's "Links out" (noghartt.dev). */
-  showLinksOut?: boolean;
 }
 
 /** How many outside links the content uses, for the post's meta line. */
@@ -64,49 +62,15 @@ const components = {
   Venn,
 };
 
-// Every outside link the post uses, once, with its logo or mark, its title from
-// the build when there is one, and how often the post uses it. Each opens its popup.
-const LinksOut = ({
-  links,
-  previews,
-}: {
-  links: LinkOut[];
-  previews: LinkPreviews;
-}) => {
-  const A = createPreviewLink(previews);
-  return (
-    <section className="links-out" aria-label="Links out">
-      <h2>
-        Links out <span className="lp-mono">· {links.length}</span>
-      </h2>
-      <ul>
-        {links.map(({ href, count }) => (
-          <li key={href}>
-            <A href={href}>
-              {previews[href]?.title ||
-                href.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}
-            </A>
-            {count > 1 && <span className="lp-mono">· {count} times</span>}
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-};
-
-export const MDX = ({ content, showLinksOut = false }: MDXPropTypes) => {
+export const MDX = ({ content }: MDXPropTypes) => {
   const previews = content.scope?.linkPreviews as LinkPreviews | undefined;
   const withLinks = useMemo(
     () => ({ ...components, a: createPreviewLink(previews ?? {}) }),
     [previews],
   );
-  const linksOut = (content.scope?.linksOut as LinkOut[] | undefined) ?? [];
   return (
     <>
       <MDXRemote {...content} components={withLinks} />
-      {showLinksOut && linksOut.length > 0 && (
-        <LinksOut links={linksOut} previews={previews ?? {}} />
-      )}
     </>
   );
 };

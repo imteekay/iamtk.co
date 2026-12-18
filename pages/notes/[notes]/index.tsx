@@ -5,7 +5,7 @@ import { ParsedUrlQuery } from 'querystring';
 
 import { Layout } from 'Base/Article/Layout';
 import { Head } from 'Base/components/Head';
-import { Content, linksOutCount, MDX } from 'Base/components/MDX';
+import { Content, MDX } from 'Base/components/MDX';
 import { serializeMDX } from 'Base/components/MDX/serialize';
 import {
   getNestedPaths,
@@ -47,11 +47,10 @@ const Page: NextPage<PageProps> = ({
       words={words}
       status={postMetadata.status}
       updated={postMetadata.updated}
-      linksOut={linksOutCount(content)}
       showSocialLinks
       coverImage={postMetadata.coverImage}
     >
-      <MDX content={content} showLinksOut />
+      <MDX content={content} />
     </Layout>
   </>
 );
