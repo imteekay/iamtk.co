@@ -8,16 +8,17 @@ describe('Home', () => {
 
     cy.contains('TK Kinoshita').should('exist');
 
+    // The home page lists only the latest items; every post is on /writings.
     postsList.forEach(({ title }) => {
+      cy.visit('/writings');
       cy.get('#writings').within(() => {
         cy.contains(title).should('exist');
         cy.contains(title).click();
       });
 
       // Back links point to the parent page (e.g. a series post goes back
-      // to /series), so check it exists, then return home directly.
+      // to /series), so check it exists, then move on.
       cy.get('[data-testid="home-link"]').should('be.visible');
-      cy.visit('/');
     });
   });
 

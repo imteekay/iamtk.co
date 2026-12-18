@@ -5,13 +5,18 @@ const POST = '/2023-in-review';
 const INNER = '/i-read-47-books-in-the-first-6-months-of-2023-now-what';
 const OUTSIDE = 'https://teekay.substack.com/';
 
-const hover = (sel) =>
-  cy
+// A scroll cancels a popup that is about to open (hover is off until the mouse
+// moves again), so let the page settle after scrolling to the link, and hover once.
+const hover = (sel) => {
+  cy.get(sel).first().scrollIntoView();
+  // eslint-disable-next-line cypress/no-unnecessary-waiting -- scrolling and late layout shifts cancel a hover
+  cy.wait(500);
+  return cy
     .get(sel)
     .first()
-    .scrollIntoView()
     .trigger('pointermove', { pointerType: 'mouse' })
     .trigger('mouseover');
+};
 
 // The click that ends a finger's tap. Not cy.click(): that presses with a mouse
 // pointer first, which says the finger is gone. A MouseEvent so a link follows it.
