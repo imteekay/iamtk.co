@@ -15,6 +15,8 @@ type MetaPropTypes = {
   tags: TagPropTypes[];
   alternativeArticle: AlternativeArticleType;
   minutes: number;
+  /** How many outside links the post uses. */
+  linksOut?: number;
 };
 
 export const Meta: FC<MetaPropTypes> = ({
@@ -22,6 +24,7 @@ export const Meta: FC<MetaPropTypes> = ({
   tags,
   alternativeArticle,
   minutes,
+  linksOut,
 }) => (
   <div style={metaStyle}>
     {date && <Author />}
@@ -34,6 +37,7 @@ export const Meta: FC<MetaPropTypes> = ({
         `}
       >
         • {minutes} min read
+        {linksOut ? ` · ${linksOut} links out` : ''}
       </span>
     ) : null}
     <div>

@@ -172,7 +172,8 @@ export const Navbar = () => {
   }, [open]);
 
   return (
-    <Header>
+    // The header's links are navigation: no link preview popups (LinkPopup/links.ts).
+    <Header data-preview-off>
       <Logo href="/" aria-label="TK — home">
         <span>tk</span>
       </Logo>

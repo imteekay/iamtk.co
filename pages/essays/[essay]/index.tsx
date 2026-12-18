@@ -4,7 +4,8 @@ import { ParsedUrlQuery } from 'querystring';
 
 import { Layout } from 'Base/Article/Layout';
 import { Head } from 'Base/components/Head';
-import { Content, MDX, serializeMDX } from 'Base/components/MDX';
+import { Content, linksOutCount, MDX } from 'Base/components/MDX';
+import { serializeMDX } from 'Base/components/MDX/serialize';
 import {
   getNestedPaths,
   getNestedPostContent,
@@ -37,9 +38,10 @@ const Page: NextPage<PageProps> = ({ content, postMetadata, minutes }) => (
       alternativeArticle={postMetadata.alternativeArticle}
       showSocialLinks
       minutes={minutes}
+      linksOut={linksOutCount(content)}
       coverImage={postMetadata.coverImage}
     >
-      <MDX content={content} />
+      <MDX content={content} showLinksOut />
     </Layout>
   </>
 );

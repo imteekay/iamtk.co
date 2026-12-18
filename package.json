@@ -12,7 +12,8 @@
     "typecheck": "tsc",
     "prepare": "husky install",
     "cypress": "cypress open",
-    "update:webperf": "cd packages/scripts && yarn build:repo-content"
+    "update:webperf": "cd packages/scripts && yarn build:repo-content",
+    "update:link-previews": "node packages/scripts/src/linkPreviews/index.mjs"
   },
   "dependencies": {
     "@emotion/css": "^11.7.1",
@@ -30,6 +31,8 @@
     "framer-motion": "^10.12.16",
     "highlight.js": "^11.3.1",
     "kbar": "^0.1.0-beta.23",
+    "micromark": "^4.0.0",
+    "micromark-extension-gfm": "^3.0.0",
     "minisearch": "^3.2.0",
     "next": "13.4.12",
     "next-themes": "^0.4.6",
@@ -69,10 +72,11 @@
     "typescript": "4.6.3"
   },
   "lint-staged": {
-    "*.{js,ts,tsx,css,md}": [
+    "*.{js,ts,tsx}": [
       "eslint --cache --fix",
       "prettier --write"
-    ]
+    ],
+    "*.{css,md}": "prettier --write"
   },
   "resolutions": {
     "**/@types/react": "17.0.39"
