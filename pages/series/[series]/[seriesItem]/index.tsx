@@ -1,3 +1,5 @@
+import { useRouter } from 'next/router';
+
 import type { NextPage } from 'next';
 import { GetStaticProps } from 'next';
 import { getPlaiceholder } from 'plaiceholder';
@@ -24,26 +26,31 @@ type PageProps = {
   minutes: number;
 };
 
-const Page: NextPage<PageProps> = ({ content, postMetadata, minutes }) => (
-  <>
-    <Head
-      title={postMetadata.title}
-      description={postMetadata.description}
-      imageUrl={postMetadata.coverImage?.src}
-    />
-    <Layout
-      tags={postMetadata.tags}
-      title={postMetadata.title}
-      date={postMetadata.date}
-      alternativeArticle={postMetadata.alternativeArticle}
-      minutes={minutes}
-      showSocialLinks
-      coverImage={postMetadata.coverImage}
-    >
-      <MDX content={content} />
-    </Layout>
-  </>
-);
+const Page: NextPage<PageProps> = ({ content, postMetadata, minutes }) => {
+  const router = useRouter();
+
+  return (
+    <>
+      <Head
+        title={postMetadata.title}
+        description={postMetadata.description}
+        imageUrl={postMetadata.coverImage?.src}
+      />
+      <Layout
+        backLink={{ href: `/series/${router.query.series}`, label: 'Series' }}
+        tags={postMetadata.tags}
+        title={postMetadata.title}
+        date={postMetadata.date}
+        alternativeArticle={postMetadata.alternativeArticle}
+        minutes={minutes}
+        showSocialLinks
+        coverImage={postMetadata.coverImage}
+      >
+        <MDX content={content} />
+      </Layout>
+    </>
+  );
+};
 
 export async function getStaticPaths() {
   return {

@@ -6,7 +6,6 @@ import 'reactflow/dist/style.css';
 
 import { Dialog } from 'Base/LinksGraph/Dialog';
 import { Head } from 'Base/components/Head';
-import { Navbar } from 'Base/components/Navbar';
 import { useReactFlowAttributionRemoval } from 'Base/hooks/useReactFlowAttributionRemoval';
 import { topics } from 'data/web-performance-topics-content';
 
@@ -380,13 +379,21 @@ const Page: NextPage = () => {
         description="Learning & Improving with TK —— Web Performance Roadmap"
         imageUrl="/web-performance-roadmap.png"
       />
-      <Navbar />
-      <ReactFlow
-        nodes={nodes}
-        edges={edges}
-        defaultViewport={{ x: 0, y: 0, zoom: 0.7 }}
-        fitView
-      />
+      <main
+        id="main"
+        style={{
+          height: 'calc(100dvh - var(--navbar-height))',
+          minHeight: 400,
+          touchAction: 'none',
+        }}
+      >
+        <ReactFlow
+          nodes={nodes}
+          edges={edges}
+          defaultViewport={{ x: 0, y: 0, zoom: 0.7 }}
+          fitView
+        />
+      </main>
       <Dialog open={open} onClose={onClose} content={content} />
     </>
   );

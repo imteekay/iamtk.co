@@ -1,7 +1,9 @@
 import type { NextPage } from 'next';
 
+import { BackLink } from 'Base/components/BackLink';
 import { Head } from 'Base/components/Head';
 import { TagInput } from 'Base/components/TagInput';
+import { Title } from 'Base/components/Title';
 
 const defaultTags = { tag1: 'tag1', tag2: 'tag2' };
 
@@ -13,17 +15,13 @@ const Page: NextPage = () => {
         description="Learning & Improving with TK —— Crafting Frontend — Tag Input"
         imageUrl="/logo.jpeg"
       />
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          width: '100%',
-          height: '100%',
-        }}
-      >
-        <TagInput defaultTags={defaultTags} />
-      </div>
+      <main id="main" className="content">
+        <BackLink href="/experiments" label="Experiments" />
+        <Title text="tag input" />
+        <div style={{ display: 'flex', justifyContent: 'center' }}>
+          <TagInput defaultTags={defaultTags} />
+        </div>
+      </main>
     </>
   );
 };

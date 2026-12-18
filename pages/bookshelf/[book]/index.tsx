@@ -5,7 +5,6 @@ import { ParsedUrlQuery } from 'querystring';
 
 import { Layout } from 'Base/Article/Layout';
 import { Head } from 'Base/components/Head';
-import { AnimationLayout } from 'Base/components/Layout/AnimationLayout';
 import { Content, MDX, serializeMDX } from 'Base/components/MDX';
 import {
   getNestedPaths,
@@ -25,13 +24,14 @@ type PageProps = {
 };
 
 const Page: NextPage<PageProps> = ({ content, postMetadata, minutes }) => (
-  <AnimationLayout>
+  <>
     <Head
       title={postMetadata.title}
       description={postMetadata.description}
       imageUrl={postMetadata.coverImage?.src}
     />
     <Layout
+      backLink={{ href: '/bookshelf', label: 'Bookshelf' }}
       tags={postMetadata.tags}
       title={postMetadata.title}
       date={postMetadata.date}
@@ -42,7 +42,7 @@ const Page: NextPage<PageProps> = ({ content, postMetadata, minutes }) => (
     >
       <MDX content={content} />
     </Layout>
-  </AnimationLayout>
+  </>
 );
 
 export async function getStaticPaths() {

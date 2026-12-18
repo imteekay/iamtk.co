@@ -1,7 +1,7 @@
 import type { AppProps, NextWebVitalsMetric } from 'next/app';
 import { useRouter } from 'next/router';
 import Script from 'next/script';
-import { Fragment, ReactNode, useEffect } from 'react';
+import { ReactNode, useEffect } from 'react';
 
 import '../styles/globals.css';
 import '../styles/night-owl.min.css';
@@ -11,7 +11,7 @@ import { AnimatePresence } from 'framer-motion';
 import 'katex/dist/katex.min.css';
 import { ThemeProvider, ThemeProviderProps } from 'next-themes';
 
-import { Layout } from 'Base/components/Layout';
+import { FullBleedLayout, Layout } from 'Base/components/Layout';
 import { SearchBar } from 'Base/components/SearchBar';
 import { SettingsProvider, SettingsSidebar } from 'Base/components/Settings';
 import { pageview, GA_TRACKING_ID } from 'src/lib/tracking/gtag';
@@ -55,7 +55,7 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
     '/web-performance-roadmap',
     '/experiments/links-graph',
   ].includes(router.pathname)
-    ? Fragment
+    ? FullBleedLayout
     : Layout;
 
   return (

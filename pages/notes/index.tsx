@@ -1,10 +1,8 @@
 import type { NextPage } from 'next';
 
-import { HomeLink } from 'Base/Article/HomeLink';
+import { BackLink } from 'Base/components/BackLink';
 import { Head } from 'Base/components/Head';
-import { AnimationLayout } from 'Base/components/Layout/AnimationLayout';
 import { List } from 'Base/components/List';
-import { Navbar } from 'Base/components/Navbar';
 
 const notes = [
   {
@@ -19,6 +17,13 @@ const notes = [
     title: 'How to Learn Complex Skills Quickly',
     description:
       'Notes on the How to Learn Complex Skills Quickly by Justin Sung',
+    target: '',
+    rel: '',
+  },
+  {
+    link: '/notes/how-typescript-is-integrated-in-your-editor',
+    title: 'How TypeScript is integrated in your editor',
+    description: 'Notes on how TypeScript powers editor tooling',
     target: '',
     rel: '',
   },
@@ -38,11 +43,10 @@ const Page: NextPage = () => (
       description="Learning & Improving with TK —— Notes"
       imageUrl="/logo.jpeg"
     />
-    <Navbar />
-    <AnimationLayout>
+    <>
       <main id="main">
         <div className="content">
-          <HomeLink />
+          <BackLink />
           <List
             sectionId="notes"
             titleLink="/notes"
@@ -53,7 +57,7 @@ const Page: NextPage = () => (
           />
         </div>
       </main>
-    </AnimationLayout>
+    </>
   </>
 );
 

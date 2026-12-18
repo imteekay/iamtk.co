@@ -11,16 +11,12 @@ const titleStyle = css`
   font-size: 2em;
   font-style: normal;
   font-weight: 700;
-  color: white;
+  color: var(--color-heading);
   display: block;
   margin-top: 0;
   margin-bottom: 0;
   text-transform: none;
   line-height: 1.25;
-
-  html[data-theme='light'] & {
-    color: #333;
-  }
 `;
 
 export const Layout: FC<LayoutPropTypes> = ({ children, title }) => (

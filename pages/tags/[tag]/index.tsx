@@ -30,6 +30,7 @@ const Page: NextPage<PageProps> = ({ content, postMetadata, minutes }) => (
       imageUrl={postMetadata.coverImage?.src}
     />
     <Layout
+      backLink={{ href: '/tags', label: 'All tags' }}
       tags={postMetadata.tags}
       title={postMetadata.title}
       date={postMetadata.date}

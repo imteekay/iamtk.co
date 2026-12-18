@@ -28,13 +28,9 @@ const postDescriptionStyle = css`
 const linkStyle = css`
   text-decoration: none;
   background: none;
-  color: white;
+  color: var(--color-text);
   margin-bottom: 20px;
   display: block;
-
-  html[data-theme='light'] & {
-    color: #333;
-  }
 `;
 
 export const Post: FC<PostPropTypes> = ({

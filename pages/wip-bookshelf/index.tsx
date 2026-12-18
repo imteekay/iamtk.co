@@ -1,8 +1,8 @@
 import type { NextPage } from 'next';
 
-import { HomeLink } from 'Base/Article/HomeLink';
+import { BackLink } from 'Base/components/BackLink';
 import { Head } from 'Base/components/Head';
-import { Navbar } from 'Base/components/Navbar';
+import { Title } from 'Base/components/Title';
 import { Bookshelf } from 'Home/components/Bookshelf/Interactive/Bookshelf';
 
 const Page: NextPage = () => (
@@ -13,11 +13,10 @@ const Page: NextPage = () => (
       imageUrl="/bookshelf.jpg"
       noindex
     />
-    <Navbar />
     <main id="main">
       <div className="content">
-        <HomeLink />
-        <h1>Bookshelf</h1>
+        <BackLink href="/bookshelf" label="Bookshelf" />
+        <Title text="bookshelf" />
         <Bookshelf />
       </div>
     </main>

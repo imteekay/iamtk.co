@@ -1,1 +1,1 @@
-export { Layout } from './Layout';
+export { Layout, FullBleedLayout } from './Layout';

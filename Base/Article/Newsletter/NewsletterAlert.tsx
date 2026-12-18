@@ -7,11 +7,11 @@ const NewsletterAlertContainer = styled.div`
   position: fixed;
   bottom: 120px;
   right: 130px;
-  width: 300px;
+  width: min(300px, calc(100% - 32px));
   font-size: 12px;
   line-height: 1.5em;
-  background-color: #40a578;
-  color: white;
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
   box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
   padding: 10px;
   border-radius: 6px;
@@ -64,7 +64,7 @@ const NewsletterAlertContainer = styled.div`
     );
   }
 
-  @media (max-width: 600px) {
+  @media (max-width: 767px) {
     display: none;
   }
 `;
@@ -78,7 +78,10 @@ const ContentHolder = styled.div`
   padding-right: 8px;
 `;
 
-const CloseButton = styled.a`
+const CloseButton = styled.button`
+  background: none;
+  border: 0;
+  color: inherit;
   padding: 6px;
   position: absolute;
   top: 0;
@@ -124,6 +127,7 @@ export const NewsletterAlert = () => {
         <ContentHolder>
           Hey! You may like this{' '}
           <a
+            style={{ color: 'inherit' }}
             target="_blank"
             rel="noreferrer"
             href="https://teekay.substack.com"
@@ -133,7 +137,7 @@ export const NewsletterAlert = () => {
           </a>{' '}
           if you&apos;re enjoying this blog. ❤
         </ContentHolder>
-        <CloseButton role="button" onClick={closeAlert}>
+        <CloseButton type="button" aria-label="Close" onClick={closeAlert}>
           ✖
         </CloseButton>
       </NewsletterAlertBox>

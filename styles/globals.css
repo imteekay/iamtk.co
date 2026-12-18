@@ -11,8 +11,8 @@ html {
 }
 
 body {
-  background: black;
-  color: white;
+  background: var(--color-bg);
+  color: var(--color-text);
   font-size: 15px;
   font-family: 'Menlo', monospace;
   font-weight: 400;
@@ -29,21 +29,62 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-[data-theme='light'] body {
-  background: white;
-  color: #333;
-}
-
-/* Dark theme (default). */
+/*
+ * Design tokens. Dark theme is the default; light theme overrides.
+ * Breakpoints (keep in sync with Base/mediaQuery.ts):
+ *   mobile < 576px, tablet 576px-991px, desktop >= 992px.
+ */
 :root {
+  --color-bg: #000000;
+  --color-surface: #141414;
+  --color-surface-hover: #1f1f1f;
+  --color-text: #ffffff;
+  --color-heading: #eeeeee;
+  --color-text-muted: #a8a8a8;
+  --color-border: #333333;
+  --color-border-strong: #5c5c5c;
+  --color-link-underline: #d1d1d1;
+  --color-accent: #40a578;
+  --color-on-accent: #ffffff;
+  --color-overlay: rgba(0, 0, 0, 0.7);
+  --color-code-bg: #303e80;
+  --color-pre-bg: #292929e8;
+
+  /* Kept for existing table/graph styles. */
   --color-canvas-default: #0d1117;
   --color-canvas-subtle: #161b22;
   --color-border-default: #30363d;
   --color-border-muted: #21262d;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --radius: 8px;
+  --content-width: 680px;
+  --page-padding: clamp(16px, 4vw, 32px);
+  --navbar-height: 72px;
+  --tap-size: 44px;
 }
 
-/* Light theme. */
-[data-theme='light'] {
+html[data-theme='light'] {
+  --color-bg: #ffffff;
+  --color-surface: #f6f8fa;
+  --color-surface-hover: #eceff2;
+  --color-text: #333333;
+  --color-heading: #333333;
+  --color-text-muted: #6a6a6a;
+  --color-border: #d0d7de;
+  --color-border-strong: #a5a5a5;
+  --color-link-underline: #a5a5a5;
+  --color-accent: #2f8a62;
+  --color-on-accent: #ffffff;
+  --color-overlay: rgba(0, 0, 0, 0.45);
+  --color-code-bg: #dbdff1;
+  --color-pre-bg: #292929e8;
+
   --color-canvas-default: #ffffff;
   --color-canvas-subtle: #f6f8fa;
   --color-border-default: #d0d7de;
@@ -60,7 +101,7 @@ article h1 {
   font-size: 2em;
   font-style: normal;
   font-weight: 700;
-  color: white;
+  color: var(--color-heading);
   display: block;
   margin-top: 0;
   margin-bottom: 0;
@@ -68,9 +109,6 @@ article h1 {
   line-height: 1.25;
 }
 
-[data-theme='light'] article h1 {
-  color: #333;
-}
 
 article h2 {
   position: relative;
@@ -80,27 +118,21 @@ article h2 {
   letter-spacing: normal;
   margin-top: 2rem;
   margin-bottom: 0.5rem;
-  color: #eee;
+  color: var(--color-heading);
   display: block;
   line-height: 40px;
 }
 
-[data-theme='light'] article h2 {
-  color: #333;
-}
 
 article h3 {
   margin-top: 0.9rem;
   margin-bottom: 0.5rem;
   font-size: 1.2em;
   font-weight: bold;
-  color: #eee;
+  color: var(--color-heading);
   line-height: 30px;
 }
 
-[data-theme='light'] article h3 {
-  color: #333;
-}
 
 article img {
   width: 100%;
@@ -115,23 +147,19 @@ article blockquote {
   padding: 0.5em 10px;
   font-size: 1.1em;
   font-size: 1.4em;
-  color: #666;
   margin-top: 1.5em;
   text-align: center;
   line-height: 1.25;
-  color: #eee;
+  color: var(--color-heading);
   word-spacing: -4px;
   letter-spacing: -1px;
   position: relative;
   line-height: 30px;
 }
 
-[data-theme='light'] article blockquote {
-  color: #333;
-}
 
 article blockquote::before {
-  color: #eee;
+  color: var(--color-heading);
   content: '\201C';
   font-size: 1.5em;
   line-height: 0.1em;
@@ -141,35 +169,21 @@ article blockquote::before {
   left: -15px;
 }
 
-[data-theme='light'] article blockquote::before {
-  color: #333;
-}
 
 a,
 article a {
-  color: white;
-  text-decoration-color: rgb(209 209 209);
+  color: var(--color-text);
+  text-decoration-color: var(--color-link-underline);
   text-decoration-thickness: 1px;
   text-decoration-skip-ink: none;
   text-underline-offset: 4px;
 }
 
 a:hover {
-  text-decoration-color: white;
+  text-decoration-color: var(--color-text);
 }
 
-[data-theme='light'] a,
-[data-theme='light'] article a {
-  color: #333;
-  text-decoration-color: rgb(165 165 165);
-  text-decoration-thickness: 1px;
-  text-decoration-skip-ink: none;
-  text-underline-offset: 4px;
-}
 
-[data-theme='light'] a:hover {
-  text-decoration-color: black;
-}
 
 article .series ul,
 article .tags ul {
@@ -210,7 +224,7 @@ article span.katex-display {
   margin: 2.5em 0;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 992px) {
   article.post .side-by-side {
     margin: 30px 0;
     margin-left: calc(-1 * (90vw - 760px) / 2);
@@ -289,39 +303,17 @@ a.icon:hover {
   background-image: linear-gradient(
     transparent,
     transparent 6px,
-    white 6px,
-    white
+    var(--color-text) 6px,
+    var(--color-text)
   );
 }
 
-[data-theme='light'] h1 a:hover,
-[data-theme='light'] h2 a:hover,
-[data-theme='light'] h3 a:hover,
-[data-theme='light'] h4 a:hover,
-[data-theme='light'] h5 a:hover,
-[data-theme='light'] h6 a:hover,
-[data-theme='light'] p a.icon:hover,
-[data-theme='light'] a.icon:hover {
-  background-repeat: repeat-x;
-  background-position: bottom;
-  background-size: 100% 6px;
-  background-image: linear-gradient(
-    transparent,
-    transparent 6px,
-    #333 6px,
-    #333
-  );
-}
 
 p a.icon:hover,
 a.icon:hover {
-  color: white;
+  color: var(--color-text);
 }
 
-[data-theme='light'] p a.icon:hover,
-[data-theme='light'] a.icon:hover {
-  color: #333;
-}
 
 p.no-margin {
   margin: 0;
@@ -337,10 +329,10 @@ p.no-margin-top {
 
 .content {
   width: 100%;
-  max-width: var(--content-max-width, 680px);
+  max-width: var(--content-max-width, var(--content-width));
   flex: 1;
-  padding-left: 1rem;
-  padding-right: 1rem;
+  padding-left: var(--page-padding);
+  padding-right: var(--page-padding);
   margin-left: auto;
   margin-right: auto;
   margin-top: 4rem;
@@ -349,7 +341,7 @@ p.no-margin-top {
 
 .content pre {
   padding: 0;
-  background-color: #292929e8;
+  background-color: var(--color-pre-bg);
   border: 0;
   margin: 20px 0;
   -webkit-box-shadow: 3px 3px 10px 1px rgba(0, 0, 0, 0.75);
@@ -370,7 +362,7 @@ p.no-margin-top {
 }
 
 .content hr {
-  border: 0.5px solid #ccc;
+  border: 0.5px solid var(--color-border-strong);
   width: 80px;
   margin: 40px auto;
 }
@@ -383,7 +375,7 @@ pre {
   line-height: 22px;
   -webkit-border-radius: 4px;
   border-radius: 4px;
-  border: 1px dotted #666;
+  border: 1px dotted var(--color-border-strong);
   overflow-x: auto;
 }
 
@@ -391,11 +383,12 @@ code {
   -webkit-border-radius: 2px;
   border-radius: 2px;
   padding: 1px 5px;
-  background-color: #303e80;
+  background-color: var(--color-code-bg);
 }
 
-[data-theme='light'] code:not(pre code) {
-  background-color: #dbdff1;
+
+pre code {
+  background: none;
 }
 
 pre code {
@@ -406,15 +399,15 @@ pre code {
 
 a.link {
   text-decoration: none;
-  color: white;
+  color: var(--color-text);
   background-repeat: repeat-x;
   background-position: bottom;
   background-size: 100% 6px;
   background-image: linear-gradient(
     transparent,
     transparent 5px,
-    white 5px,
-    white
+    var(--color-text) 5px,
+    var(--color-text)
   );
 }
 
@@ -438,7 +431,7 @@ a.link {
   display: inline-block;
   vertical-align: middle;
   margin-right: 15px;
-  border-right: 1px solid #4a4a4a;
+  border-right: 1px solid var(--color-border);
 }
 
 .footer li a {
@@ -455,19 +448,16 @@ a.link {
 }
 
 .footer a {
-  color: white;
+  color: var(--color-text);
   text-decoration: none;
 }
 
-[data-theme='light'] .footer a {
-  color: #333;
-}
 
 .footer .footer-right {
   margin-bottom: 20px;
 }
 
-@media (min-width: 760px) {
+@media (min-width: 768px) {
   .footer {
     display: flex;
     justify-content: space-between;
@@ -517,4 +507,46 @@ th {
 
 table img {
   background-color: transparent;
+}
+
+/* Responsive media: never wider than the viewport. */
+img,
+video,
+iframe,
+svg {
+  max-width: 100%;
+}
+
+article iframe {
+  width: 100%;
+}
+
+.content pre {
+  max-width: 100%;
+}
+
+@media (max-width: 575px) {
+  .content {
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  article h2 {
+    font-size: 1.4em;
+    line-height: 1.35;
+  }
+
+  article blockquote {
+    font-size: 1.15em;
+  }
+
+  .footer li {
+    margin-bottom: 8px;
+  }
+}
+
+/* Visible keyboard focus everywhere. */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }

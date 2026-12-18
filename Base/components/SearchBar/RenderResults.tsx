@@ -9,7 +9,8 @@ const groupNameStyle: CSSProperties = {
   fontSize: '10px',
   textTransform: 'uppercase',
   letterSpacing: '1px',
-  background: '#1b1b1b',
+  background: 'var(--color-surface)',
+  color: 'var(--color-text-muted)',
 };
 
 export const RenderResults: FC = () => {

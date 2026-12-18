@@ -1,6 +1,6 @@
+import styled from '@emotion/styled';
 import { faSlidersH } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import styled from '@emotion/styled';
 
 import { useSettings } from './SettingsContext';
 
@@ -16,10 +16,6 @@ const Button = styled.button`
   color: inherit;
   cursor: pointer;
   padding: 0;
-
-  html[data-theme='light'] & {
-    color: #333;
-  }
 `;
 
 export const SettingsToggle = () => {

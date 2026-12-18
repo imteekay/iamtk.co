@@ -95,8 +95,10 @@ function createFadeComponent(tag: string) {
 // scroll-triggered fade-in, controlled globally via the fade-in setting.
 // Pass this into `MDXRemote`'s `components` prop so every article gets the
 // effect without needing to opt in per file.
-export const fadeComponents: Record<string, ComponentType<unknown>> =
-  Object.fromEntries(FADE_TAGS.map((tag) => [tag, createFadeComponent(tag)]));
+export const fadeComponents: Record<
+  string,
+  ComponentType<unknown>
+> = Object.fromEntries(FADE_TAGS.map((tag) => [tag, createFadeComponent(tag)]));
 
 interface SmoothRenderPropTypes {
   children: ReactNode;

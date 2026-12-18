@@ -1,16 +1,36 @@
 import { css } from '@emotion/css';
 
-export const titleStyle = css`
+const base = css`
   letter-spacing: 0.01em;
-  font-size: 2.2em;
   font-style: normal;
   font-weight: 700;
-  color: white;
+  color: var(--color-heading);
+  display: block;
+  text-transform: none;
+`;
+
+/** Page / section title (index pages and home sections). */
+export const titleStyle = css`
+  ${base};
+  font-size: 2.2em;
   margin-top: 3rem;
   margin-bottom: 0.1rem;
-  display: block;
 
-  html[data-theme='light'] & {
-    color: #333;
+  @media (max-width: 575px) {
+    font-size: 1.8em;
+    margin-top: 2rem;
+  }
+`;
+
+/** Article title (top of a post). */
+export const articleTitleStyle = css`
+  ${base};
+  font-size: 2em;
+  margin-top: 0;
+  margin-bottom: 0;
+  line-height: 1.25;
+
+  @media (max-width: 575px) {
+    font-size: 1.6em;
   }
 `;
