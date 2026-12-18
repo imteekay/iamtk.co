@@ -121,7 +121,7 @@ function fetchArticle(href: string): Promise<string | null> {
           if (!article) return null;
           article
             .querySelectorAll(
-              'script, noscript, iframe, header, footer, .footer, nav, a[href="#main"], [data-newsletter-alert]',
+              'script, noscript, iframe, header, footer, .footer, nav, a[href="#main"]',
             )
             .forEach((n) => n.remove());
           if (

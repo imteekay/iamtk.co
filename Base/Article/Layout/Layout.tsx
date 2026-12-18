@@ -1,7 +1,5 @@
 import { CSSProperties, FC, useRef } from 'react';
 
-import { NewsletterAlert } from '../Newsletter/NewsletterAlert';
-
 import { CoverImage } from 'Base/Article/CoverImage';
 import { Footer } from 'Base/Article/Layout/Footer';
 import { Meta } from 'Base/Article/Meta';
@@ -29,7 +27,6 @@ type LayoutPropTypes = {
   words?: number;
   /** Parent page for the back link. Defaults to home. */
   backLink?: { href: string; label: string };
-  showNewsletter?: boolean;
   linksOut?: number;
   status?: 'seedling' | 'growing' | 'evergreen';
   updated?: string;
@@ -47,7 +44,6 @@ export const Layout: FC<LayoutPropTypes> = ({
   minutes,
   words,
   backLink = { href: '/', label: 'Home' },
-  showNewsletter = true,
   linksOut,
   status,
   updated,
@@ -103,7 +99,6 @@ export const Layout: FC<LayoutPropTypes> = ({
             <TableOfContents articleRef={articleRef} />
 
             {children}
-            {showNewsletter && <NewsletterAlert />}
             {showSocialLinks && <SocialLinks />}
           </article>
           <Footer tags={tags} />

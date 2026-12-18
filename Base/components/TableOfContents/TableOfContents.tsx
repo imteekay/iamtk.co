@@ -7,24 +7,65 @@ type Props = { articleRef: RefObject<HTMLElement> };
 const MIN_SECTIONS = 3;
 const DESKTOP_QUERY = '(min-width: 992px)';
 
+let cancelScroll: (() => void) | null = null;
+
+const easeInOutCubic = (t: number) =>
+  t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+/**
+ * Eased scroll to a heading, at any distance. The target is re-read every frame
+ * so images loading above it can't make the scroll land short, and any wheel,
+ * touch or key input hands control back to the reader.
+ */
 const goTo = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
   const el = document.getElementById(id);
   if (!el) return;
   event.preventDefault();
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Long smooth scrolls drift while images above load, so only short hops animate.
-  const far = Math.abs(el.getBoundingClientRect().top) > window.innerHeight * 3;
-  el.scrollIntoView({
-    behavior: reduce || far ? 'auto' : 'smooth',
-    block: 'start',
-  });
+  cancelScroll?.();
+
+  const offset = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+  const targetY = () =>
+    Math.max(0, el.getBoundingClientRect().top + window.scrollY - offset);
   window.history.replaceState(null, '', `#${id}`);
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const startY = window.scrollY;
+  const distance = Math.abs(targetY() - startY);
+  if (reduce || distance < 2) {
+    window.scrollTo(0, targetY());
+    return;
+  }
+
+  const duration = Math.min(1100, Math.max(450, 350 + distance * 0.25));
+  const start = performance.now();
+  let frame = 0;
+
+  const stop = () => {
+    cancelAnimationFrame(frame);
+    ['wheel', 'touchstart', 'keydown'].forEach((type) =>
+      window.removeEventListener(type, stop),
+    );
+    cancelScroll = null;
+  };
+  ['wheel', 'touchstart', 'keydown'].forEach((type) =>
+    window.addEventListener(type, stop, { passive: true }),
+  );
+  cancelScroll = stop;
+
+  const step = (now: number) => {
+    const t = Math.min(1, (now - start) / duration);
+    const y = startY + (targetY() - startY) * easeInOutCubic(t);
+    window.scrollTo(0, y);
+    if (t < 1) frame = requestAnimationFrame(step);
+    else stop();
+  };
+  frame = requestAnimationFrame(step);
 };
 
 /**
- * Desktop: a fixed rail to the left of the article. Dots show where you are,
- * the active h2 expands its h3s. When the margin is too narrow it collapses to
- * dots only and opens on hover/focus. Mobile: a "Contents" disclosure above the
+ * Desktop: a fixed rail far to the left of the article. Closed it is only
+ * dots; scrolling reveals the active section's label and its h3 subitems, and
+ * hovering/focusing the rail opens every label. Mobile: a "Contents" disclosure above the
  * article that also names the section being read.
  */
 export const TableOfContents: FC<Props> = ({ articleRef }) => {
@@ -34,8 +75,27 @@ export const TableOfContents: FC<Props> = ({ articleRef }) => {
   const navRef = useRef<HTMLElement>(null);
 
   const [open, setOpen] = useState(false);
-  const [compact, setCompact] = useState(false);
   const [hidden, setHidden] = useState(true);
+  const [scrolling, setScrolling] = useState(false);
+
+  // Open the whole rail while the reader scrolls, close it shortly after.
+  useEffect(() => {
+    let timer = 0;
+    const onScroll = () => {
+      if (window.scrollY < 40) {
+        setScrolling(false);
+        return;
+      }
+      setScrolling(true);
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => setScrolling(false), 1600);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.clearTimeout(timer);
+    };
+  }, []);
 
   // Place the rail beside the article, and decide compact / hidden.
   useEffect(() => {
@@ -53,14 +113,19 @@ export const TableOfContents: FC<Props> = ({ articleRef }) => {
         return;
       }
       const rect = article.getBoundingClientRect();
-      const room = rect.left - 32;
-      const width = Math.min(220, Math.max(0, room - 16));
-      const fits = room >= 168;
-      setCompact(!fits);
-
-      const railWidth = fits ? width : 24;
-      nav.style.setProperty('--toc-width', `${fits ? width : 220}px`);
-      nav.style.left = `${Math.max(12, rect.left - railWidth - 24)}px`;
+      // Dots sit well away from the text; labels grow into the gap between.
+      const GAP = 56;
+      const DOTS = 20;
+      const left = Math.max(
+        16,
+        Math.min(rect.left - GAP - 260, rect.left * 0.3),
+      );
+      const labelWidth = Math.max(0, rect.left - GAP - left - DOTS - 8);
+      nav.style.left = `${left}px`;
+      nav.style.setProperty(
+        '--toc-label-width',
+        `${Math.min(240, labelWidth)}px`,
+      );
 
       // Only while the article is on screen.
       const vh = window.innerHeight;
@@ -90,7 +155,7 @@ export const TableOfContents: FC<Props> = ({ articleRef }) => {
 
   return (
     <>
-      <div className="toc-mobile">
+      <div className="toc-mobile" data-preview-off>
         <button
           type="button"
           className="toc-mobile-toggle"
@@ -130,8 +195,9 @@ export const TableOfContents: FC<Props> = ({ articleRef }) => {
       <nav
         ref={navRef}
         aria-label="Table of contents"
-        className={`toc-rail${compact ? ' is-compact' : ''}${
-          hidden ? ' is-hidden' : ''
+        data-preview-off
+        className={`toc-rail${hidden ? ' is-hidden' : ''}${
+          scrolling ? ' is-open' : ''
         }`}
       >
         <ul>

@@ -254,6 +254,7 @@ article span.katex-display {
     max-width: none;
     margin: 40px 0;
     position: relative;
+    z-index: 1;
     left: 50%;
     transform: translateX(-50%);
   }
@@ -281,8 +282,15 @@ article span.katex-display {
     max-width: none;
     margin: 40px 0;
     position: relative;
+    z-index: 1;
     left: 50%;
     transform: translateX(-50%);
+  }
+
+  /* Everything else in the article also paints above the rail. */
+  article.post > *:not(.toc-rail) {
+    position: relative;
+    z-index: 1;
   }
 }
 
@@ -670,22 +678,17 @@ article h3 {
   .toc-rail {
     display: block;
     position: fixed;
-    top: 150px;
-    z-index: 20;
-    width: var(--toc-width, 200px);
-    max-height: calc(100vh - 180px);
-    overflow-x: hidden;
-    overflow-y: auto;
-    scrollbar-width: none;
+    top: 50%;
+    transform: translateY(-50%);
+    /* Behind the article's content, so wide images and blocks that break out
+     * of the text column cover the rail instead of colliding with it. */
+    z-index: 0;
+    max-height: calc(100vh - 160px);
+    overflow: visible;
     font-size: 12.5px;
     line-height: 1.35;
-    box-sizing: border-box;
-    transition: opacity 0.22s ease, left 0.22s var(--ease-out),
-      width 0.22s var(--ease-out);
-  }
-
-  .toc-rail::-webkit-scrollbar {
-    display: none;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
   }
 
   .toc-rail ul {
@@ -695,13 +698,15 @@ article h3 {
   }
 
   .toc-rail li {
-    margin: 0 0 0.65rem;
+    margin: 0;
   }
 
   .toc-rail a {
     display: flex;
-    align-items: baseline;
-    gap: 0.5rem;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0.4rem 0;
+    pointer-events: none;
     color: var(--color-text-muted);
     text-decoration: none;
     transition: color var(--duration-fast) var(--ease-out);
@@ -712,47 +717,79 @@ article h3 {
     color: var(--color-text);
   }
 
-  .toc-rail .toc-label {
-    min-width: 0;
-    flex: 1 1 auto;
-    overflow-wrap: anywhere;
-  }
-
   .toc-rail .toc-dot {
     flex: 0 0 auto;
-    width: 5px;
-    height: 5px;
-    margin-top: 0.45em;
+    width: 6px;
+    height: 6px;
+    margin: calc(0.675em - 3px) 7px 0;
+    pointer-events: auto;
     border-radius: 50%;
     background: currentColor;
-    opacity: 0.25;
-    transition: opacity var(--duration-fast) var(--ease-out),
-      transform var(--duration-fast) var(--ease-out),
-      background-color var(--duration-fast) var(--ease-out);
+    opacity: 0.3;
+    transition: opacity 0.25s var(--ease-out), transform 0.25s var(--ease-out),
+      background-color 0.25s var(--ease-out);
+  }
+
+  .toc-rail .toc-sub .toc-dot {
+    width: 4px;
+    height: 4px;
+    margin: calc(0.675em - 2px) 8px 0;
+  }
+
+  .toc-rail a.is-active .toc-label {
+    font-weight: 600;
   }
 
   .toc-rail a.is-active .toc-dot {
     opacity: 1;
     background: var(--color-accent);
-    transform: scale(1.3);
+    transform: scale(1.5);
   }
 
+  /* Labels are closed by default and slide out for the active item. They wrap
+   * at the edge of the block so the full text always shows. */
+  .toc-rail .toc-label {
+    display: block;
+    width: var(--toc-label-width, 220px);
+    max-height: 1.35em;
+    overflow: hidden;
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+    transform: translateX(-8px);
+    pointer-events: none;
+    transition: max-height 0.4s var(--ease-out), opacity 0.3s ease,
+      clip-path 0.45s var(--ease-out), transform 0.4s var(--ease-out);
+  }
+
+  .toc-rail a.is-active .toc-label,
+  .toc-rail.is-open .toc-label,
+  .toc-rail:hover .toc-label,
+  .toc-rail:focus-within .toc-label {
+    max-height: 8em;
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: none;
+    pointer-events: auto;
+  }
+
+  /* Subsections nest under their section and unfold while it is being read. */
   .toc-rail .toc-sub {
-    padding-left: 0.9rem;
+    padding-left: 1.1rem;
     max-height: 0;
     opacity: 0;
     overflow: hidden;
-    transition: max-height 0.28s ease, opacity 0.2s ease, margin-top 0.28s ease;
+    transform: translateY(-4px);
+    transition: max-height 0.4s var(--ease-out), opacity 0.3s ease,
+      transform 0.4s var(--ease-out);
   }
 
-  .toc-rail .toc-sec.is-expanded .toc-sub {
+  .toc-rail .toc-sec.is-expanded .toc-sub,
+  .toc-rail.is-open .toc-sub,
+  .toc-rail:hover .toc-sub,
+  .toc-rail:focus-within .toc-sub {
     max-height: 20rem;
     opacity: 1;
-    margin-top: 0.45rem;
-  }
-
-  .toc-rail .toc-sub li {
-    margin-bottom: 0.4rem;
+    transform: none;
   }
 
   .toc-rail.is-hidden {
@@ -761,55 +798,10 @@ article h3 {
     pointer-events: none;
   }
 
-  /* Narrow margin: dots only, open as a card on hover or keyboard focus. */
-  .toc-rail.is-compact {
-    width: 24px;
-    padding: 6px 0;
-  }
-
-  .toc-rail.is-compact .toc-label,
-  .toc-rail.is-compact .toc-sub {
-    display: none;
-  }
-
-  .toc-rail.is-compact li {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 0.85rem;
-  }
-
-  .toc-rail.is-compact a {
-    justify-content: center;
-  }
-
-  .toc-rail.is-compact:hover,
-  .toc-rail.is-compact:focus-within {
-    z-index: 40;
-    width: var(--toc-width, 220px);
-    padding: 12px;
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
-    box-shadow: 0 8px 28px var(--color-overlay);
-  }
-
-  .toc-rail.is-compact:hover .toc-label,
-  .toc-rail.is-compact:focus-within .toc-label {
-    display: block;
-  }
-
-  .toc-rail.is-compact:hover .toc-sec.is-expanded .toc-sub,
-  .toc-rail.is-compact:focus-within .toc-sec.is-expanded .toc-sub {
-    display: block;
-  }
-
-  .toc-rail.is-compact:hover li,
-  .toc-rail.is-compact:focus-within li {
-    display: block;
-  }
-
-  .toc-rail.is-compact:hover a,
-  .toc-rail.is-compact:focus-within a {
-    justify-content: flex-start;
+  @media (prefers-reduced-motion: reduce) {
+    .toc-rail *,
+    .toc-rail {
+      transition: none !important;
+    }
   }
 }

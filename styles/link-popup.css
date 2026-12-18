@@ -650,8 +650,7 @@ a:focus-visible {
 /* A page shown inside a popup's frame (pages/_document.tsx): no site chrome. */
 .embedded body > #__next header,
 .embedded #footer,
-.embedded .footer,
-.embedded [data-newsletter-alert] {
+.embedded .footer {
   display: none !important;
 }
 
