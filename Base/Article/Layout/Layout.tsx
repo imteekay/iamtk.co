@@ -1,4 +1,4 @@
-import { CSSProperties, FC } from 'react';
+import { CSSProperties, FC, useRef } from 'react';
 
 import { NewsletterAlert } from '../Newsletter/NewsletterAlert';
 
@@ -9,6 +9,7 @@ import { SocialLinks } from 'Base/Article/SocialLinks';
 import { BackLink } from 'Base/components/BackLink';
 import { ReadingProgress } from 'Base/components/ReadingProgress';
 import { useSettings } from 'Base/components/Settings';
+import { TableOfContents } from 'Base/components/TableOfContents';
 import { Title } from 'Base/components/Title';
 import {
   Tag,
@@ -52,6 +53,7 @@ export const Layout: FC<LayoutPropTypes> = ({
   updated,
 }) => {
   const { settings } = useSettings();
+  const articleRef = useRef<HTMLElement>(null);
 
   const contentStyle = applySettings
     ? ({
@@ -67,6 +69,7 @@ export const Layout: FC<LayoutPropTypes> = ({
         <div className="content" style={contentStyle}>
           <BackLink href={backLink.href} label={backLink.label} />
           <article
+            ref={articleRef}
             className="post"
             itemScope
             itemType="http://schema.org/BlogPosting"
@@ -96,6 +99,8 @@ export const Layout: FC<LayoutPropTypes> = ({
                 blurDataURL={coverImage.blurDataURL}
               />
             )}
+
+            <TableOfContents articleRef={articleRef} />
 
             {children}
             {showNewsletter && <NewsletterAlert />}

@@ -590,3 +590,226 @@ a {
     scroll-behavior: auto !important;
   }
 }
+
+/* Table of contents: fixed rail on desktop, disclosure on mobile.
+ * Idea from anindya.work/writing: dots + labels, the active h2 expands its h3s,
+ * the rail collapses to dots when the margin is narrow and opens on hover. */
+article h2,
+article h3 {
+  scroll-margin-top: 24px;
+}
+
+.toc-rail {
+  display: none;
+}
+
+.toc-mobile {
+  margin: var(--space-4) 0;
+  font-size: 13px;
+}
+
+.toc-mobile-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 100%;
+  min-height: var(--tap-size);
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--color-text-muted);
+  font: inherit;
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.toc-mobile-toggle:hover {
+  color: var(--color-text);
+}
+
+.toc-mobile-current {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.toc-mobile ul {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.toc-mobile li {
+  margin: 0;
+}
+
+.toc-mobile li.is-sub {
+  padding-left: var(--space-4);
+}
+
+.toc-mobile a {
+  display: block;
+  padding: 6px 0;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.toc-mobile a.is-active {
+  color: var(--color-text);
+  font-weight: bold;
+}
+
+@media (min-width: 992px) {
+  .toc-mobile {
+    display: none;
+  }
+
+  .toc-rail {
+    display: block;
+    position: fixed;
+    top: 150px;
+    z-index: 20;
+    width: var(--toc-width, 200px);
+    max-height: calc(100vh - 180px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: none;
+    font-size: 12.5px;
+    line-height: 1.35;
+    box-sizing: border-box;
+    transition: opacity 0.22s ease, left 0.22s var(--ease-out),
+      width 0.22s var(--ease-out);
+  }
+
+  .toc-rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .toc-rail ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .toc-rail li {
+    margin: 0 0 0.65rem;
+  }
+
+  .toc-rail a {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+
+  .toc-rail a:hover,
+  .toc-rail a.is-active {
+    color: var(--color-text);
+  }
+
+  .toc-rail .toc-label {
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow-wrap: anywhere;
+  }
+
+  .toc-rail .toc-dot {
+    flex: 0 0 auto;
+    width: 5px;
+    height: 5px;
+    margin-top: 0.45em;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.25;
+    transition: opacity var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out),
+      background-color var(--duration-fast) var(--ease-out);
+  }
+
+  .toc-rail a.is-active .toc-dot {
+    opacity: 1;
+    background: var(--color-accent);
+    transform: scale(1.3);
+  }
+
+  .toc-rail .toc-sub {
+    padding-left: 0.9rem;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.28s ease, opacity 0.2s ease, margin-top 0.28s ease;
+  }
+
+  .toc-rail .toc-sec.is-expanded .toc-sub {
+    max-height: 20rem;
+    opacity: 1;
+    margin-top: 0.45rem;
+  }
+
+  .toc-rail .toc-sub li {
+    margin-bottom: 0.4rem;
+  }
+
+  .toc-rail.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  /* Narrow margin: dots only, open as a card on hover or keyboard focus. */
+  .toc-rail.is-compact {
+    width: 24px;
+    padding: 6px 0;
+  }
+
+  .toc-rail.is-compact .toc-label,
+  .toc-rail.is-compact .toc-sub {
+    display: none;
+  }
+
+  .toc-rail.is-compact li {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 0.85rem;
+  }
+
+  .toc-rail.is-compact a {
+    justify-content: center;
+  }
+
+  .toc-rail.is-compact:hover,
+  .toc-rail.is-compact:focus-within {
+    z-index: 40;
+    width: var(--toc-width, 220px);
+    padding: 12px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    box-shadow: 0 8px 28px var(--color-overlay);
+  }
+
+  .toc-rail.is-compact:hover .toc-label,
+  .toc-rail.is-compact:focus-within .toc-label {
+    display: block;
+  }
+
+  .toc-rail.is-compact:hover .toc-sec.is-expanded .toc-sub,
+  .toc-rail.is-compact:focus-within .toc-sec.is-expanded .toc-sub {
+    display: block;
+  }
+
+  .toc-rail.is-compact:hover li,
+  .toc-rail.is-compact:focus-within li {
+    display: block;
+  }
+
+  .toc-rail.is-compact:hover a,
+  .toc-rail.is-compact:focus-within a {
+    justify-content: flex-start;
+  }
+}
