@@ -3,6 +3,8 @@
   "version": "0.1.0",
   "scripts": {
     "dev": "next dev",
+    "generate:feeds": "node scripts/generate-feeds.mjs",
+    "prebuild": "yarn generate:feeds",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",

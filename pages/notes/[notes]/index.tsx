@@ -22,9 +22,15 @@ type PageProps = {
   content: Content;
   postMetadata: PostMetadata;
   minutes: number;
+  words: number;
 };
 
-const Page: NextPage<PageProps> = ({ content, postMetadata, minutes }) => (
+const Page: NextPage<PageProps> = ({
+  content,
+  postMetadata,
+  minutes,
+  words,
+}) => (
   <>
     <Head
       title={postMetadata.title}
@@ -38,6 +44,9 @@ const Page: NextPage<PageProps> = ({ content, postMetadata, minutes }) => (
       date={postMetadata.date}
       alternativeArticle={postMetadata.alternativeArticle}
       minutes={minutes}
+      words={words}
+      status={postMetadata.status}
+      updated={postMetadata.updated}
       linksOut={linksOutCount(content)}
       showSocialLinks
       coverImage={postMetadata.coverImage}
@@ -58,7 +67,7 @@ export const getStaticProps: GetStaticProps<PageProps, Params> = async (
   context,
 ) => {
   const { notes } = context.params!;
-  const { postContent, minutes } = getNestedPostContent('notes', notes);
+  const { postContent, minutes, words } = getNestedPostContent('notes', notes);
   const postMetadata = getNestedPostMetadata('notes', notes);
   const content = await serializeMDX(postContent);
   const plaiceholder = postMetadata.coverImage?.src
@@ -79,6 +88,7 @@ export const getStaticProps: GetStaticProps<PageProps, Params> = async (
         }),
       },
       minutes,
+      words,
     },
   };
 };

@@ -1,7 +1,7 @@
 import { FC } from 'react';
 
 import styled from '@emotion/styled';
-import { motion } from 'framer-motion';
+import { MotionConfig, motion } from 'framer-motion';
 
 const MotionWrapper = styled(motion.div)`
   // width: 100%;
@@ -9,12 +9,14 @@ const MotionWrapper = styled(motion.div)`
 `;
 
 export const AnimationLayout: FC = ({ children }) => (
-  <MotionWrapper
-    initial={{ opacity: 0 }}
-    animate={{ opacity: 1 }}
-    exit={{ opacity: 0 }}
-    transition={{ delay: 0.3 }}
-  >
-    {children}
-  </MotionWrapper>
+  <MotionConfig reducedMotion="user">
+    <MotionWrapper
+      initial={{ opacity: 0, y: 4 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.15, ease: 'easeOut' }}
+    >
+      {children}
+    </MotionWrapper>
+  </MotionConfig>
 );

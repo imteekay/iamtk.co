@@ -21,9 +21,15 @@ type PageProps = {
   content: Content;
   postMetadata: PostMetadata;
   minutes: number;
+  words: number;
 };
 
-const Page: NextPage<PageProps> = ({ content, postMetadata, minutes }) => {
+const Page: NextPage<PageProps> = ({
+  content,
+  postMetadata,
+  minutes,
+  words,
+}) => {
   useEffect(() => {
     const lazyVideos = [].slice.call(document.querySelectorAll('video.lazy'));
 
@@ -59,6 +65,7 @@ const Page: NextPage<PageProps> = ({ content, postMetadata, minutes }) => {
         alternativeArticle={postMetadata.alternativeArticle}
         showSocialLinks
         minutes={minutes}
+        words={words}
         linksOut={linksOutCount(content)}
         coverImage={postMetadata.coverImage}
       >
@@ -79,7 +86,7 @@ export const getStaticProps: GetStaticProps<PageProps, Params> = async (
   context,
 ) => {
   const { slug } = context.params!;
-  const { postContent, minutes } = getPostContent(slug);
+  const { postContent, minutes, words } = getPostContent(slug);
   const postMetadata = getPostMetadata(slug);
   const content = await serializeMDX(postContent);
   const plaiceholder = postMetadata.coverImage?.src
@@ -100,6 +107,7 @@ export const getStaticProps: GetStaticProps<PageProps, Params> = async (
         }),
       },
       minutes,
+      words,
     },
   };
 };
