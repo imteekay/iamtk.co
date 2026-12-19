@@ -5,12 +5,30 @@ const POST = '/2023-in-review';
 const INNER = '/i-read-47-books-in-the-first-6-months-of-2023-now-what';
 const OUTSIDE = 'https://teekay.substack.com/';
 
-// A scroll cancels a popup that is about to open (hover is off until the mouse
-// moves again), so let the page settle after scrolling to the link, and hover once.
+// Any scroll event turns hover off and cancels a popup that is about to open. After
+// scrollIntoView the page keeps scrolling a little while images load and shift the
+// layout, so wait until the scrolling has been quiet for a moment before hovering.
+const settleScroll = () =>
+  cy.window().then(
+    (win) =>
+      new Promise((resolve) => {
+        let t;
+        const done = () => {
+          win.removeEventListener('scroll', quiet);
+          resolve();
+        };
+        const quiet = () => {
+          clearTimeout(t);
+          t = setTimeout(done, 400);
+        };
+        win.addEventListener('scroll', quiet, { passive: true });
+        quiet();
+      }),
+  );
+
 const hover = (sel) => {
   cy.get(sel).first().scrollIntoView();
-  // eslint-disable-next-line cypress/no-unnecessary-waiting -- scrolling and late layout shifts cancel a hover
-  cy.wait(500);
+  settleScroll();
   return cy
     .get(sel)
     .first()

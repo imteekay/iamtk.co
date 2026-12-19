@@ -1,6 +1,4 @@
-import { CSSProperties, FC } from 'react';
-
-import { NewsletterAlert } from '../Newsletter/NewsletterAlert';
+import { CSSProperties, FC, useRef } from 'react';
 
 import { CoverImage } from 'Base/Article/CoverImage';
 import { Footer } from 'Base/Article/Layout/Footer';
@@ -9,6 +7,7 @@ import { SocialLinks } from 'Base/Article/SocialLinks';
 import { BackLink } from 'Base/components/BackLink';
 import { ReadingProgress } from 'Base/components/ReadingProgress';
 import { useSettings } from 'Base/components/Settings';
+import { TableOfContents } from 'Base/components/TableOfContents';
 import { Title } from 'Base/components/Title';
 import {
   Tag,
@@ -28,7 +27,6 @@ type LayoutPropTypes = {
   words?: number;
   /** Parent page for the back link. Defaults to home. */
   backLink?: { href: string; label: string };
-  showNewsletter?: boolean;
   linksOut?: number;
   status?: 'seedling' | 'growing' | 'evergreen';
   updated?: string;
@@ -46,12 +44,12 @@ export const Layout: FC<LayoutPropTypes> = ({
   minutes,
   words,
   backLink = { href: '/', label: 'Home' },
-  showNewsletter = true,
   linksOut,
   status,
   updated,
 }) => {
   const { settings } = useSettings();
+  const articleRef = useRef<HTMLElement>(null);
 
   const contentStyle = applySettings
     ? ({
@@ -67,6 +65,7 @@ export const Layout: FC<LayoutPropTypes> = ({
         <div className="content" style={contentStyle}>
           <BackLink href={backLink.href} label={backLink.label} />
           <article
+            ref={articleRef}
             className="post"
             itemScope
             itemType="http://schema.org/BlogPosting"
@@ -97,8 +96,9 @@ export const Layout: FC<LayoutPropTypes> = ({
               />
             )}
 
+            <TableOfContents articleRef={articleRef} />
+
             {children}
-            {showNewsletter && <NewsletterAlert />}
             {showSocialLinks && <SocialLinks />}
           </article>
           <Footer tags={tags} />

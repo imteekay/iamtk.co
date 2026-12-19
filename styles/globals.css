@@ -254,6 +254,7 @@ article span.katex-display {
     max-width: none;
     margin: 40px 0;
     position: relative;
+    z-index: 1;
     left: 50%;
     transform: translateX(-50%);
   }
@@ -281,8 +282,15 @@ article span.katex-display {
     max-width: none;
     margin: 40px 0;
     position: relative;
+    z-index: 1;
     left: 50%;
     transform: translateX(-50%);
+  }
+
+  /* Everything else in the article also paints above the rail. */
+  article.post > *:not(.toc-rail) {
+    position: relative;
+    z-index: 1;
   }
 }
 
@@ -588,5 +596,212 @@ a {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Table of contents: fixed rail on desktop, disclosure on mobile.
+ * Idea from anindya.work/writing: dots + labels, the active h2 expands its h3s,
+ * the rail collapses to dots when the margin is narrow and opens on hover. */
+article h2,
+article h3 {
+  scroll-margin-top: 24px;
+}
+
+.toc-rail {
+  display: none;
+}
+
+.toc-mobile {
+  margin: var(--space-4) 0;
+  font-size: 13px;
+}
+
+.toc-mobile-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 100%;
+  min-height: var(--tap-size);
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--color-text-muted);
+  font: inherit;
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.toc-mobile-toggle:hover {
+  color: var(--color-text);
+}
+
+.toc-mobile-current {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.toc-mobile ul {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.toc-mobile li {
+  margin: 0;
+}
+
+.toc-mobile li.is-sub {
+  padding-left: var(--space-4);
+}
+
+.toc-mobile a {
+  display: block;
+  padding: 6px 0;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.toc-mobile a.is-active {
+  color: var(--color-text);
+  font-weight: bold;
+}
+
+@media (min-width: 992px) {
+  .toc-mobile {
+    display: none;
+  }
+
+  .toc-rail {
+    display: block;
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    /* Behind the article's content, so wide images and blocks that break out
+     * of the text column cover the rail instead of colliding with it. */
+    z-index: 0;
+    max-height: calc(100vh - 160px);
+    overflow: visible;
+    font-size: 12.5px;
+    line-height: 1.35;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .toc-rail ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .toc-rail li {
+    margin: 0;
+  }
+
+  .toc-rail a {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0.4rem 0;
+    pointer-events: none;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+
+  .toc-rail a:hover,
+  .toc-rail a.is-active {
+    color: var(--color-text);
+  }
+
+  .toc-rail .toc-dot {
+    flex: 0 0 auto;
+    width: 6px;
+    height: 6px;
+    margin: calc(0.675em - 3px) 7px 0;
+    pointer-events: auto;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.3;
+    transition: opacity 0.25s var(--ease-out), transform 0.25s var(--ease-out),
+      background-color 0.25s var(--ease-out);
+  }
+
+  .toc-rail .toc-sub .toc-dot {
+    width: 4px;
+    height: 4px;
+    margin: calc(0.675em - 2px) 8px 0;
+  }
+
+  .toc-rail a.is-active .toc-label {
+    font-weight: 600;
+  }
+
+  .toc-rail a.is-active .toc-dot {
+    opacity: 1;
+    background: var(--color-accent);
+    transform: scale(1.5);
+  }
+
+  /* Labels are closed by default and slide out for the active item. They wrap
+   * at the edge of the block so the full text always shows. */
+  .toc-rail .toc-label {
+    display: block;
+    width: var(--toc-label-width, 220px);
+    max-height: 1.35em;
+    overflow: hidden;
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+    transform: translateX(-8px);
+    pointer-events: none;
+    transition: max-height 0.4s var(--ease-out), opacity 0.3s ease,
+      clip-path 0.45s var(--ease-out), transform 0.4s var(--ease-out);
+  }
+
+  .toc-rail a.is-active .toc-label,
+  .toc-rail.is-open .toc-label,
+  .toc-rail:hover .toc-label,
+  .toc-rail:focus-within .toc-label {
+    max-height: 8em;
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: none;
+    pointer-events: auto;
+  }
+
+  /* Subsections nest under their section and unfold while it is being read. */
+  .toc-rail .toc-sub {
+    padding-left: 1.1rem;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transform: translateY(-4px);
+    transition: max-height 0.4s var(--ease-out), opacity 0.3s ease,
+      transform 0.4s var(--ease-out);
+  }
+
+  .toc-rail .toc-sec.is-expanded .toc-sub,
+  .toc-rail.is-open .toc-sub,
+  .toc-rail:hover .toc-sub,
+  .toc-rail:focus-within .toc-sub {
+    max-height: 20rem;
+    opacity: 1;
+    transform: none;
+  }
+
+  .toc-rail.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .toc-rail *,
+    .toc-rail {
+      transition: none !important;
+    }
   }
 }
