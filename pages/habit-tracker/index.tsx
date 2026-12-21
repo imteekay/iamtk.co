@@ -1,91 +1,178 @@
+import { useRouter } from 'next/router';
+import { useEffect, useMemo, useState } from 'react';
+
+import { css, injectGlobal } from '@emotion/css';
 import styled from '@emotion/styled';
-import { GetStaticProps } from 'next';
-import { ActivityCalendar } from 'react-activity-calendar';
+import { MotionConfig } from 'framer-motion';
+import type { GetStaticProps } from 'next';
+import { useTheme } from 'next-themes';
 
 import { BackLink } from 'Base/components/BackLink';
 import { Head } from 'Base/components/Head';
 import { Title } from 'Base/components/Title';
-import absWorkout from 'data/habit-tracker/abs-workout';
-import backWorkout from 'data/habit-tracker/back-workout';
-import drinkWater from 'data/habit-tracker/drink-water';
-import meditation from 'data/habit-tracker/meditation';
-import moisturizer from 'data/habit-tracker/moisturizer';
-import plyometrics from 'data/habit-tracker/plyometrics';
-import practiceGuitar from 'data/habit-tracker/practice-guitar';
-import readBook from 'data/habit-tracker/read-book';
-import running from 'data/habit-tracker/running';
-import studyMl from 'data/habit-tracker/study-ml';
-import sunscreen from 'data/habit-tracker/sunscreen';
-
-type Activity = { date: string; count: number; level: number };
-
-type HabitData = Record<string, Activity[]>;
+import { habitRegistry } from 'data/habit-tracker/registry';
+import {
+  CategoryFilter,
+  HabitCard,
+  HabitControls,
+  StatusFilter,
+} from 'src/features/habit-tracker';
+import { buildHabitYearMap, type CompactHabitYear } from 'src/lib/habits';
 
 type Props = {
-  data: HabitData;
+  years: number[];
+  byYear: Record<number, CompactHabitYear[]>;
 };
 
 export const getStaticProps: GetStaticProps<Props> = () => {
+  const referenceIsoDate = new Date().toISOString().slice(0, 10);
+  const { years, byYear } = buildHabitYearMap(habitRegistry, referenceIsoDate);
+
   return {
     props: {
-      data: {
-        sunscreen,
-        'study-ml': studyMl,
-        'back-workout': backWorkout,
-        'abs-workout': absWorkout,
-        plyometrics,
-        running,
-        'practice-guitar': practiceGuitar,
-        'read-book': readBook,
-        'drink-water': drinkWater,
-        moisturizer,
-        meditation,
-      },
+      years,
+      byYear,
     },
   };
 };
 
-const CalendarScroller = styled.div`
-  overflow-x: auto;
-  padding-bottom: var(--space-2);
-  margin-bottom: var(--space-5);
-  -webkit-overflow-scrolling: touch;
+const contentWideClass = css`
+  max-width: min(var(--wide-width, 960px), 100%);
 `;
 
-const HabitTitle = styled.h2`
-  font-size: 1.1em;
-  text-transform: capitalize;
-  margin: var(--space-5) 0 var(--space-2);
+const EmptyState = styled.p`
+  margin: var(--space-6) 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm, 13px);
 `;
 
-export default function HabitTracker({ data }: Props) {
+let tooltipStylesInjected = false;
+
+function ensureTooltipStyles() {
+  if (tooltipStylesInjected || typeof document === 'undefined') return;
+  tooltipStylesInjected = true;
+  injectGlobal`
+    .react-activity-calendar__tooltip {
+      width: max-content;
+      max-width: calc(100vw - 24px);
+      padding: 4px 8px;
+      border-radius: var(--radius-sm, 4px);
+      border: 1px solid var(--color-border-strong);
+      background: var(--color-surface);
+      color: var(--color-text);
+      font-family: var(--font-mono, 'Menlo', monospace);
+      font-size: 12px;
+      line-height: 1.4;
+      z-index: 120;
+    }
+  `;
+}
+
+export default function HabitTracker({ years, byYear }: Props) {
+  const router = useRouter();
+  const { resolvedTheme } = useTheme();
+
+  const [mounted, setMounted] = useState(false);
+  const [selectedYear, setSelectedYear] = useState<number>(
+    years[0] ?? new Date().getFullYear(),
+  );
+  const [statusFilter, setStatusFilter] = useState<StatusFilter>('active');
+  const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>('all');
+
+  useEffect(() => {
+    setMounted(true);
+    ensureTooltipStyles();
+  }, []);
+
+  useEffect(() => {
+    if (!router.isReady) return;
+    const rawYear = Array.isArray(router.query.year)
+      ? router.query.year[0]
+      : router.query.year;
+    if (!rawYear) return;
+    const parsed = Number(rawYear);
+    if (years.includes(parsed)) {
+      setSelectedYear(parsed);
+    }
+  }, [router.isReady, router.query.year, years]);
+
+  const handleSelectYear = (year: number) => {
+    setSelectedYear(year);
+    router.replace(
+      { pathname: router.pathname, query: { year: String(year) } },
+      undefined,
+      { shallow: true },
+    );
+  };
+
+  const colorScheme: 'light' | 'dark' =
+    mounted && resolvedTheme === 'light' ? 'light' : 'dark';
+
+  const yearHabits = useMemo(
+    () => byYear[selectedYear] ?? [],
+    [byYear, selectedYear],
+  );
+
+  const visibleHabits = useMemo(
+    () =>
+      yearHabits.filter((habit) => {
+        if (statusFilter === 'active' && habit.status !== 'active') {
+          return false;
+        }
+        if (categoryFilter !== 'all' && habit.category !== categoryFilter) {
+          return false;
+        }
+        return true;
+      }),
+    [yearHabits, statusFilter, categoryFilter],
+  );
+
+  const totalCheckIns = useMemo(
+    () =>
+      visibleHabits.reduce((sum, habit) => sum + habit.stats.completedDays, 0),
+    [visibleHabits],
+  );
+
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <Head
         title="TK —— Habit Tracker"
-        description="Learning & Improving with TK —— Habit Tracker"
+        description="Learning & Improving with TK —— Per-year habit tracker"
         imageUrl="/logo.jpeg"
       />
       <main id="main">
-        <div className="content" style={{ maxWidth: 'min(960px, 100%)' }}>
+        <div className={`content ${contentWideClass}`}>
           <BackLink href="/projects" label="Projects" />
           <Title text="habit tracker" />
-          {Object.entries(data).map(([habit, entry]) => (
-            <section key={habit}>
-              <HabitTitle>{habit.replace(/-/g, ' ')}</HabitTitle>
-              <CalendarScroller>
-                <ActivityCalendar
-                  data={entry}
-                  showMonthLabels
-                  blockSize={11}
-                  blockMargin={3}
-                  fontSize={12}
-                />
-              </CalendarScroller>
-            </section>
-          ))}
+
+          <HabitControls
+            years={years}
+            selectedYear={selectedYear}
+            onSelectYear={handleSelectYear}
+            statusFilter={statusFilter}
+            onSelectStatus={setStatusFilter}
+            categoryFilter={categoryFilter}
+            onSelectCategory={setCategoryFilter}
+            visibleCount={visibleHabits.length}
+            totalCheckIns={totalCheckIns}
+          />
+
+          {visibleHabits.length === 0 ? (
+            <EmptyState>
+              No habits match this filter for {selectedYear}.
+            </EmptyState>
+          ) : (
+            visibleHabits.map((habit) => (
+              <HabitCard
+                key={`${habit.id}-${selectedYear}`}
+                habit={habit}
+                year={selectedYear}
+                colorScheme={colorScheme}
+              />
+            ))
+          )}
         </div>
       </main>
-    </>
+    </MotionConfig>
   );
 }
