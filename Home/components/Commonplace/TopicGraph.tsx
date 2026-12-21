@@ -41,12 +41,14 @@ export const TopicGraph = ({ topics, connections }: Props) => {
           fontSize: 11,
           padding: 4,
           border: `2px solid ${topic.color}`,
-          background: `${topic.color}${topic.resourceCount ? '33' : '11'}`,
-          color: 'inherit',
+          background: `color-mix(in srgb, ${topic.color} ${
+            topic.resourceCount ? '18%' : '6%'
+          }, var(--color-surface))`,
+          color: 'var(--color-text)',
           boxShadow: topic.resourceCount
-            ? `0 0 ${8 + topic.depth / 4}px ${topic.color}`
+            ? `0 0 0 2px color-mix(in srgb, ${topic.color} 22%, transparent)`
             : 'none',
-          opacity: topic.resourceCount ? 1 : 0.55,
+          opacity: topic.resourceCount ? 1 : 0.6,
         },
       };
     });

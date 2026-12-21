@@ -5,7 +5,7 @@ import { ReactNode, useEffect } from 'react';
 
 import '../styles/globals.css';
 import '../styles/link-popup.css';
-import '../styles/night-owl.min.css';
+import '../styles/syntax.css';
 import { config } from '@fortawesome/fontawesome-svg-core';
 import '@fortawesome/fontawesome-svg-core/styles.css';
 import { AnimatePresence } from 'framer-motion';

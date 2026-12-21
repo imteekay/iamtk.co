@@ -36,14 +36,14 @@ const Grid = styled.div`
 
 const TopicCard = styled(motion.div)<{ color: string }>`
   border: 1px solid ${({ color }) => color};
-  border-radius: 8px;
+  border-radius: var(--radius);
   padding: 14px;
   height: 100%;
 `;
 
 const Bar = styled.div<{ color: string; value: number }>`
   height: 4px;
-  margin-top: 8px;
+  margin-top: var(--space-2);
   border-radius: 2px;
   background: var(--color-border-default);
   &::after {
@@ -58,9 +58,9 @@ const Bar = styled.div<{ color: string; value: number }>`
 
 const Search = styled.input`
   width: 100%;
-  padding: 10px 12px;
-  margin: 8px 0 16px;
-  border-radius: 8px;
+  padding: 10px var(--space-3);
+  margin: var(--space-2) 0 var(--space-4);
+  border-radius: var(--radius);
   border: 1px solid var(--color-border-default);
   background: transparent;
   color: inherit;
