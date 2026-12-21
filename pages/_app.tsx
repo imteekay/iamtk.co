@@ -1,7 +1,8 @@
 import type { AppProps, NextWebVitalsMetric } from 'next/app';
+import dynamic from 'next/dynamic';
 import { useRouter } from 'next/router';
 import Script from 'next/script';
-import { ReactNode, useEffect } from 'react';
+import { useEffect } from 'react';
 
 import '../styles/globals.css';
 import '../styles/link-popup.css';
@@ -9,22 +10,25 @@ import '../styles/night-owl.min.css';
 import { config } from '@fortawesome/fontawesome-svg-core';
 import '@fortawesome/fontawesome-svg-core/styles.css';
 import { AnimatePresence } from 'framer-motion';
-import 'katex/dist/katex.min.css';
-import { ThemeProvider, ThemeProviderProps } from 'next-themes';
+import { ThemeProvider } from 'next-themes';
 
 import { FullBleedLayout, Layout } from 'Base/components/Layout';
-import { LinkPopups } from 'Base/components/LinkPopup';
 import { SearchBar } from 'Base/components/SearchBar';
-import { SettingsProvider, SettingsSidebar } from 'Base/components/Settings';
+import { SettingsProvider } from 'Base/components/Settings';
 import { pageview, GA_TRACKING_ID } from 'src/lib/tracking/gtag';
 
 config.autoAddCss = false;
 
-// `next-themes`' types extend `React.PropsWithChildren` without a type
-// argument, which the pinned `@types/react` version doesn't accept.
-const AppThemeProvider = ThemeProvider as (
-  props: ThemeProviderProps & { children?: ReactNode },
-) => JSX.Element;
+const LinkPopups = dynamic(
+  async () => (await import('Base/components/LinkPopup')).LinkPopups,
+  { ssr: false },
+);
+
+const SettingsSidebar = dynamic(
+  async () =>
+    (await import('Base/components/Settings/SettingsSidebar')).SettingsSidebar,
+  { ssr: false },
+);
 
 export function reportWebVitals({
   id,
@@ -61,7 +65,7 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
     : Layout;
 
   return (
-    <AppThemeProvider attribute="data-theme" defaultTheme="system" enableSystem>
+    <ThemeProvider attribute="data-theme" defaultTheme="system" enableSystem>
       <SettingsProvider>
         <Script
           strategy="lazyOnload"
@@ -85,7 +89,7 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
         <SettingsSidebar />
         <LinkPopups />
       </SettingsProvider>
-    </AppThemeProvider>
+    </ThemeProvider>
   );
 };
 

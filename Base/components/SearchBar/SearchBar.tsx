@@ -1,5 +1,5 @@
 import { useRouter } from 'next/router';
-import { FC, CSSProperties, useMemo } from 'react';
+import { FC, CSSProperties, PropsWithChildren, useMemo } from 'react';
 
 import {
   KBarAnimator,
@@ -48,7 +48,7 @@ const searchStyle: CSSProperties = {
   borderBottom: '1px solid var(--color-border)',
 };
 
-export const SearchBar: FC = ({ children }) => {
+export const SearchBar: FC<PropsWithChildren<unknown>> = ({ children }) => {
   const router = useRouter();
   const actions = useMemo(
     () => [

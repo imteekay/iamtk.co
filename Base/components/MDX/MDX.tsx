@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react';
 
+import 'katex/dist/katex.min.css';
 import { MDXRemote, MDXRemoteSerializeResult } from 'next-mdx-remote';
 import { InlineMath, BlockMath } from 'react-katex';
 import TweetEmbed from 'react-tweet-embed';

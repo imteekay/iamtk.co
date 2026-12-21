@@ -97,7 +97,7 @@ function createFadeComponent(tag: string) {
 // effect without needing to opt in per file.
 export const fadeComponents: Record<
   string,
-  ComponentType<unknown>
+  ComponentType<Record<string, unknown>>
 > = Object.fromEntries(FADE_TAGS.map((tag) => [tag, createFadeComponent(tag)]));
 
 interface SmoothRenderPropTypes {

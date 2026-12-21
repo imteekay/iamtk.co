@@ -1,33 +1,28 @@
 import { useRouter } from 'next/router';
 
-import type { NextPage } from 'next';
-import { GetStaticProps } from 'next';
-import { getPlaiceholder } from 'plaiceholder';
+import type { GetStaticProps, NextPage } from 'next';
 import { ParsedUrlQuery } from 'querystring';
 
 import { Layout } from 'Base/Article/Layout';
 import { Head } from 'Base/components/Head';
-import { Content, MDX } from 'Base/components/MDX';
-import { serializeMDX } from 'Base/components/MDX/serialize';
+import { MDX } from 'Base/components/MDX';
+import { getSeriesPaths } from 'src/lib';
 import {
-  getSeriesPostContent,
-  getSeriesPostMetadata,
-  PostMetadata,
-  getSeriesPaths,
-} from 'src/lib';
+  type ArticlePageProps,
+  loadSeriesArticleProps,
+} from 'src/lib/getArticleProps';
 
 interface Params extends ParsedUrlQuery {
   series: string;
   seriesItem: string;
 }
 
-type PageProps = {
-  content: Content;
-  postMetadata: PostMetadata;
-  minutes: number;
-};
-
-const Page: NextPage<PageProps> = ({ content, postMetadata, minutes }) => {
+const Page: NextPage<ArticlePageProps> = ({
+  content,
+  postMetadata,
+  minutes,
+  words,
+}) => {
   const router = useRouter();
 
   return (
@@ -44,6 +39,7 @@ const Page: NextPage<PageProps> = ({ content, postMetadata, minutes }) => {
         date={postMetadata.date}
         alternativeArticle={postMetadata.alternativeArticle}
         minutes={minutes}
+        words={words}
         showSocialLinks
         coverImage={postMetadata.coverImage}
       >
@@ -60,33 +56,13 @@ export async function getStaticPaths() {
   };
 }
 
-export const getStaticProps: GetStaticProps<PageProps, Params> = async (
+export const getStaticProps: GetStaticProps<ArticlePageProps, Params> = async (
   context,
-) => {
-  const { series, seriesItem } = context.params!;
-  const { postContent, minutes } = getSeriesPostContent(series, seriesItem);
-  const postMetadata = getSeriesPostMetadata(series, seriesItem);
-  const content = await serializeMDX(postContent);
-  const plaiceholder = postMetadata.coverImage?.src
-    ? await getPlaiceholder(postMetadata.coverImage.src)
-    : undefined;
-
-  return {
-    props: {
-      content,
-      postMetadata: {
-        ...postMetadata,
-        ...(plaiceholder && {
-          coverImage: {
-            ...postMetadata.coverImage!,
-            src: plaiceholder.img.src,
-            blurDataURL: plaiceholder.base64,
-          },
-        }),
-      },
-      minutes,
-    },
-  };
-};
+) => ({
+  props: await loadSeriesArticleProps(
+    context.params!.series,
+    context.params!.seriesItem,
+  ),
+});
 
 export default Page;

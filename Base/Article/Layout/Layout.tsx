@@ -1,4 +1,4 @@
-import { CSSProperties, FC, useRef } from 'react';
+import { CSSProperties, FC, PropsWithChildren, useRef } from 'react';
 
 import { CoverImage } from 'Base/Article/CoverImage';
 import { Footer } from 'Base/Article/Layout/Footer';
@@ -32,7 +32,7 @@ type LayoutPropTypes = {
   updated?: string;
 };
 
-export const Layout: FC<LayoutPropTypes> = ({
+export const Layout: FC<PropsWithChildren<LayoutPropTypes>> = ({
   children,
   tags,
   title,

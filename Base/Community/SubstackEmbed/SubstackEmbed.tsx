@@ -5,6 +5,7 @@ export const SubstackEmbed = () => (
     src="https://teekay.substack.com/embed"
     width="100%"
     height="300"
+    loading="lazy"
     style={substackEmbedStyle}
     title="TK's Substack"
   ></iframe>

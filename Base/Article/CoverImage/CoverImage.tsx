@@ -1,7 +1,7 @@
 import Image, { ImageProps } from 'next/image';
 import { FC } from 'react';
 
-import { styled } from '@mui/material/styles';
+import styled from '@emotion/styled';
 
 import { figcaptionStyle, figcaptionLinkStyle } from './styles';
 
