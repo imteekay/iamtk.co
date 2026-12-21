@@ -1,9 +1,7 @@
 import { FC } from 'react';
 
-import { skipLink } from './style';
-
 export const SkipLink: FC = () => (
-  <a style={skipLink} href="#main">
+  <a className="skip-link" href="#main">
     Skip to main
   </a>
 );

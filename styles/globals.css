@@ -577,6 +577,36 @@ article iframe {
   outline-offset: 2px;
 }
 
+/* Skip link: visually hidden until keyboard-focused. */
+.skip-link {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  top: 8px;
+  left: 8px;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 8px 12px;
+  overflow: visible;
+  clip: auto;
+  clip-path: none;
+  z-index: 100;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
 /* Motion tokens and reduced-motion handling */
 :root {
   --duration-fast: 150ms;
