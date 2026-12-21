@@ -1,6 +1,7 @@
 const plyometrics = [
   { date: '2026-01-01', count: 0, level: 0 },
   { date: '2026-12-14', count: 1, level: 4 },
+  { date: '2026-12-20', count: 1, level: 4 },
   { date: '2026-12-31', count: 0, level: 0 },
 ];
 
