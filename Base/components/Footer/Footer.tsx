@@ -2,10 +2,17 @@
 import Link from 'next/link';
 import { FC, ReactNode } from 'react';
 
+import styled from '@emotion/styled';
+
 interface NewTabLinkProps {
   children: ReactNode;
   href: string;
 }
+
+const StyledFooter = styled.footer`
+  max-width: var(--content-width);
+  padding: 0 var(--page-padding);
+`;
 
 const NewTabLink = ({ children, href }: NewTabLinkProps) => (
   <a href={href} target="_blank" rel="noopener noreferrer">
@@ -14,12 +21,12 @@ const NewTabLink = ({ children, href }: NewTabLinkProps) => (
 );
 
 export const Footer: FC = () => (
-  <footer id="footer" className="footer" data-preview-off>
+  <StyledFooter id="footer" className="footer" data-preview-off>
     <div className="footer-left">
       Copyright &copy; {new Date().getFullYear()} TK
     </div>
     <div className="footer-right">
-      <nav>
+      <nav aria-label="Footer">
         <ul>
           <li>
             <Link href="/">Home</Link>
@@ -41,5 +48,5 @@ export const Footer: FC = () => (
         </ul>
       </nav>
     </div>
-  </footer>
+  </StyledFooter>
 );

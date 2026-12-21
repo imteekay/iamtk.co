@@ -5,9 +5,11 @@ import { useEffect, useState } from 'react';
 import styled from '@emotion/styled';
 import { faBars, faTimes } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { motion } from 'framer-motion';
 
 import { SettingsToggle } from 'Base/components/Settings';
 import { mediaQuery } from 'Base/mediaQuery';
+import { MOTION_DURATION, MOTION_EASE_OUT } from 'src/design-system';
 
 export const NAV_LINKS = [
   { href: '/writings', label: 'Writing' },
@@ -45,7 +47,7 @@ const Logo = styled(Link)`
   color: var(--color-heading);
   text-decoration: none;
   flex-shrink: 0;
-  transition: background-color 0.3s ease-in-out;
+  transition: background-color var(--duration-fast) var(--ease-out);
 
   &:hover {
     background-color: var(--color-surface-hover);
@@ -73,6 +75,7 @@ const DesktopNav = styled.nav`
 `;
 
 const NavLink = styled(Link)`
+  position: relative;
   display: inline-flex;
   align-items: center;
   height: 36px;
@@ -81,7 +84,8 @@ const NavLink = styled(Link)`
   color: var(--color-text-muted);
   text-decoration: none;
   border-radius: var(--radius);
-  transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
+  transition: background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
 
   &:hover {
     color: var(--color-text);
@@ -91,6 +95,16 @@ const NavLink = styled(Link)`
   &[aria-current='page'] {
     color: var(--color-text);
   }
+`;
+
+const ActiveIndicator = styled(motion.span)`
+  position: absolute;
+  left: var(--space-3);
+  right: var(--space-3);
+  bottom: 4px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--color-accent);
 `;
 
 const Actions = styled.div`
@@ -105,13 +119,19 @@ export const IconButton = styled.button`
   justify-content: center;
   width: 36px;
   height: 36px;
-  border: 1px solid;
+  border: 1px solid var(--color-border-strong);
   border-radius: 50%;
   background: none;
   color: var(--color-text);
   cursor: pointer;
   padding: 0;
   flex-shrink: 0;
+  transition: background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+
+  &:hover {
+    background-color: var(--color-surface-hover);
+  }
 `;
 
 const MenuButton = styled(IconButton)`
@@ -179,16 +199,25 @@ export const Navbar = () => {
       </Logo>
       <DesktopNav aria-label="Main">
         <ul>
-          {NAV_LINKS.map(({ href, label }) => (
-            <li key={href}>
-              <NavLink
-                href={href}
-                aria-current={isActive(pathname, href) ? 'page' : undefined}
-              >
-                {label}
-              </NavLink>
-            </li>
-          ))}
+          {NAV_LINKS.map(({ href, label }) => {
+            const active = isActive(pathname, href);
+            return (
+              <li key={href}>
+                <NavLink href={href} aria-current={active ? 'page' : undefined}>
+                  {label}
+                  {active && (
+                    <ActiveIndicator
+                      layoutId="nav-active-indicator"
+                      transition={{
+                        duration: MOTION_DURATION.fast,
+                        ease: MOTION_EASE_OUT,
+                      }}
+                    />
+                  )}
+                </NavLink>
+              </li>
+            );
+          })}
         </ul>
       </DesktopNav>
       <Actions>
@@ -224,15 +253,6 @@ export const Navbar = () => {
                 </Link>
               </li>
             ))}
-            <li>
-              <Link href="/experiments">Experiments</Link>
-            </li>
-            <li>
-              <Link href="/microblog">Microblog</Link>
-            </li>
-            <li>
-              <Link href="/support">Support</Link>
-            </li>
           </ul>
         </Drawer>
       )}

@@ -36,8 +36,8 @@ test.describe('Theme settings and kbar command palette', () => {
     const searchInput = page.locator('input[placeholder]').last();
     await expect(searchInput).toBeVisible();
 
-    await searchInput.fill('Writings');
-    const writingsOption = page.getByRole('option', { name: /Writings/i });
+    await searchInput.fill('Writing');
+    const writingsOption = page.getByRole('option', { name: /Writing/i });
     await expect(writingsOption).toBeVisible();
     await expect(writingsOption).toHaveAttribute('aria-selected', 'true');
     await page.keyboard.press('Enter');

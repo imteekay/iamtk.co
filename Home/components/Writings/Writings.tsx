@@ -3,9 +3,10 @@ import { FC } from 'react';
 
 import { Post } from './Post';
 import { postsList } from './postsList';
-import { listStyle, titleLinkStyle } from './style';
+import { titleLinkStyle } from './style';
 import { Title } from 'Base/components/Title';
 import { titleStyle } from 'Base/components/Title/style';
+import { EntryList } from 'src/design-system';
 
 type Header = 'h1' | 'h2';
 type WritingsPropTypes = {
@@ -25,7 +26,7 @@ export const Writings: FC<WritingsPropTypes> = ({
         <h2 className={titleStyle}>writings</h2>
       </Link>
     )}
-    <ul style={listStyle}>
+    <EntryList>
       {postsList.map((post) => (
         <Post
           key={post.title}
@@ -35,6 +36,6 @@ export const Writings: FC<WritingsPropTypes> = ({
           description={descriptions[post.link]}
         />
       ))}
-    </ul>
+    </EntryList>
   </section>
 );

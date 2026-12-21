@@ -1,15 +1,9 @@
 import { ComponentType, createElement, FC, ReactNode } from 'react';
 
-import { motion, MotionProps } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 
 import { useSettings } from 'Base/components/Settings';
-
-const fadeInMotionProps: MotionProps = {
-  initial: { opacity: 0 },
-  whileInView: { opacity: 1 },
-  viewport: { once: true, amount: 0.2 },
-  transition: { duration: 0.6, ease: 'easeIn' },
-};
+import { fadeInViewProps } from 'src/design-system';
 
 const HEADERS = ['h2', 'h3', 'h4'];
 
@@ -51,19 +45,17 @@ function slugify(children: Children): string {
   }
 
   return String(children)
-    .normalize('NFKD') // Return the Unicode Normalization Form of a given string
-    .toLowerCase() // Convert the string to lowercase letters
-    .trim() // Remove whitespace from both sides of a string
-    .replace(/\s+/g, '-') // Replace spaces with -
-    .replace(/[^\w\-]+/g, '') // Remove all non-word chars
-    .replace(/\_/g, '-') // Replace _ with -
-    .replace(/\-\-+/g, '-') // Replace multiple - with single -
-    .replace(/^-/, '') // Remove starting -
-    .replace(/\-$/g, ''); // Remove trailing -
+    .normalize('NFKD')
+    .toLowerCase()
+    .trim()
+    .replace(/\s+/g, '-')
+    .replace(/[^\w\-]+/g, '')
+    .replace(/\_/g, '-')
+    .replace(/\-\-+/g, '-')
+    .replace(/^-/, '')
+    .replace(/\-$/, '');
 }
 
-// `motion` is a proxy that exposes a motion-enabled component for any valid
-// HTML tag (motion.p, motion.h2, motion.blockquote, ...).
 const motionTags = motion as unknown as Record<
   string,
   ComponentType<Record<string, unknown>>
@@ -74,16 +66,17 @@ function createFadeComponent(tag: string) {
 
   const FadeComponent = (props: Record<string, unknown>) => {
     const { settings } = useSettings();
+    const prefersReducedMotion = useReducedMotion();
 
     const id = HEADERS.includes(tag)
       ? slugify(props.children as Children)
       : undefined;
 
-    if (!settings.fadeIn || !MotionTag) {
+    if (!settings.fadeIn || prefersReducedMotion || !MotionTag) {
       return createElement(tag, { ...props, id });
     }
 
-    return <MotionTag {...props} id={id} {...fadeInMotionProps} />;
+    return <MotionTag {...props} id={id} {...fadeInViewProps} />;
   };
 
   FadeComponent.displayName = `FadeComponent(${tag})`;
@@ -91,10 +84,6 @@ function createFadeComponent(tag: string) {
   return FadeComponent;
 }
 
-// Automatically wraps every top-level block tag rendered by MDX with a
-// scroll-triggered fade-in, controlled globally via the fade-in setting.
-// Pass this into `MDXRemote`'s `components` prop so every article gets the
-// effect without needing to opt in per file.
 export const fadeComponents: Record<
   string,
   ComponentType<Record<string, unknown>>
@@ -104,10 +93,6 @@ interface SmoothRenderPropTypes {
   children: ReactNode;
 }
 
-// Historically, articles opted into the fade-in effect by wrapping their
-// content in `<SmoothRender>`. The effect is now applied automatically via
-// `fadeComponents` above, so this is kept only for backwards compatibility
-// with existing MDX files that still reference it.
 export const SmoothRender: FC<SmoothRenderPropTypes> = ({ children }) => (
   <>{children}</>
 );

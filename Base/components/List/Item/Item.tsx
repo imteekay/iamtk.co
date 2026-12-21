@@ -1,6 +1,6 @@
 import { FC } from 'react';
 
-import { itemStyle, linkStyle } from './style';
+import { EntryRow } from 'src/design-system';
 
 export type ItemProps = {
   link: string;
@@ -17,12 +17,12 @@ export const Item: FC<ItemProps> = ({
   target,
   rel,
 }) => (
-  <li style={itemStyle}>
-    <strong>
-      <a href={link} target={target} rel={rel} style={linkStyle}>
-        {title}
-      </a>
-    </strong>
-    : {description}
-  </li>
+  <EntryRow
+    href={link}
+    title={title}
+    description={description}
+    inlineDescription
+    target={target}
+    rel={rel}
+  />
 );

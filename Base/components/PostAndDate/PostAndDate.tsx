@@ -1,3 +1,5 @@
+import { EntryRow } from 'src/design-system';
+
 interface PostAndDatePropTypes {
   date: string;
   title: string;
@@ -5,10 +7,5 @@ interface PostAndDatePropTypes {
 }
 
 export const PostAndDate = ({ date, title, url }: PostAndDatePropTypes) => (
-  <li>
-    <time className="date">{date}</time>
-    <span>
-      <a href={url}>{title}</a>
-    </span>
-  </li>
+  <EntryRow datetime={date} href={url} title={title} />
 );

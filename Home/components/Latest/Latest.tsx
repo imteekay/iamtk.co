@@ -1,58 +1,33 @@
 import Link from 'next/link';
 import { FC } from 'react';
 
-import { css } from '@emotion/css';
+import styled from '@emotion/styled';
 
 import { titleStyle } from 'Base/components/Title/style';
+import { EntryList, EntryRow } from 'src/design-system';
 import { LatestItem } from 'src/lib/getLatest';
 
-const listStyle = css`
-  padding: 0;
-  list-style: none;
-`;
-
-const itemStyle = css`
-  display: flex;
-  align-items: baseline;
-  gap: 16px;
-`;
-
-const metaStyle = css`
-  display: block;
-  font-size: 14px;
+const FooterLink = styled(Link)`
+  display: inline-block;
+  margin-top: var(--space-3);
   color: var(--color-text-muted);
-  min-width: 100px;
-`;
-
-const typeStyle = css`
-  font-size: 12px;
-  color: var(--color-text-muted);
-  margin-left: 8px;
-`;
-
-const allStyle = css`
-  color: var(--color-text-muted);
-  font-size: 14px;
+  font-size: 13px;
 `;
 
 export const Latest: FC<{ items: LatestItem[] }> = ({ items }) => (
   <section id="latest">
-    <h2 className={titleStyle}>writings</h2>
-    <ul className={listStyle}>
+    <h2 className={titleStyle}>latest</h2>
+    <EntryList>
       {items.map((item) => (
-        <li key={item.link} className={itemStyle}>
-          <time className={metaStyle}>{item.datetime}</time>
-          <span>
-            <Link href={item.link}>{item.title}</Link>
-            {item.type !== 'post' && (
-              <span className={typeStyle}>{item.type}</span>
-            )}
-          </span>
-        </li>
+        <EntryRow
+          key={item.link}
+          datetime={item.datetime}
+          href={item.link}
+          title={item.title}
+          badge={item.type !== 'post' ? item.type : undefined}
+        />
       ))}
-    </ul>
-    <Link href="/writings" className={allStyle}>
-      all writings →
-    </Link>
+    </EntryList>
+    <FooterLink href="/writings">all writings →</FooterLink>
   </section>
 );
