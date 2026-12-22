@@ -5,6 +5,7 @@ import {
   faTwitter,
   faGithub,
   faGoodreads,
+  faKaggle,
 } from '@fortawesome/free-brands-svg-icons';
 import { faEnvelope } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -18,7 +19,9 @@ const Wrapper = styled.div`
 `;
 
 const Link = styled.a`
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   height: 19.98px;
   width: 19.98px;
 `;
@@ -33,6 +36,16 @@ const Socials = () => (
       title="github"
     >
       <FontAwesomeIcon icon={faGithub} size="lg" />
+    </Link>
+
+    <Link
+      className="icon"
+      target="_blank"
+      rel="noopener noreferrer"
+      href="https://www.kaggle.com/iamteekay"
+      title="kaggle"
+    >
+      <FontAwesomeIcon icon={faKaggle} size="lg" />
     </Link>
 
     <Link
