@@ -5,7 +5,6 @@ import { useEffect, useState } from 'react';
 import styled from '@emotion/styled';
 import { faBars, faTimes } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { useKBar } from 'kbar';
 
 import { SettingsToggle } from 'Base/components/Settings';
 import { mediaQuery } from 'Base/mediaQuery';
@@ -22,19 +21,14 @@ const isActive = (pathname: string, href: string) =>
   pathname === href || pathname.startsWith(`${href}/`);
 
 const Header = styled.header`
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 50;
   min-height: var(--navbar-height);
-  padding: var(--space-3) var(--page-padding);
+  padding: var(--space-4) var(--page-padding);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
-  background: var(--color-nav-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--color-border);
 `;
 
 const Logo = styled(Link)`
@@ -44,25 +38,17 @@ const Logo = styled(Link)`
   padding: 0 10px;
   margin-left: -10px;
   border-radius: var(--radius);
-  font-size: 24px;
+  font-size: 26px;
   font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 1;
   color: var(--color-heading);
   text-decoration: none;
   flex-shrink: 0;
-  user-select: none;
-  transition: background-color var(--duration-fast) var(--ease-out),
-    transform var(--duration-fast) var(--ease-out);
+  transition: background-color var(--duration-fast) var(--ease-out);
 
-  @media (hover: hover) and (pointer: fine) {
-    &:hover {
-      background-color: var(--color-surface-hover);
-    }
-  }
-
-  &:active {
-    transform: scale(0.97);
+  &:hover {
+    background-color: var(--color-surface-hover);
   }
 
   span {
@@ -89,31 +75,22 @@ const DesktopNav = styled.nav`
 const NavLink = styled(Link)`
   display: inline-flex;
   align-items: center;
-  height: 34px;
+  height: 36px;
   padding: 0 var(--space-3);
-  font-size: var(--text-sm);
+  font-size: 13px;
   color: var(--color-text-muted);
   text-decoration: none;
   border-radius: var(--radius);
-  user-select: none;
   transition: background-color var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out),
-    transform var(--duration-fast) var(--ease-out);
+    color var(--duration-fast) var(--ease-out);
 
-  @media (hover: hover) and (pointer: fine) {
-    &:hover {
-      color: var(--color-heading);
-      background-color: var(--color-surface-hover);
-    }
-  }
-
-  &:active {
-    transform: scale(0.98);
+  &:hover {
+    color: var(--color-text);
+    background-color: var(--color-surface-hover);
   }
 
   &[aria-current='page'] {
-    color: var(--color-heading);
-    background-color: var(--color-surface);
+    color: var(--color-text);
   }
 `;
 
@@ -123,75 +100,24 @@ const Actions = styled.div`
   gap: var(--space-2);
 `;
 
-const SearchTrigger = styled.button`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  height: 36px;
-  padding: 0 10px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface);
-  color: var(--color-text-muted);
-  font-family: inherit;
-  font-size: var(--text-xs);
-  line-height: 1;
-  cursor: pointer;
-  user-select: none;
-  flex-shrink: 0;
-  transition: background-color var(--duration-fast) var(--ease-out),
-    border-color var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out),
-    transform var(--duration-fast) var(--ease-out);
-
-  @media (hover: hover) and (pointer: fine) {
-    &:hover {
-      color: var(--color-heading);
-      background-color: var(--color-surface-hover);
-      border-color: var(--color-border-strong);
-    }
-  }
-
-  &:active {
-    transform: scale(0.96);
-  }
-
-  kbd {
-    font-family: inherit;
-    font-size: inherit;
-  }
-`;
-
 export const IconButton = styled.button`
   display: flex;
   align-items: center;
   justify-content: center;
   width: 36px;
   height: 36px;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-border-strong);
   border-radius: 50%;
-  background: transparent;
-  color: var(--color-text-muted);
+  background: none;
+  color: var(--color-text);
   cursor: pointer;
   padding: 0;
   flex-shrink: 0;
-  user-select: none;
   transition: background-color var(--duration-fast) var(--ease-out),
-    border-color var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out),
-    transform var(--duration-fast) var(--ease-out);
+    border-color var(--duration-fast) var(--ease-out);
 
-  @media (hover: hover) and (pointer: fine) {
-    &:hover {
-      color: var(--color-heading);
-      background-color: var(--color-surface-hover);
-      border-color: var(--color-border-strong);
-    }
-  }
-
-  &:active {
-    transform: scale(0.96);
+  &:hover {
+    background-color: var(--color-surface-hover);
   }
 `;
 
@@ -223,24 +149,9 @@ const Drawer = styled.nav`
     display: flex;
     align-items: center;
     min-height: 52px;
-    padding: 0 var(--space-2);
-    margin: 0 calc(-1 * var(--space-2));
-    border-radius: var(--radius);
-    font-size: 15px;
-    color: var(--color-text-muted);
+    font-size: 16px;
+    color: var(--color-text);
     text-decoration: none;
-    transition: background-color var(--duration-fast) var(--ease-out),
-      color var(--duration-fast) var(--ease-out);
-
-    &:active {
-      background-color: var(--color-surface-hover);
-      color: var(--color-heading);
-    }
-
-    &[aria-current='page'] {
-      color: var(--color-heading);
-      font-weight: 600;
-    }
   }
 
   ${mediaQuery.md} {
@@ -250,13 +161,7 @@ const Drawer = styled.nav`
 
 export const Navbar = () => {
   const { pathname, events } = useRouter();
-  const { query } = useKBar();
   const [open, setOpen] = useState(false);
-  const [modKey, setModKey] = useState('⌘');
-
-  useEffect(() => {
-    if (!/Mac|iPhone|iPad/.test(navigator.platform)) setModKey('Ctrl');
-  }, []);
 
   useEffect(() => {
     const close = () => setOpen(false);
@@ -294,14 +199,6 @@ export const Navbar = () => {
         </ul>
       </DesktopNav>
       <Actions>
-        <SearchTrigger
-          type="button"
-          onClick={() => query.toggle()}
-          aria-label={`Open command menu (${modKey}K)`}
-        >
-          <kbd>{modKey}</kbd>
-          <kbd>K</kbd>
-        </SearchTrigger>
         <SettingsToggle />
         <MenuButton
           type="button"

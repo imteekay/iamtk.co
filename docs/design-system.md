@@ -19,7 +19,7 @@ All colors are defined as CSS custom properties in `styles/globals.css`. Dark th
 ### Neutral Ramp & Semantic Tokens
 
 - **Paper-and-ink tone:** Light mode uses warm archival paper (`#fcfcfb`) and charcoal ink (`#262522`) instead of harsh pure white/black; dark mode uses OLED-safe near-black (`#0c0c0b`), raised matte surfaces (`#151513`, `#1e1e1b`), and off-white ink (`#e4e4df`) to avoid halation.
-- **Backgrounds:** `--color-bg` (page canvas), `--color-surface` (cards, drawers, code blocks, dialogs), `--color-surface-hover` (interactive hover fill), `--color-nav-bg` (translucent sticky navbar backdrop), `--color-overlay` (modal backdrop).
+- **Backgrounds:** `--color-bg` (page canvas), `--color-surface` (cards, drawers, code blocks, dialogs), `--color-surface-hover` (interactive hover fill), `--color-overlay` (modal backdrop).
 - **Ink:** `--color-text` (primary copy), `--color-heading` (titles and headings), `--color-text-muted` (dates, captions, secondary chrome).
 - **Borders & Elevation:** `--color-border` (default 1px hairlines), `--color-border-strong` (emphasized dividers, hover outlines), `--shadow-float` (reserved exclusively for floating overlays: command palette, settings drawer, and link popups).
 - **Accent:** `--color-accent` (`#45b07f` dark / `#277a55` light), `--color-accent-soft` (selection tint and subtle active accents), `--color-on-accent` (text on solid accent backgrounds), `--color-link-underline`.
@@ -77,12 +77,12 @@ Syntax classes (`.hljs-*`) read from `--color-syntax-*` tokens rather than a sin
   - Gate hover styles behind `@media (hover: hover) and (pointer: fine)` to prevent sticky hover artifacts on touch devices, and pair interactive buttons with subtle `:active` press feedback (`scale(0.96)`–`0.98`).
   - Keep frequent keyboard-triggered chrome (`kbar`) snappy (`<= 80ms`) and disable transitions during theme swaps (`disableTransitionOnChange`).
   - Use opacity and tiny translations (`<= 6px`); never block content visibility on an animation.
-  - Every CSS animation/transition and `framer-motion` component must respect `prefers-reduced-motion: reduce`, and page transitions honor the Settings drawer's `Fade-in animation` toggle.
+  - Every CSS animation/transition and `framer-motion` component must respect `prefers-reduced-motion: reduce`.
 
 ## 6. Accessibility & Navigation
 
-- **Top navigation:** Sticky translucent header (`backdrop-filter: blur(10px)` + `1px` hairline) with `<= 5` top-level links (`Writing`, `Series`, `Projects`, `Bookshelf`, `Commonplace`), a `⌘K` command-menu trigger, and `SettingsToggle`. Everything else belongs in the command palette (`kbar`).
-- **Unified stacking order:** Content (`0`–`1`) < Sticky Navbar (`50`) < ReadingProgress (`60`) < SettingsSidebar (`100`–`101`) < LinkPopups (`1000+`) < `kbar` Positioner (`2000`).
+- **Top navigation:** `<= 5` top-level links (`Writing`, `Series`, `Projects`, `Bookshelf`, `Commonplace`). Everything else belongs in the command palette (`kbar`).
+- **Unified stacking order:** Content (`0`–`1`) < Navbar (`50`) < ReadingProgress (`60`) < SettingsSidebar (`100`–`101`) < LinkPopups (`1000+`) < `kbar` Positioner (`2000`).
 - **Keyboard focus:** Global `:focus-visible` renders a `2px solid var(--color-accent)` outline with `2px` offset. Do not override global `a:focus-visible` in feature stylesheets.
 - **Tap targets:** Interactive controls maintain a minimum `--tap-size: 44px` hit target on touch devices.
 - **Landmarks:** Every page renders `<main id="main">`, a single `<h1>`, and descriptive section headings wired with `aria-labelledby` where appropriate.

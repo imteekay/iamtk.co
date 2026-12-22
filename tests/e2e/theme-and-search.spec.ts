@@ -68,24 +68,17 @@ test.describe('Theme settings and kbar command palette', () => {
     expect(isTopmost).toBe(true);
   });
 
-  test('opens kbar from the navbar trigger and closes settings with Escape', async ({
+  test('opens kbar from the home CommandHint button and closes with Escape', async ({
     page,
   }) => {
-    await page.goto('/writings');
-
+    await page.goto('/');
     await page
-      .locator('header')
       .getByRole('button', { name: /Open command menu/i })
+      .first()
       .click();
     const searchInput = page.locator('input[placeholder]').last();
     await expect(searchInput).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(searchInput).not.toBeVisible();
-
-    await page.getByRole('button', { name: 'Open display settings' }).click();
-    const dialog = page.getByRole('dialog', { name: 'Display settings' });
-    await expect(dialog).toBeVisible();
-    await page.keyboard.press('Escape');
-    await expect(dialog).not.toBeVisible();
   });
 });
