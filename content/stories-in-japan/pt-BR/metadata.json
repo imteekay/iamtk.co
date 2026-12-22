@@ -1,0 +1,27 @@
+{
+  "title": "Histórias do Japão",
+  "description": "Diário criado através de minhas lentes e sentimentos — três semanas viajando por Tóquio, Osaka, Kyoto, Nara e arredores em 2019",
+  "date": "2019-12-01",
+  "tags": [
+    {
+      "href": "/tags/stories",
+      "name": "stories"
+    },
+    {
+      "href": "/tags/lifestyle-design",
+      "name": "lifestyle_design"
+    }
+  ],
+  "coverImage": {
+    "src": "/stories-in-japan/cover.webp",
+    "width": "720",
+    "height": "780",
+    "alt": "Ruas do Japão durante a viagem de 2019",
+    "authorHref": "",
+    "authorName": ""
+  },
+  "alternativeArticle": {
+    "url": "/stories-in-japan",
+    "language": "en"
+  }
+}

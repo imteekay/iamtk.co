@@ -548,6 +548,11 @@ export const postsList: Post[] = [
     title: 'Building an abstraction for React internationalization messages',
   },
   {
+    datetime: '2019-12-01',
+    link: '/stories-in-japan',
+    title: 'Stories in Japan',
+  },
+  {
     datetime: '2019-09-16',
     link: '/designing-my-learning-experience',
     title: 'Designing my Learning Experience',
