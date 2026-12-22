@@ -38,6 +38,7 @@ const Page: NextPage<ArticlePageProps> = ({
       words={words}
       showSocialLinks
       coverImage={postMetadata.coverImage}
+      lang="pt-BR"
     >
       <MDX content={content} />
     </Layout>

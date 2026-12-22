@@ -10,6 +10,13 @@ import { PostAndDate } from 'Base/components/PostAndDate';
 import { SideBySideImages } from 'Base/components/SideBySideImages';
 import { SideBySideVideos } from 'Base/components/SideBySideVideos';
 import { fadeComponents, SmoothRender } from 'Base/components/SmoothRender';
+import {
+  PhotoGallery,
+  PhotoLightboxProvider,
+  StoryImage,
+  StoryNote,
+  StoryVideo,
+} from 'Base/components/StoryMedia';
 import { Venn } from 'Base/components/Venn';
 import { CodeBlock } from 'src/design-system';
 import type { LinkOut, LinkPreviews } from 'src/lib/linkPreviews';
@@ -63,6 +70,10 @@ const components = {
   InlineMath: SafeInlineMath,
   BlockMath: SafeBlockMath,
   Venn,
+  StoryImage,
+  PhotoGallery,
+  StoryVideo,
+  StoryNote,
 };
 
 export const MDX = ({ content }: MDXPropTypes) => {
@@ -72,8 +83,8 @@ export const MDX = ({ content }: MDXPropTypes) => {
     [previews],
   );
   return (
-    <>
+    <PhotoLightboxProvider>
       <MDXRemote {...content} components={withLinks} />
-    </>
+    </PhotoLightboxProvider>
   );
 };

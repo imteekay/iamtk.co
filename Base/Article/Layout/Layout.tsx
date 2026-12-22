@@ -31,6 +31,7 @@ type LayoutPropTypes = {
   linksOut?: number;
   status?: 'seedling' | 'growing' | 'evergreen';
   updated?: string;
+  lang?: string;
 };
 
 export const Layout: FC<PropsWithChildren<LayoutPropTypes>> = ({
@@ -48,6 +49,7 @@ export const Layout: FC<PropsWithChildren<LayoutPropTypes>> = ({
   linksOut,
   status,
   updated,
+  lang,
 }) => {
   const { settings } = useSettings();
   const articleRef = useRef<HTMLElement>(null);
@@ -68,6 +70,7 @@ export const Layout: FC<PropsWithChildren<LayoutPropTypes>> = ({
           <article
             ref={articleRef}
             className="post"
+            lang={lang}
             itemScope
             itemType="http://schema.org/BlogPosting"
           >
