@@ -31,17 +31,17 @@ const Wall = styled.div`
 
 const Idea = styled(motion.blockquote)<{ color: string }>`
   break-inside: avoid;
-  margin: 0 0 12px;
-  padding: 12px 14px;
+  margin: 0 0 var(--space-3);
+  padding: var(--space-3) 14px;
   border-left: 3px solid ${({ color }) => color};
   background: var(--color-canvas-subtle);
-  border-radius: 4px;
-  font-size: 15px;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-base);
 `;
 
 const Meter = styled.div<{ color: string; value: number }>`
   height: 10px;
-  border-radius: 5px;
+  border-radius: var(--radius-pill);
   background: var(--color-border-default);
   overflow: hidden;
   &::after {
@@ -50,20 +50,20 @@ const Meter = styled.div<{ color: string; value: number }>`
     height: 100%;
     width: ${({ value }) => value}%;
     background: ${({ color }) => color};
-    transition: width 0.6s;
+    transition: width var(--duration-base) var(--ease-out);
   }
 `;
 
 const Filters = styled.div`
   display: flex;
-  gap: 8px;
+  gap: var(--space-2);
   flex-wrap: wrap;
-  margin: 8px 0 12px;
+  margin: var(--space-2) 0 var(--space-3);
 `;
 
 const Filter = styled.button<{ active: boolean }>`
-  padding: 4px 12px;
-  border-radius: 999px;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
   border: 1px solid var(--color-border-default);
   background: ${({ active }) =>
     active ? 'var(--color-border-default)' : 'transparent'};

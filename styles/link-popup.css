@@ -110,7 +110,8 @@ article a.is-previewed,
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
-a:focus-visible {
+.lp-pop a:focus-visible,
+a.is-previewed:focus-visible {
   outline: 2px solid var(--lp-ink);
   outline-offset: 2px;
 }
@@ -427,7 +428,7 @@ a:focus-visible {
   display: block;
   width: 100%;
   border: 0;
-  background: #fff;
+  background: var(--color-surface);
   height: var(--pop-h, min(70vh, 680px));
 }
 .is-page .lp-frame {
@@ -440,7 +441,7 @@ a:focus-visible {
 .lp-pooled-frame {
   position: fixed;
   border: 0;
-  background: #fff;
+  background: var(--color-surface);
 }
 
 /* Window states ------------------------------------------------------------- */

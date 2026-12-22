@@ -1,0 +1,80 @@
+/* Theme-aware syntax highlighting for highlight.js / rehype-highlight.
+ * Driven entirely by --color-syntax-* tokens in styles/globals.css so code
+ * blocks stay cohesive and legible in both dark and light themes. */
+
+.hljs {
+  display: block;
+  overflow-x: auto;
+  padding: var(--space-4);
+  background: var(--color-pre-bg);
+  color: var(--color-syntax-text);
+}
+
+.hljs-comment,
+.hljs-quote {
+  color: var(--color-syntax-comment);
+  font-style: italic;
+}
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-literal,
+.hljs-name,
+.hljs-strong {
+  color: var(--color-syntax-keyword);
+}
+
+.hljs-string,
+.hljs-doctag,
+.hljs-regexp,
+.hljs-template-tag,
+.hljs-template-variable {
+  color: var(--color-syntax-string);
+}
+
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-type,
+.hljs-params,
+.hljs-constant {
+  color: var(--color-syntax-number);
+}
+
+.hljs-title,
+.hljs-section,
+.hljs-title.function_,
+.hljs-function .hljs-title {
+  color: var(--color-syntax-function);
+}
+
+.hljs-attr,
+.hljs-attribute,
+.hljs-variable,
+.hljs-property,
+.hljs-symbol,
+.hljs-bullet {
+  color: var(--color-syntax-variable);
+}
+
+.hljs-operator,
+.hljs-punctuation,
+.hljs-meta {
+  color: var(--color-syntax-operator);
+}
+
+.hljs-addition {
+  color: var(--color-syntax-addition);
+}
+
+.hljs-deletion {
+  color: var(--color-syntax-deletion);
+}
+
+.hljs-emphasis {
+  font-style: italic;
+}
+
+.hljs-strong {
+  font-weight: 700;
+}

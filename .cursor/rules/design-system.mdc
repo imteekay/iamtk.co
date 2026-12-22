@@ -1,0 +1,29 @@
+---
+description: "Enforce iamtk.co Refined Monospace Editorial design system tokens, motion rules, and accessibility defaults"
+globs:
+  - "pages/**/*.{ts,tsx}"
+  - "Base/**/*.{ts,tsx}"
+  - "Home/**/*.{ts,tsx}"
+  - "src/**/*.{ts,tsx}"
+  - "styles/**/*.css"
+---
+
+# iamtk.co Design System Rules
+
+Follow `docs/design-system.md` whenever creating or modifying UI components, pages, or stylesheets:
+
+1. **Tokens only — no raw color bypasses.**
+   - Use CSS custom properties from `styles/globals.css` (`--color-bg`, `--color-surface`, `--color-surface-hover`, `--color-text`, `--color-heading`, `--color-text-muted`, `--color-border`, `--color-border-strong`, `--color-accent`, `--color-on-accent`, `--color-scale-0..4`, `--color-topic-*`).
+   - Do not introduce hardcoded hex, `rgb()`, or `hsl()` colors in UI components or CSS. If a new semantic role is needed, define it in both `:root` (dark) and `html[data-theme='light']` inside `styles/globals.css`.
+   - Exceptions: physical book cover artwork in `data/bookshelf/` and Three.js scene materials in `Home/components/Bookshelf/Interactive/`.
+2. **Consistent spacing, radii, and typography.**
+   - Use `--space-1`..`--space-8`, `--radius-sm` / `--radius` / `--radius-pill`, `--text-xs`..`--text-2xl`, and `--content-width` (`680px`) / `--wide-width` (`960px`).
+   - Keep `Menlo` monospace across prose and UI chrome; apply `font-variant-numeric: tabular-nums` to dates, counts, streaks, and tabular stats.
+   - Prefer flat surfaces with `1px solid var(--color-border)` hairlines over heavy drop shadows.
+3. **Purposeful, reduced-motion-safe animation.**
+   - Keep transitions at `var(--duration-fast)` (`150ms`) or `var(--duration-base)` (`180ms`) with `var(--ease-out)` (`cubic-bezier(0.22, 1, 0.36, 1)`).
+   - Never add long (`> 250ms`) decorative UI transitions. Ensure animations respect `prefers-reduced-motion`.
+4. **Accessibility and navigation discipline.**
+   - Keep top-level navigation to `<= 5` items; expose additional routes via `kbar`.
+   - Do not override global `:focus-visible` outside scoped components; preserve `2px solid var(--color-accent)` focus indicators and `--tap-size` (`44px`) touch targets.
+   - Check both dark and light themes (`data-theme="dark"` and `data-theme="light"`) for contrast and visual parity.

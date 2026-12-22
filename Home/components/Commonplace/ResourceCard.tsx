@@ -8,16 +8,16 @@ import type { Resource } from 'src/lib/commonplace';
 
 const Card = styled.article`
   border: 1px solid var(--color-border-default);
-  border-radius: 8px;
-  padding: 16px;
+  border-radius: var(--radius);
+  padding: var(--space-4);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-2);
 `;
 
 const Meta = styled.div`
-  font-size: 13px;
-  opacity: 0.7;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
 `;
 
 const Chips = styled.div`
@@ -28,8 +28,8 @@ const Chips = styled.div`
 
 const Chip = styled(Link)<{ color: string }>`
   font-size: 12px;
-  padding: 2px 8px;
-  border-radius: 999px;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-pill);
   text-decoration: none;
   border: 1px solid ${({ color }) => color};
 `;
