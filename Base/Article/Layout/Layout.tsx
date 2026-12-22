@@ -7,6 +7,7 @@ import { SocialLinks } from 'Base/Article/SocialLinks';
 import { BackLink } from 'Base/components/BackLink';
 import { ReadingProgress } from 'Base/components/ReadingProgress';
 import { useSettings } from 'Base/components/Settings';
+import { Sidenotes } from 'Base/components/Sidenotes';
 import { TableOfContents } from 'Base/components/TableOfContents';
 import { Title } from 'Base/components/Title';
 import {
@@ -21,7 +22,7 @@ type LayoutPropTypes = {
   date: string;
   showSocialLinks?: boolean;
   applySettings?: boolean;
-  alternativeArticle: AlternativeArticleType;
+  alternativeArticle?: AlternativeArticleType;
   coverImage?: CoverImageType;
   minutes: number;
   words?: number;
@@ -99,6 +100,7 @@ export const Layout: FC<PropsWithChildren<LayoutPropTypes>> = ({
             <TableOfContents articleRef={articleRef} />
 
             {children}
+            <Sidenotes articleRef={articleRef} />
             {showSocialLinks && <SocialLinks />}
           </article>
           <Footer tags={tags} />

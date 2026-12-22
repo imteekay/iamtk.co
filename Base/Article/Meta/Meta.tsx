@@ -13,7 +13,7 @@ import { AlternativeArticle as AlternativeArticleType } from 'src/lib/getPostMet
 type MetaPropTypes = {
   date: string;
   tags: TagPropTypes[];
-  alternativeArticle: AlternativeArticleType;
+  alternativeArticle?: AlternativeArticleType;
   minutes: number;
   words?: number;
   /** How many outside links the post uses. */
