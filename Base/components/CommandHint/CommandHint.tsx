@@ -19,12 +19,20 @@ const Button = styled.button`
   font: inherit;
   font-size: 13px;
   cursor: pointer;
+  user-select: none;
   transition: background-color var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out);
+    color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
 
-  &:hover {
-    color: var(--color-text);
-    background-color: var(--color-surface-hover);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      color: var(--color-heading);
+      background-color: var(--color-surface-hover);
+    }
+  }
+
+  &:active {
+    transform: scale(0.98);
   }
 
   kbd {

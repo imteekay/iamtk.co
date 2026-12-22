@@ -65,7 +65,12 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
     : Layout;
 
   return (
-    <ThemeProvider attribute="data-theme" defaultTheme="system" enableSystem>
+    <ThemeProvider
+      attribute="data-theme"
+      defaultTheme="system"
+      enableSystem
+      disableTransitionOnChange
+    >
       <MotionConfig reducedMotion="user">
         <SettingsProvider>
           <Script

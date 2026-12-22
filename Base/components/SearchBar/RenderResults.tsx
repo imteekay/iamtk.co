@@ -5,11 +5,11 @@ import { useMatches, KBarResults } from 'kbar';
 import { ResultItem } from './ResultItem';
 
 const groupNameStyle: CSSProperties = {
-  padding: '8px 16px',
+  padding: '10px 16px 6px',
   fontSize: '10px',
   textTransform: 'uppercase',
-  letterSpacing: '1px',
-  background: 'var(--color-surface)',
+  letterSpacing: '0.08em',
+  background: 'var(--color-bg)',
   color: 'var(--color-text-muted)',
 };
 

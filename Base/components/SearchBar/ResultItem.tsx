@@ -8,12 +8,15 @@ type ResultItemProps = {
 };
 
 const kbdStyle: CSSProperties = {
-  padding: '4px 8px',
+  padding: '2px 6px',
   textTransform: 'uppercase',
-  color: 'var(--color-text)',
-  background: 'var(--color-surface-hover)',
-  borderRadius: '4px',
-  fontSize: '14px',
+  color: 'var(--color-text-muted)',
+  background: 'var(--color-surface)',
+  border: '1px solid var(--color-border)',
+  borderRadius: 'var(--radius-sm)',
+  fontFamily: 'inherit',
+  fontSize: '11px',
+  lineHeight: 1.3,
 };
 
 const shortcutStyle: CSSProperties = {
@@ -24,7 +27,7 @@ const shortcutStyle: CSSProperties = {
 
 const actionStyle: CSSProperties = {
   display: 'flex',
-  gap: '8px',
+  gap: '10px',
   alignItems: 'center',
 };
 
@@ -33,15 +36,17 @@ const actionRowStyle: CSSProperties = {
   flexDirection: 'column',
 };
 
-const getResultStyle = (active: boolean) => ({
-  padding: '8px 16px',
-  background: active ? 'var(--color-surface-hover)' : 'var(--color-surface)',
+const getResultStyle = (active: boolean): CSSProperties => ({
+  padding: '10px 16px',
+  background: active ? 'var(--color-surface-hover)' : 'var(--color-bg)',
+  boxShadow: active ? 'inset 2px 0 0 var(--color-accent)' : 'none',
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'space-between',
   margin: 0,
   cursor: 'pointer',
-  color: 'var(--color-text)',
+  fontSize: '14px',
+  color: active ? 'var(--color-heading)' : 'var(--color-text)',
 });
 
 export const ResultItem = forwardRef<HTMLInputElement, ResultItemProps>(
