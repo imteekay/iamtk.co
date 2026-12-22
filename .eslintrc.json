@@ -1,7 +1,7 @@
 {
-  "extends": ["next/core-web-vitals", "plugin:cypress/recommended"],
+  "extends": ["next/core-web-vitals"],
   "plugins": ["unused-imports"],
-  "ignorePatterns": ["*.md", "content/**/*.md"],
+  "ignorePatterns": ["*.md", "content/**/*.md", "playwright-report/**", "test-results/**"],
   "rules": {
     "unused-imports/no-unused-imports": "error"
   }

@@ -1,26 +1,41 @@
 name: Integration Tests
 
-on: [push]
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+    branches:
+      - master
 
 jobs:
-  build:
+  e2e:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
-      - name: Read .nvmrc
-        run: echo "##[set-output name=NVMRC;]$(cat .nvmrc)"
-        id: nvm
+      - uses: actions/checkout@v4
 
-      - name: Use Node.js (.nvmrc)
-        uses: actions/setup-node@v2
+      - name: Setup Node.js (.nvmrc)
+        uses: actions/setup-node@v4
         with:
-          node-version: '${{ steps.nvm.outputs.NVMRC }}'
+          node-version-file: '.nvmrc'
+          cache: 'yarn'
 
       - name: Install dependencies
-        run: yarn
+        run: yarn install --frozen-lockfile
 
-      - name: Test
-        uses: cypress-io/github-action@v2
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Build Next.js site
+        run: yarn build
+
+      - name: Run Playwright E2E tests
+        run: yarn test:e2e
+
+      - name: Upload Playwright report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
         with:
-          build: yarn build
-          start: yarn start
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7

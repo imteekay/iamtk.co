@@ -3,33 +3,34 @@ name: Push CI
 on:
   push:
     branches:
-      - main
+      - master
   pull_request:
     branches:
-      - main
+      - master
 
 jobs:
-  build:
+  checks:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
-      - name: Read .nvmrc
-        run: echo "##[set-output name=NVMRC;]$(cat .nvmrc)"
-        id: nvm
+      - uses: actions/checkout@v4
 
-      - name: Use Node.js (.nvmrc)
-        uses: actions/setup-node@v2
+      - name: Setup Node.js (.nvmrc)
+        uses: actions/setup-node@v4
         with:
-          node-version: '${{ steps.nvm.outputs.NVMRC }}'
+          node-version-file: '.nvmrc'
+          cache: 'yarn'
 
       - name: Install dependencies
-        run: yarn
+        run: yarn install --frozen-lockfile
 
-      - name: Type check code w/ TypeScript
+      - name: Type check with TypeScript
         run: yarn typecheck
 
-      - name: Check code format w/ Prettier
+      - name: Check formatting with Prettier
         run: yarn prettier:check
 
-      - name: Analyze code w/ ESLint
+      - name: Lint with ESLint
         run: yarn lint
+
+      - name: Run unit and component tests
+        run: yarn test
