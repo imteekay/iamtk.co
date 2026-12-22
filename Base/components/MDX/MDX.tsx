@@ -11,6 +11,7 @@ import { SideBySideImages } from 'Base/components/SideBySideImages';
 import { SideBySideVideos } from 'Base/components/SideBySideVideos';
 import { fadeComponents, SmoothRender } from 'Base/components/SmoothRender';
 import { Venn } from 'Base/components/Venn';
+import { CodeBlock } from 'src/design-system';
 import type { LinkOut, LinkPreviews } from 'src/lib/linkPreviews';
 
 /** Coerce MDX children to a string so KaTeX receives a string (it throws on non-string). */
@@ -53,6 +54,7 @@ export const linksOutCount = (content: Content) =>
 
 const components = {
   ...fadeComponents,
+  pre: CodeBlock,
   PostAndDate,
   SideBySideImages,
   TweetEmbed,

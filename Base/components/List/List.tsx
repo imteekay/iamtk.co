@@ -1,9 +1,11 @@
+import Link from 'next/link';
 import { FC } from 'react';
 
 import { Item, ItemProps } from './Item';
-import { titleLinkStyle, listStyle } from './style';
+import { titleLinkStyle } from './style';
 import { Title } from 'Base/components/Title';
 import { titleStyle } from 'Base/components/Title/style';
+import { EntryList } from 'src/design-system';
 
 type Header = 'h1' | 'h2';
 
@@ -24,25 +26,33 @@ export const List: FC<ListPropType> = ({
   openNewTab,
   header = 'h2',
 }) => {
-  const linkAttr = openNewTab
-    ? { target: '_blank', rel: 'noopener noreferrer' }
-    : { target: '', rel: '' };
+  const isInternal = titleLink.startsWith('/') && !titleLink.startsWith('//');
 
   return (
     <section id={sectionId}>
       {header === 'h2' ? (
-        <a
-          href={titleLink}
-          target={linkAttr.target}
-          rel={linkAttr.rel}
-          style={titleLinkStyle}
-        >
-          <h2 className={titleStyle}>{titleText}</h2>
-        </a>
+        isInternal && !openNewTab ? (
+          <Link href={titleLink} style={titleLinkStyle}>
+            <h2 className={titleStyle}>{titleText}</h2>
+          </Link>
+        ) : openNewTab ? (
+          <a
+            href={titleLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={titleLinkStyle}
+          >
+            <h2 className={titleStyle}>{titleText}</h2>
+          </a>
+        ) : (
+          <a href={titleLink} style={titleLinkStyle}>
+            <h2 className={titleStyle}>{titleText}</h2>
+          </a>
+        )
       ) : (
         <Title text={titleText} />
       )}
-      <ul style={listStyle}>
+      <EntryList>
         {list.map((item) => (
           <Item
             key={item.link}
@@ -53,7 +63,7 @@ export const List: FC<ListPropType> = ({
             rel={item.rel}
           />
         ))}
-      </ul>
+      </EntryList>
     </section>
   );
 };

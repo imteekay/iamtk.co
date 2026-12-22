@@ -45,7 +45,7 @@ const Logo = styled(Link)`
   color: var(--color-heading);
   text-decoration: none;
   flex-shrink: 0;
-  transition: background-color 0.3s ease-in-out;
+  transition: background-color var(--duration-fast) var(--ease-out);
 
   &:hover {
     background-color: var(--color-surface-hover);
@@ -81,7 +81,8 @@ const NavLink = styled(Link)`
   color: var(--color-text-muted);
   text-decoration: none;
   border-radius: var(--radius);
-  transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
+  transition: background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
 
   &:hover {
     color: var(--color-text);
@@ -105,13 +106,19 @@ export const IconButton = styled.button`
   justify-content: center;
   width: 36px;
   height: 36px;
-  border: 1px solid;
+  border: 1px solid var(--color-border-strong);
   border-radius: 50%;
   background: none;
   color: var(--color-text);
   cursor: pointer;
   padding: 0;
   flex-shrink: 0;
+  transition: background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+
+  &:hover {
+    background-color: var(--color-surface-hover);
+  }
 `;
 
 const MenuButton = styled(IconButton)`

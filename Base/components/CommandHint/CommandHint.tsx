@@ -19,7 +19,8 @@ const Button = styled.button`
   font: inherit;
   font-size: 13px;
   cursor: pointer;
-  transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
+  transition: background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
 
   &:hover {
     color: var(--color-text);

@@ -9,7 +9,7 @@ import '../styles/link-popup.css';
 import '../styles/syntax.css';
 import { config } from '@fortawesome/fontawesome-svg-core';
 import '@fortawesome/fontawesome-svg-core/styles.css';
-import { AnimatePresence } from 'framer-motion';
+import { MotionConfig } from 'framer-motion';
 import { ThemeProvider } from 'next-themes';
 
 import { FullBleedLayout, Layout } from 'Base/components/Layout';
@@ -66,29 +66,29 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
 
   return (
     <ThemeProvider attribute="data-theme" defaultTheme="system" enableSystem>
-      <SettingsProvider>
-        <Script
-          strategy="lazyOnload"
-          src={`https://www.googletagmanager.com/gtag/js?id=${GA_TRACKING_ID}`}
-        />
-        <Script id="google-analytics" strategy="lazyOnload">
-          {`
+      <MotionConfig reducedMotion="user">
+        <SettingsProvider>
+          <Script
+            strategy="lazyOnload"
+            src={`https://www.googletagmanager.com/gtag/js?id=${GA_TRACKING_ID}`}
+          />
+          <Script id="google-analytics" strategy="lazyOnload">
+            {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
             gtag('config', '${GA_TRACKING_ID}');
           `}
-        </Script>
-        <SearchBar>
-          <LayoutComponent>
-            <AnimatePresence mode="wait">
+          </Script>
+          <SearchBar>
+            <LayoutComponent>
               <Component {...pageProps} />
-            </AnimatePresence>
-          </LayoutComponent>
-        </SearchBar>
-        <SettingsSidebar />
-        <LinkPopups />
-      </SettingsProvider>
+            </LayoutComponent>
+          </SearchBar>
+          <SettingsSidebar />
+          <LinkPopups />
+        </SettingsProvider>
+      </MotionConfig>
     </ThemeProvider>
   );
 };
