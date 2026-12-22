@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import { FC, PropsWithChildren } from 'react';
 
 import { css } from '@emotion/css';
 
@@ -19,7 +19,10 @@ const titleStyle = css`
   line-height: 1.25;
 `;
 
-export const Layout: FC<LayoutPropTypes> = ({ children, title }) => (
+export const Layout: FC<PropsWithChildren<LayoutPropTypes>> = ({
+  children,
+  title,
+}) => (
   <div className="content">
     <article
       className="post"

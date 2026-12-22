@@ -1,13 +1,14 @@
-import { Dispatch, FC, SetStateAction, useMemo, useState } from 'react';
+import dynamic from 'next/dynamic';
+import { FC, useCallback, useMemo, useState } from 'react';
 
 import type { NextPage } from 'next';
-import ReactFlow from 'reactflow';
 import 'reactflow/dist/style.css';
 
 import { Dialog } from 'Base/LinksGraph/Dialog';
 import { Head } from 'Base/components/Head';
 import { useReactFlowAttributionRemoval } from 'Base/hooks/useReactFlowAttributionRemoval';
-import { topics } from 'data/web-performance-topics-content';
+
+const ReactFlow = dynamic(() => import('reactflow'), { ssr: false });
 
 type SlugifiedTopics =
   | 'general'
@@ -313,22 +314,19 @@ const graph = {
   edges,
 };
 
-type SetIdType = Dispatch<SetStateAction<SlugifiedTopics>>;
-type SetOpenType = Dispatch<SetStateAction<boolean>>;
+type OnSelectTopic = (id: SlugifiedTopics) => void;
 
 type NodePropTypes = {
-  setId: SetIdType;
-  setOpen: SetOpenType;
+  onSelect: OnSelectTopic;
   text: Topics | SubTopics;
   id: SlugifiedTopics;
 };
 
-const Node: FC<NodePropTypes> = ({ setId, setOpen, text, id }) => (
+const Node: FC<NodePropTypes> = ({ onSelect, text, id }) => (
   <div
     onClick={() => {
       if (!(EmptyNodes as string[]).includes(text)) {
-        setId(id);
-        setOpen(true);
+        onSelect(id);
       }
     }}
   >
@@ -336,17 +334,11 @@ const Node: FC<NodePropTypes> = ({ setId, setOpen, text, id }) => (
   </div>
 );
 
-const buildGraph = ({
-  setId,
-  setOpen,
-}: {
-  setId: SetIdType;
-  setOpen: SetOpenType;
-}) => {
+const buildGraph = (onSelect: OnSelectTopic) => {
   const nodes = graph.nodes.map(({ id, text, position }) => ({
     id,
     data: {
-      label: <Node setId={setId} setOpen={setOpen} text={text} id={id} />,
+      label: <Node onSelect={onSelect} text={text} id={id} />,
     },
     position,
   }));
@@ -363,12 +355,20 @@ const buildGraph = ({
 
 const Page: NextPage = () => {
   const [open, setOpen] = useState(false);
-  const [id, setId] = useState<SlugifiedTopics>('general');
+  const [content, setContent] = useState('');
 
-  const { nodes, edges } = useMemo(() => buildGraph({ setId, setOpen }), []);
-  const content = topics[id];
+  const handleSelectTopic = useCallback(async (topicId: SlugifiedTopics) => {
+    setOpen(true);
+    const { topics } = await import('data/web-performance-topics-content');
+    setContent(topics[topicId] ?? '');
+  }, []);
 
-  const onClose = () => setOpen(false);
+  const { nodes, edges } = useMemo(
+    () => buildGraph(handleSelectTopic),
+    [handleSelectTopic],
+  );
+
+  const onClose = useCallback(() => setOpen(false), []);
 
   useReactFlowAttributionRemoval();
 

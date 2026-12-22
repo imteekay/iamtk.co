@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import { FC, PropsWithChildren } from 'react';
 
 import styled from '@emotion/styled';
 import { MotionConfig, motion } from 'framer-motion';
@@ -8,7 +8,9 @@ const MotionWrapper = styled(motion.div)`
   // height: 100%;
 `;
 
-export const AnimationLayout: FC = ({ children }) => (
+export const AnimationLayout: FC<PropsWithChildren<unknown>> = ({
+  children,
+}) => (
   <MotionConfig reducedMotion="user">
     <MotionWrapper
       initial={{ opacity: 0, y: 4 }}

@@ -1,8 +1,10 @@
-import { FC, useState } from 'react';
+import { FC, PropsWithChildren, useState } from 'react';
 
 import { InView } from 'react-intersection-observer';
 
-export const IntersectionObserver: FC = ({ children }) => {
+export const IntersectionObserver: FC<PropsWithChildren<unknown>> = ({
+  children,
+}) => {
   const [show, setShow] = useState(false);
 
   return (

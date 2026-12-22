@@ -1,23 +1,54 @@
-import { useMemo, useState } from 'react';
+import dynamic from 'next/dynamic';
+import { useCallback, useMemo, useState } from 'react';
 
-import type { NextPage } from 'next';
-import ReactFlow from 'reactflow';
+import type { GetStaticProps, NextPage } from 'next';
 import 'reactflow/dist/style.css';
 
 import { Dialog } from 'Base/LinksGraph/Dialog';
 import { Head } from 'Base/components/Head';
 import { useReactFlowAttributionRemoval } from 'Base/hooks/useReactFlowAttributionRemoval';
-import { posts } from 'data/posts';
-import { buildGraph } from 'src/lib/buildGraph';
+import { buildStaticGraphData, type StaticGraphData } from 'src/lib/buildGraph';
 
-const Page: NextPage = () => {
+const ReactFlow = dynamic(() => import('reactflow'), { ssr: false });
+
+type PostPreview = {
+  title?: string;
+  content: string;
+};
+
+type Props = {
+  graph: StaticGraphData;
+};
+
+const Page: NextPage<Props> = ({ graph }) => {
   const [open, setOpen] = useState(false);
-  const [id, setId] = useState(0);
+  const [selectedPost, setSelectedPost] = useState<PostPreview>({
+    title: '',
+    content: '',
+  });
 
-  const { nodes, edges } = useMemo(() => buildGraph({ setId, setOpen }), []);
-  const { title, content } = posts[id];
+  const handleSelectNode = useCallback(async (nodeId: number) => {
+    setOpen(true);
+    const { posts } = await import('data/posts');
+    const post = posts[nodeId];
+    if (post) {
+      setSelectedPost({ title: post.title, content: post.content });
+    }
+  }, []);
 
-  const onClose = () => setOpen(false);
+  const nodes = useMemo(
+    () =>
+      graph.nodes.map(({ id, text, position }) => ({
+        id: id.toString(),
+        data: {
+          label: <div onClick={() => handleSelectNode(id)}>{text}</div>,
+        },
+        position,
+      })),
+    [graph.nodes, handleSelectNode],
+  );
+
+  const onClose = useCallback(() => setOpen(false), []);
 
   useReactFlowAttributionRemoval();
 
@@ -38,14 +69,25 @@ const Page: NextPage = () => {
       >
         <ReactFlow
           nodes={nodes}
-          edges={edges}
+          edges={graph.edges}
           defaultViewport={{ x: 0, y: 0, zoom: 0.5 }}
           fitView
         />
       </main>
-      <Dialog open={open} onClose={onClose} title={title} content={content} />
+      <Dialog
+        open={open}
+        onClose={onClose}
+        title={selectedPost.title}
+        content={selectedPost.content}
+      />
     </>
   );
 };
+
+export const getStaticProps: GetStaticProps<Props> = async () => ({
+  props: {
+    graph: buildStaticGraphData(),
+  },
+});
 
 export default Page;

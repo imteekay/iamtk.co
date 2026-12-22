@@ -1,6 +1,7 @@
 import {
   createContext,
   FC,
+  PropsWithChildren,
   useCallback,
   useContext,
   useEffect,
@@ -66,7 +67,9 @@ function readStoredSettings(): Settings {
   }
 }
 
-export const SettingsProvider: FC = ({ children }) => {
+export const SettingsProvider: FC<PropsWithChildren<unknown>> = ({
+  children,
+}) => {
   const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
   const [isOpen, setIsOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
