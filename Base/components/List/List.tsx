@@ -32,7 +32,7 @@ export const List: FC<ListPropType> = ({
     <section id={sectionId}>
       {header === 'h2' ? (
         isInternal && !openNewTab ? (
-          <Link href={titleLink} passHref style={titleLinkStyle}>
+          <Link href={titleLink} style={titleLinkStyle}>
             <h2 className={titleStyle}>{titleText}</h2>
           </Link>
         ) : openNewTab ? (

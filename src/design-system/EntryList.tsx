@@ -3,61 +3,49 @@ import type { FC, ReactNode } from 'react';
 
 import styled from '@emotion/styled';
 
-export const EntryList = styled.ul`
+export const EntryList = styled.ul<{ dense?: boolean }>`
   list-style: none;
-  margin: 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-`;
 
-const Row = styled.li`
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-4);
-  padding: 2px 0;
-
-  @media (max-width: 575px) {
-    flex-direction: column;
-    gap: 2px;
+  > li {
+    margin-bottom: ${({ dense }) => (dense ? '0' : '5px')};
   }
 `;
 
+const DatedRow = styled.li`
+  display: flex;
+  align-items: baseline;
+
+  @media (max-width: 575px) {
+    flex-direction: column;
+  }
+`;
+
+const InlineRow = styled.li``;
+
 const DateColumn = styled.time`
-  flex: 0 0 100px;
-  font-size: 13px;
+  display: block;
+  flex: 0 0 auto;
+  min-width: 100px;
+  margin-right: var(--space-4);
+  font-size: 14px;
   color: var(--color-text-muted);
   font-variant-numeric: tabular-nums;
 
   @media (max-width: 575px) {
-    flex: none;
+    margin-right: 0;
   }
-`;
-
-const Body = styled.div`
-  min-width: 0;
-  flex: 1;
-`;
-
-const TitleLine = styled.span`
-  display: inline;
 `;
 
 const Badge = styled.span`
   margin-left: var(--space-2);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--color-text-muted);
 `;
 
 const Subtitle = styled.span`
   display: block;
-  margin-top: 2px;
-  font-size: 13px;
-  color: var(--color-text-muted);
-`;
-
-const InlineDescription = styled.span`
+  font-size: 14px;
   color: var(--color-text-muted);
 `;
 
@@ -96,22 +84,29 @@ export const EntryRow: FC<EntryRowProps> = ({
     <Link href={href}>{title}</Link>
   );
 
+  if (!datetime && inlineDescription) {
+    return (
+      <InlineRow>
+        <strong>{linkNode}</strong>
+        {description ? <>: {description}</> : null}
+      </InlineRow>
+    );
+  }
+
   return (
-    <Row>
+    <DatedRow>
       {datetime ? <DateColumn>{datetime}</DateColumn> : null}
-      <Body>
-        <TitleLine>
-          {inlineDescription ? <strong>{linkNode}</strong> : linkNode}
-          {badge ? <Badge>{badge}</Badge> : null}
-        </TitleLine>
+      <span>
+        {inlineDescription ? <strong>{linkNode}</strong> : linkNode}
+        {badge ? <Badge>{badge}</Badge> : null}
         {description ? (
           inlineDescription ? (
-            <InlineDescription>: {description}</InlineDescription>
+            <>: {description}</>
           ) : (
             <Subtitle>{description}</Subtitle>
           )
         ) : null}
-      </Body>
-    </Row>
+      </span>
+    </DatedRow>
   );
 };

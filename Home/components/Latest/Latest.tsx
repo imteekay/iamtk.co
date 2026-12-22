@@ -7,17 +7,15 @@ import { titleStyle } from 'Base/components/Title/style';
 import { EntryList, EntryRow } from 'src/design-system';
 import { LatestItem } from 'src/lib/getLatest';
 
-const FooterLink = styled(Link)`
-  display: inline-block;
-  margin-top: var(--space-3);
+const AllLink = styled(Link)`
   color: var(--color-text-muted);
-  font-size: 13px;
+  font-size: 14px;
 `;
 
 export const Latest: FC<{ items: LatestItem[] }> = ({ items }) => (
   <section id="latest">
-    <h2 className={titleStyle}>latest</h2>
-    <EntryList>
+    <h2 className={titleStyle}>writings</h2>
+    <EntryList dense>
       {items.map((item) => (
         <EntryRow
           key={item.link}
@@ -28,6 +26,6 @@ export const Latest: FC<{ items: LatestItem[] }> = ({ items }) => (
         />
       ))}
     </EntryList>
-    <FooterLink href="/writings">all writings →</FooterLink>
+    <AllLink href="/writings">all writings →</AllLink>
   </section>
 );
