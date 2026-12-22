@@ -22,7 +22,10 @@ const check = (name, ok, detail = '') => {
   if (!ok) failures += 1;
 };
 
-const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new' });
+const browser = await puppeteer.launch({
+  executablePath: CHROME,
+  headless: 'new',
+});
 const page = await browser.newPage();
 page.on('pageerror', (e) => console.log('pageerror:', e.message));
 await page.setViewport({ width: 1280, height: 900 });
@@ -59,10 +62,15 @@ const away = async () => {
 
 // 1. Design and marks, on a post with outside links.
 await go('/2023-in-review');
-const marks = await page.$$eval('article a[data-icon], article a[data-mark]', (as) =>
-  as.map((a) => a.dataset.icon || a.dataset.mark),
+const marks = await page.$$eval(
+  'article a[data-icon], article a[data-mark]',
+  (as) => as.map((a) => a.dataset.icon || a.dataset.mark),
 );
-check('links carry logos or marks', marks.length > 0, `${marks.length}: ${[...new Set(marks)].join(' ')}`);
+check(
+  'links carry logos or marks',
+  marks.length > 0,
+  `${marks.length}: ${[...new Set(marks)].join(' ')}`,
+);
 await hover('article a[href="https://teekay.substack.com/"]');
 const look = await page.evaluate(() => {
   const p = document.querySelector('.lp-pop');
@@ -77,8 +85,18 @@ const look = await page.evaluate(() => {
     titleMark: !!p.querySelector('.lp-title .lp-mk'),
   };
 });
-check('popup: ink border, hard offset shadow, square', !!look && look.border === '1px' && /4px 4px 0px/.test(look.shadow) && look.radius === '0px', JSON.stringify(look));
-check('previewed link is inverted', !!look && look.linkBg !== 'rgba(0, 0, 0, 0)');
+check(
+  'popup: ink border, hard offset shadow, square',
+  !!look &&
+    look.border === '1px' &&
+    /4px 4px 0px/.test(look.shadow) &&
+    look.radius === '0px',
+  JSON.stringify(look),
+);
+check(
+  'previewed link is inverted',
+  !!look && look.linkBg !== 'rgba(0, 0, 0, 0)',
+);
 check('title bar shows the logo', !!look?.titleMark);
 await away();
 check('popup closes when the pointer leaves', (await popups()).length === 0);
@@ -86,7 +104,9 @@ check('popup closes when the pointer leaves', (await popups()).length === 0);
 // 2. Nested popups: a link inside an article popup opens a child beside it.
 const inner = '/i-read-47-books-in-the-first-6-months-of-2023-now-what';
 await hover(`article a[href="${inner}"]`, { wait: 2500 });
-const parentBox = await page.evaluate(() => document.querySelector('.lp-pop')?.getBoundingClientRect().toJSON());
+const parentBox = await page.evaluate(() =>
+  document.querySelector('.lp-pop')?.getBoundingClientRect().toJSON(),
+);
 const childSel = '.lp-pop .lp-body a[data-preview]';
 const hasChildLink = await page.$(childSel);
 check('article popup marks its own links', !!hasChildLink);
@@ -102,13 +122,21 @@ if (hasChildLink && parentBox) {
   await page.mouse.move(r.x, r.y, { steps: 6 });
   await sleep(1500);
   const ps = await popups();
-  check('nested popup opens, parent stays', ps.length === 2 && ps[1].cls.includes('is-nested'), ps.map((p) => p.cls).join(' | '));
+  check(
+    'nested popup opens, parent stays',
+    ps.length === 2 && ps[1].cls.includes('is-nested'),
+    ps.map((p) => p.cls).join(' | '),
+  );
   // Pin the child, leave: the child stays, the parent goes.
   await page.click('.lp-pop.is-nested .lp-bar button[aria-label="Pin"]');
   await away();
   await sleep(500);
   const after = await popups();
-  check('pinned child survives its parent', after.length === 1 && after[0].cls.includes('is-pinned'), after.map((p) => p.cls).join(' | '));
+  check(
+    'pinned child survives its parent',
+    after.length === 1 && after[0].cls.includes('is-pinned'),
+    after.map((p) => p.cls).join(' | '),
+  );
   await page.keyboard.down('Shift');
   await page.keyboard.press('Escape');
   await page.keyboard.up('Shift');
@@ -122,7 +150,9 @@ const links = await page.$$eval('article p a[data-preview]', (as) =>
   as.slice(0, 40).map((a) => a.getAttribute('href')),
 );
 await hover(`article a[href="${inner}"]`, { wait: 1200 });
-const box = await page.evaluate(() => document.querySelector('.lp-pop')?.getBoundingClientRect().toJSON());
+const box = await page.evaluate(() =>
+  document.querySelector('.lp-pop')?.getBoundingClientRect().toJSON(),
+);
 if (box) {
   const start = await page.evaluate(() => {
     const a = document.querySelector('a.is-previewed');
@@ -133,7 +163,13 @@ if (box) {
   await page.mouse.move(box.x + box.width / 2, box.y + 30, { steps: 12 });
   await sleep(400);
   const ps = await popups();
-  check('moving diagonally into the popup keeps it', ps.length === 1, `${ps.length} open, ${links.length} links around, from ${JSON.stringify(start)}`);
+  check(
+    'moving diagonally into the popup keeps it',
+    ps.length === 1,
+    `${ps.length} open, ${links.length} links around, from ${JSON.stringify(
+      start,
+    )}`,
+  );
 }
 await away();
 
@@ -142,27 +178,42 @@ await page.evaluate(() => {
   const h = document.querySelector('article h2');
   h.id = 'lp-test-section';
   const p = document.createElement('p');
-  p.innerHTML = '<a id="lp-sec-link" href="#lp-test-section">see the section</a>';
+  p.innerHTML =
+    '<a id="lp-sec-link" href="#lp-test-section">see the section</a>';
   document.querySelector('article').prepend(p);
 });
 await sleep(400); // markLinks runs after the page changes
 await hover('#lp-sec-link', { wait: 900 });
 const sec = await popups();
-check('section popup shows the section', sec.length === 1 && sec[0].cls.includes('is-section'), sec[0]?.body);
+check(
+  'section popup shows the section',
+  sec.length === 1 && sec[0].cls.includes('is-section'),
+  sec[0]?.body,
+);
 await away();
 
 // 5. Every link: the home page's lists and the header.
 await go('/');
 const home = await page.evaluate(() => ({
   marked: document.querySelectorAll('a[data-preview]').length,
-  icons: [...document.querySelectorAll('a[data-preview]')].filter((a) => !a.textContent.trim()).length,
+  icons: [...document.querySelectorAll('a[data-preview]')].filter(
+    (a) => !a.textContent.trim(),
+  ).length,
   logo: !!document.querySelector('header a[href="/"][data-preview]'),
 }));
 check('home links are marked', home.marked > 50, `${home.marked}`);
-check('icon-only links and the logo are not', home.icons === 0 && !home.logo, JSON.stringify(home));
+check(
+  'icon-only links and the logo are not',
+  home.icons === 0 && !home.logo,
+  JSON.stringify(home),
+);
 await hover('#projects li a[href*="github.com"]', { wait: 2500 });
 const gh = await popups();
-check('GitHub project shows its repository', gh[0]?.cls.includes('is-github') && !gh[0].loading, gh[0]?.body);
+check(
+  'GitHub project shows its repository',
+  gh[0]?.cls.includes('is-github') && !gh[0].loading,
+  gh[0]?.body,
+);
 await away();
 
 // 6. Wikipedia.
@@ -171,38 +222,61 @@ const wiki = await page.$('article a[href*="wikipedia.org/wiki"]');
 if (wiki) {
   await hover('article a[href*="wikipedia.org/wiki"]', { wait: 2500 });
   const w = await popups();
-  check('Wikipedia link shows its summary', w[0]?.cls.includes('is-wiki') && !!(await page.$('.lp-wiki')), w[0]?.body);
+  check(
+    'Wikipedia link shows its summary',
+    w[0]?.cls.includes('is-wiki') && !!(await page.$('.lp-wiki')),
+    w[0]?.body,
+  );
   await away();
 }
 
 // 7. Dragging the title doesn't follow its link; double-click collapses.
 await go('/2023-in-review');
 await hover(`article a[href="${inner}"]`, { wait: 1500 });
-const bar = await page.evaluate(() => document.querySelector('.lp-title').getBoundingClientRect().toJSON());
+const bar = await page.evaluate(() =>
+  document.querySelector('.lp-title').getBoundingClientRect().toJSON(),
+);
 await page.mouse.move(bar.x + bar.width - 20, bar.y + bar.height / 2);
 await page.mouse.down();
 await page.mouse.move(bar.x + bar.width - 120, bar.y + 60, { steps: 6 });
 await page.mouse.up();
 await sleep(400);
-check('drag by the title stays on the page and pins', page.url().endsWith('/2023-in-review') && (await popups())[0]?.cls.includes('is-pinned'), page.url());
+check(
+  'drag by the title stays on the page and pins',
+  page.url().endsWith('/2023-in-review') &&
+    (await popups())[0]?.cls.includes('is-pinned'),
+  page.url(),
+);
 // The bar's empty middle, between the buttons and the title.
 const gap = await page.evaluate(() => {
   const btns = [...document.querySelectorAll('.lp-pop .lp-bar button')];
-  const title = document.querySelector('.lp-pop .lp-title').getBoundingClientRect();
+  const title = document
+    .querySelector('.lp-pop .lp-title')
+    .getBoundingClientRect();
   const right = btns[btns.length - 1].getBoundingClientRect();
   return { x: (right.right + title.left) / 2, y: right.top + right.height / 2 };
 });
 await page.mouse.click(gap.x, gap.y, { clickCount: 2 });
 await sleep(300);
-check('double-click on the bar collapses', !!(await page.$('.lp-pop.is-collapsed')));
+check(
+  'double-click on the bar collapses',
+  !!(await page.$('.lp-pop.is-collapsed')),
+);
 await page.keyboard.down('Shift');
 await page.keyboard.press('Escape');
 await page.keyboard.up('Shift');
 
 // 8. Phone: sheet, tap to open, swipe down to close.
-await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
+await page.setViewport({
+  width: 390,
+  height: 844,
+  isMobile: true,
+  hasTouch: true,
+});
 await go('/2023-in-review');
-await page.$eval(`article a[href="${inner}"]`, (a) => a.scrollIntoView({ block: 'center' }));
+await page.$eval(`article a[href="${inner}"]`, (a) =>
+  a.scrollIntoView({ block: 'center' }),
+);
 await sleep(500);
 const t = await page.$eval(`article a[href="${inner}"]`, (a) => {
   const q = a.getClientRects()[0];
@@ -210,17 +284,35 @@ const t = await page.$eval(`article a[href="${inner}"]`, (a) => {
 });
 await page.touchscreen.tap(t.x, t.y);
 await sleep(1500);
-check('tap opens a sheet, stays on the page', !!(await page.$('.lp-pop.is-sheet')) && page.url().endsWith('/2023-in-review'));
-const sheetBar = await page.evaluate(() => document.querySelector('.lp-pop.is-sheet .lp-bar')?.getBoundingClientRect().toJSON());
+check(
+  'tap opens a sheet, stays on the page',
+  !!(await page.$('.lp-pop.is-sheet')) &&
+    page.url().endsWith('/2023-in-review'),
+);
+const sheetBar = await page.evaluate(() =>
+  document
+    .querySelector('.lp-pop.is-sheet .lp-bar')
+    ?.getBoundingClientRect()
+    .toJSON(),
+);
 if (sheetBar) {
   const cdp = await page.createCDPSession();
   const x = sheetBar.x + sheetBar.width / 2;
   const y = sheetBar.y + 8;
-  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+  await cdp.send('Input.dispatchTouchEvent', {
+    type: 'touchStart',
+    touchPoints: [{ x, y }],
+  });
   for (let i = 1; i <= 8; i++) {
-    await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: y + i * 20 }] });
+    await cdp.send('Input.dispatchTouchEvent', {
+      type: 'touchMove',
+      touchPoints: [{ x, y: y + i * 20 }],
+    });
   }
-  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await cdp.send('Input.dispatchTouchEvent', {
+    type: 'touchEnd',
+    touchPoints: [],
+  });
   await sleep(500);
   check('swipe down closes the sheet', (await popups()).length === 0);
 }
@@ -230,14 +322,20 @@ await page.setViewport({ width: 1280, height: 900 });
 await go('/2023-in-review');
 await page.evaluate(() => {
   const s = JSON.parse(localStorage.getItem('settings') || '{}');
-  localStorage.setItem('settings', JSON.stringify({ ...s, linkPreviews: false }));
+  localStorage.setItem(
+    'settings',
+    JSON.stringify({ ...s, linkPreviews: false }),
+  );
 });
 await go('/2023-in-review');
 await hover(`article a[href="${inner}"]`, { wait: 900 });
 check('turned off in Settings: no popup', (await popups()).length === 0);
 await page.evaluate(() => {
   const s = JSON.parse(localStorage.getItem('settings') || '{}');
-  localStorage.setItem('settings', JSON.stringify({ ...s, linkPreviews: true }));
+  localStorage.setItem(
+    'settings',
+    JSON.stringify({ ...s, linkPreviews: true }),
+  );
 });
 
 await browser.close();

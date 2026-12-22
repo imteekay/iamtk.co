@@ -8,12 +8,14 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "prettier:check": "prettier --check '**/*.{ts,tsx}'",
-    "prettier:fix": "prettier --write '**/*.{ts,tsx}'",
+    "prettier:check": "prettier --check '**/*.{ts,tsx,js,mjs,css}'",
+    "prettier:fix": "prettier --write '**/*.{ts,tsx,js,mjs,css}'",
     "eslint:fix": "eslint --cache --fix",
     "typecheck": "tsc",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
     "prepare": "husky install",
-    "cypress": "cypress open",
     "update:webperf": "cd packages/scripts && yarn build:repo-content",
     "update:link-previews": "node packages/scripts/src/linkPreviews/index.mjs"
   },
@@ -51,6 +53,9 @@
     "three": "0.160.1"
   },
   "devDependencies": {
+    "@playwright/test": "1.49.1",
+    "@testing-library/jest-dom": "6.6.3",
+    "@testing-library/react": "14.3.1",
     "@trivago/prettier-plugin-sort-imports": "^4.1.1",
     "@types/gtag.js": "^0.0.8",
     "@types/loadable__component": "^5.13.4",
@@ -58,27 +63,26 @@
     "@types/react": "17.0.39",
     "@types/react-katex": "^3.0.4",
     "@types/three": "0.160.0",
-    "cypress": "^9.2.0",
-    "cypress-wait-until": "1.7.2",
     "eslint": "8.6.0",
     "eslint-config-next": "12.0.1",
-    "eslint-plugin-cypress": "^2.12.1",
     "eslint-plugin-unused-imports": "^2.0.0",
     "husky": ">=6",
+    "jsdom": "24.1.0",
     "lint-staged": ">=10",
     "next-mdx-remote": "^6.0.0",
     "prettier": "^2.4.1",
     "react-tweet-embed": "^2.0.0",
     "rehype-highlight": "7.0.2",
     "remark-gfm": "^4.0.1",
-    "typescript": "4.6.3"
+    "typescript": "4.6.3",
+    "vitest": "1.6.1"
   },
   "lint-staged": {
     "*.{js,ts,tsx}": [
       "eslint --cache --fix",
       "prettier --write"
     ],
-    "*.{css,md}": "prettier --write"
+    "*.{css,md,mjs}": "prettier --write"
   },
   "resolutions": {
     "**/@types/react": "17.0.39"

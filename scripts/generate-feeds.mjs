@@ -76,7 +76,9 @@ for (const slug of fs.readdirSync(content)) {
   const m = JSON.parse(fs.readFileSync(meta, 'utf8'));
   fs.writeFileSync(
     path.join(out, `${slug}.md`),
-    `# ${m.title}\n\n${m.description ? `> ${m.description}\n\n` : ''}${fs.readFileSync(mdx, 'utf8')}`,
+    `# ${m.title}\n\n${
+      m.description ? `> ${m.description}\n\n` : ''
+    }${fs.readFileSync(mdx, 'utf8')}`,
   );
   posts.push({ slug, title: m.title, description: m.description ?? '' });
 }
@@ -88,7 +90,10 @@ const lines = [
   '',
   '## Posts (markdown)',
   ...posts.map(
-    (p) => `- [${p.title}](${SITE}/${p.slug}.md)${p.description ? `: ${p.description}` : ''}`,
+    (p) =>
+      `- [${p.title}](${SITE}/${p.slug}.md)${
+        p.description ? `: ${p.description}` : ''
+      }`,
   ),
   '',
   '## Feeds',

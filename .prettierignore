@@ -1,1 +1,10 @@
 *.min.css
+.next/
+node_modules/
+coverage/
+playwright-report/
+test-results/
+public/
+data/posts.js
+data/markdown-posts.js
+packages/scripts/dist/
