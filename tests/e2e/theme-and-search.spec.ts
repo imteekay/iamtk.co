@@ -67,4 +67,18 @@ test.describe('Theme settings and kbar command palette', () => {
     });
     expect(isTopmost).toBe(true);
   });
+
+  test('opens kbar from the home CommandHint button and closes with Escape', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await page
+      .getByRole('button', { name: /Open command menu/i })
+      .first()
+      .click();
+    const searchInput = page.locator('input[placeholder]').last();
+    await expect(searchInput).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(searchInput).not.toBeVisible();
+  });
 });

@@ -15,13 +15,36 @@ export const EntryList = styled.ul<{ dense?: boolean }>`
 const DatedRow = styled.li`
   display: flex;
   align-items: baseline;
+  padding: 2px 8px;
+  margin-left: -8px;
+  margin-right: -8px;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--duration-fast) var(--ease-out);
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background-color: var(--color-surface);
+    }
+  }
 
   @media (max-width: 575px) {
     flex-direction: column;
   }
 `;
 
-const InlineRow = styled.li``;
+const InlineRow = styled.li`
+  padding: 2px 8px;
+  margin-left: -8px;
+  margin-right: -8px;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--duration-fast) var(--ease-out);
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background-color: var(--color-surface);
+    }
+  }
+`;
 
 const DateColumn = styled.time`
   display: block;

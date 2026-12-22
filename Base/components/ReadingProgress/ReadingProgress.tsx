@@ -45,7 +45,7 @@ export const ReadingProgress: FC = () => {
         background: 'var(--color-accent)',
         transform: 'scaleX(0)',
         transformOrigin: '0 50%',
-        zIndex: 50,
+        zIndex: 60,
         pointerEvents: 'none',
       }}
     />

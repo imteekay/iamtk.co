@@ -18,10 +18,11 @@ All colors are defined as CSS custom properties in `styles/globals.css`. Dark th
 
 ### Neutral Ramp & Semantic Tokens
 
+- **Paper-and-ink tone:** Light mode uses warm archival paper (`#fcfcfb`) and charcoal ink (`#262522`) instead of harsh pure white/black; dark mode uses OLED-safe near-black (`#0c0c0b`), raised matte surfaces (`#151513`, `#1e1e1b`), and off-white ink (`#e4e4df`) to avoid halation.
 - **Backgrounds:** `--color-bg` (page canvas), `--color-surface` (cards, drawers, code blocks, dialogs), `--color-surface-hover` (interactive hover fill), `--color-overlay` (modal backdrop).
 - **Ink:** `--color-text` (primary copy), `--color-heading` (titles and headings), `--color-text-muted` (dates, captions, secondary chrome).
-- **Borders:** `--color-border` (default 1px hairlines), `--color-border-strong` (emphasized dividers, hover outlines).
-- **Accent:** `--color-accent` (`#40a578` dark / `#2f8a62` light), `--color-on-accent` (text on solid accent backgrounds), `--color-link-underline`.
+- **Borders & Elevation:** `--color-border` (default 1px hairlines), `--color-border-strong` (emphasized dividers, hover outlines), `--shadow-float` (reserved exclusively for floating overlays: command palette, settings drawer, and link popups).
+- **Accent:** `--color-accent` (`#45b07f` dark / `#277a55` light), `--color-accent-soft` (selection tint and subtle active accents), `--color-on-accent` (text on solid accent backgrounds), `--color-link-underline`.
 - **Code & Tables:** `--color-code-bg` (inline code tint), `--color-pre-bg` (code block surface), `--color-canvas-default` / `--color-canvas-subtle` / `--color-border-default` / `--color-border-muted` (aliased to the unified neutral ramp so tables and cards match the page).
 - **Link Popups:** `--lp-ink`, `--lp-ground`, `--lp-card`, `--lp-muted`, `--lp-rule`, `--lp-faint`, `--lp-icon-filter`, `--lp-icon-filter-on`.
 
@@ -68,17 +69,20 @@ Syntax classes (`.hljs-*`) read from `--color-syntax-*` tokens rather than a sin
   - Desktop: `>= 992px`
 - **Radii:** `--radius-sm` (`4px` for inline code/small controls), `--radius` (`8px` for cards, inputs, dialogs, media), `--radius-pill` (`999px` for filter pills and badges).
 
-## 5. Motion Grammar
+## 5. Motion & Interaction Grammar
 
 - **Timing tokens:** `--duration-fast: 150ms`, `--duration-base: 180ms`, `--ease-out: cubic-bezier(0.22, 1, 0.36, 1)`.
 - **Rules:**
   - UI hovers, focus transitions, and route crossfades stay at `150ms`–`180ms`.
+  - Gate hover styles behind `@media (hover: hover) and (pointer: fine)` to prevent sticky hover artifacts on touch devices, and pair interactive buttons with subtle `:active` press feedback (`scale(0.96)`–`0.98`).
+  - Keep frequent keyboard-triggered chrome (`kbar`) snappy (`<= 80ms`) and disable transitions during theme swaps (`disableTransitionOnChange`).
   - Use opacity and tiny translations (`<= 6px`); never block content visibility on an animation.
   - Every CSS animation/transition and `framer-motion` component must respect `prefers-reduced-motion: reduce`.
 
 ## 6. Accessibility & Navigation
 
 - **Top navigation:** `<= 5` top-level links (`Writing`, `Series`, `Projects`, `Bookshelf`, `Commonplace`). Everything else belongs in the command palette (`kbar`).
+- **Unified stacking order:** Content (`0`–`1`) < Navbar (`50`) < ReadingProgress (`60`) < SettingsSidebar (`100`–`101`) < LinkPopups (`1000+`) < `kbar` Positioner (`2000`).
 - **Keyboard focus:** Global `:focus-visible` renders a `2px solid var(--color-accent)` outline with `2px` offset. Do not override global `a:focus-visible` in feature stylesheets.
 - **Tap targets:** Interactive controls maintain a minimum `--tap-size: 44px` hit target on touch devices.
 - **Landmarks:** Every page renders `<main id="main">`, a single `<h1>`, and descriptive section headings wired with `aria-labelledby` where appropriate.
