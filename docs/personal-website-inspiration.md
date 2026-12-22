@@ -70,6 +70,8 @@ Common pattern in the best sites: separate streams by effort, label how finished
 
 ## 6. Roadmap
 
+Active feature and task tracking now lives in [docs/roadmap/README.md](./roadmap/README.md). Historical inspiration milestones from this study:
+
 | Step | Scope                                                                                                                                                  | Priority      |
 | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------- |
 | 1    | Status field, `/writings` effort ladder, subtitles and word count (done)                                                                               | High          |

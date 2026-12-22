@@ -32,7 +32,9 @@ yarn dev
 ## Documentation
 
 - [Architecture](./docs/architecture.md)
+- [Design System](./docs/design-system.md)
 - [Testing & CI](./docs/testing.md)
+- [Roadmap](./docs/roadmap/README.md)
 - [Personal Website Inspiration & Strategy](./docs/personal-website-inspiration.md)
 
 ## Licenses
