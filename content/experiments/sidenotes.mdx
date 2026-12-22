@@ -1,0 +1,40 @@
+Footnotes force a context switch: you lose your place in a paragraph, jump to the bottom of the page, read a remark, and hunt for the line you left behind[^1]. Margin sidenotes solve that by keeping tangential thoughts, definitions, and citations right beside the sentence that refers to them[^2].
+
+This experiment brings Tufte-style sidenotes to standard Markdown footnotes (`remark-gfm`) on `iamtk.co`, inspired by [Simon Eskildsen's metrics essay](https://sirupsen.com/metrics) and his [React + MDX sidenotes gist](https://gist.github.com/sirupsen/4b61223c353c101c4e97567597b14744).
+
+## Why margin notes work here
+
+On desktop viewports, the left margin already holds the collapsible table of contents rail, while the right margin beside the `680px` reading column stays open. Placing sidenotes in the right margin balances the canvas without widening the main measure[^3].
+
+## Dense notes & collision avoidance
+
+A classic failure mode of naive margin positioning happens when several consecutive bullets or a single sentence carry multiple footnotes — without collision resolution, the notes stack directly on top of one another. Below is a dense list modeled after `sirupsen.com/metrics` to stress-test the single-pass collision solver:
+
+- **Worker utilization**[^4] — percentage of request threads currently busy.
+- **Request queuing time**[^5] — latency spent waiting before a worker thread picks up the request.
+- **Queue depth & retries**[^6] — backlog size across scheduled and retried background jobs.
+- **Canonical log lines**[^7] — one structured summary event emitted at the end of every request.
+
+Try hovering or focusing any superscript number (or any card in the right margin) to see bidirectional cross-highlighting in action.
+
+## Adapting to viewport width, Settings, and print
+
+Sidenotes should never clip off-screen or collide with the prose column:
+
+- **Wide desktop:** When at least `200px` of breathing room exists to the right of `article.post` (plus a `32px` gutter), notes render in `.sidenotes-rail` aligned with their reference and pushed gently downward whenever two cards would collide.
+- **Settings panel:** Open Display Settings and widen **Page width** toward `100%` — `ResizeObserver` immediately detects that the right margin shrank below the threshold and transitions gracefully to narrow mode[^8].
+- **Mobile & narrow screens:** Tapping any superscript number toggles an inline note card directly beneath the paragraph or list item (`Escape` or a second tap closes it), while the full semantic `Footnotes` section stays available at the bottom of the page.
+- **Print (`⌘P`):** `beforeprint` hides the floating rail and restores classic bottom footnotes cleanly on paper.
+
+## Authoring ergonomics
+
+No custom JSX tags are required. Any post, note, or essay in `content/` written with standard GitHub Flavored Markdown footnotes (`[^1]` and `[^1]: ...`) automatically upgrades to margin sidenotes through `Base/Article/Layout`.
+
+[^1]: Edward Tufte popularized modern web sidenotes through *The Visual Display of Quantitative Information* and *Tufte CSS*, arguing that notes belong in the reader's peripheral vision rather than buried at the end of a chapter.
+[^2]: Standard GFM footnotes keep the underlying `.mdx` source portable across GitHub, RSS feeds, plain-text readers, and static builds.
+[^3]: Keeping prose between ~60–75 characters per line preserves reading rhythm; moving side remarks out of the main column also avoids parenthetical clutter.
+[^4]: `busy_threads / total_threads`. Once utilization crosses ~80%, queuing theory kicks in and tail latencies (`p95`/`p99`) spike nonlinearly.
+[^5]: Usually measured by having the edge proxy stamp `X-Request-Start` and subtracting that timestamp when the application thread begins execution.
+[^6]: For background workers, brief high utilization is fine — **time in queue** and retry growth are the true leading indicators of backlog saturation.
+[^7]: Instead of scattering dozens of fragmented log lines per request, accumulate fields in request-scoped context and flush one canonical record in middleware.
+[^8]: Positioning measures `refRect.top - articleRect.top` relative to `article.post`, making it independent of `window.scrollY` and resilient to lazy-loaded images or font swaps.

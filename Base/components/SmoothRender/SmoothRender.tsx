@@ -68,9 +68,9 @@ function createFadeComponent(tag: string) {
     const { settings } = useSettings();
     const prefersReducedMotion = useReducedMotion();
 
-    const id = HEADERS.includes(tag)
-      ? slugify(props.children as Children)
-      : undefined;
+    const id =
+      (props.id as string | undefined) ??
+      (HEADERS.includes(tag) ? slugify(props.children as Children) : undefined);
 
     if (!settings.fadeIn || prefersReducedMotion || !MotionTag) {
       return createElement(tag, { ...props, id });

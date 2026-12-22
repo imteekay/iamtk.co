@@ -42,9 +42,9 @@ export const useHeadings = (articleRef: RefObject<HTMLElement>) => {
 
     article
       .querySelectorAll<HTMLHeadingElement>('h2, h3')
-      // The "Links out" list and popups are not part of the reading outline.
+      // The "Links out" list, popups, and footnotes are not part of the reading outline.
       .forEach((el) => {
-        if (el.closest('.links-out, .lp-pop')) return;
+        if (el.closest('.links-out, .lp-pop, [data-footnotes]')) return;
         const text = el.textContent?.trim();
         if (!text) return;
 

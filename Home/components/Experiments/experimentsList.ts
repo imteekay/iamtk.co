@@ -1,5 +1,12 @@
 export const experimentsList = [
   {
+    title: 'Sidenotes',
+    description: 'Tufte-style margin sidenotes from Markdown footnotes',
+    link: '/experiments/sidenotes',
+    target: '',
+    rel: '',
+  },
+  {
     title: 'Web Performance Roadmap',
     description: 'A visual roadmap to study webperf',
     link: '/web-performance-roadmap',
