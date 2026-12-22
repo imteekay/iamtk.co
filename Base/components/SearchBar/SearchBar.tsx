@@ -211,6 +211,16 @@ export const SearchBar: FC<PropsWithChildren<unknown>> = ({ children }) => {
         icon: <Icon src="/github.svg" />,
       },
       {
+        id: 'kaggle',
+        name: 'Kaggle',
+        shortcut: ['f', 'k'],
+        keywords: 'go-kaggle ml notebooks datasets',
+        section: 'Social',
+        perform: () =>
+          window.open('https://www.kaggle.com/iamteekay', '_blank'),
+        icon: <Icon src="/kaggle.svg" />,
+      },
+      {
         id: 'twitter',
         name: 'Twitter',
         shortcut: ['f', 't'],

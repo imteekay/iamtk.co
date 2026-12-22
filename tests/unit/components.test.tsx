@@ -1,10 +1,12 @@
 import { render, screen } from '@testing-library/react';
+import { KBarProvider } from 'kbar';
 import { describe, expect, it } from 'vitest';
 
 import { BackLink } from 'Base/components/BackLink';
 import { Footer } from 'Base/components/Footer';
 import { PostAndDate } from 'Base/components/PostAndDate';
 import { Title } from 'Base/components/Title';
+import { About } from 'Home/components/About';
 
 describe('Core UI components', () => {
   it('renders BackLink with default and custom props', () => {
@@ -69,5 +71,37 @@ describe('Core UI components', () => {
     );
     expect(codeLink).toHaveAttribute('target', '_blank');
     expect(codeLink).toHaveAttribute('rel', 'noopener noreferrer');
+  });
+
+  it('renders About social links including Kaggle', () => {
+    render(
+      <KBarProvider>
+        <About />
+      </KBarProvider>,
+    );
+
+    const kaggleLink = screen.getByTitle('kaggle');
+    expect(kaggleLink).toHaveAttribute(
+      'href',
+      'https://www.kaggle.com/iamteekay',
+    );
+    expect(kaggleLink).toHaveAttribute('target', '_blank');
+    expect(kaggleLink).toHaveAttribute('rel', 'noopener noreferrer');
+    expect(screen.getByTitle('github')).toHaveAttribute(
+      'href',
+      'https://github.com/imteekay',
+    );
+    expect(screen.getByTitle('twitter')).toHaveAttribute(
+      'href',
+      'https://twitter.com/wordsofteekay',
+    );
+    expect(screen.getByTitle('goodreads')).toHaveAttribute(
+      'href',
+      'https://www.goodreads.com/iamteekay',
+    );
+    expect(screen.getByTitle('substack')).toHaveAttribute(
+      'href',
+      'https://teekay.substack.com',
+    );
   });
 });
