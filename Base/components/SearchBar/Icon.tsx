@@ -1,17 +1,26 @@
 import Image from 'next/image';
-import { FC, CSSProperties } from 'react';
+import { FC } from 'react';
 
-const iconStyle: CSSProperties = {
-  position: 'relative',
-  top: '2px',
-};
+import { css } from '@emotion/css';
+
+const iconStyle = css`
+  display: inline-flex;
+  align-items: center;
+  opacity: 0.78;
+
+  /* The SVG assets are white-filled; invert them for contrast on light surfaces. */
+  html[data-theme='light'] & {
+    filter: invert(1);
+    opacity: 0.72;
+  }
+`;
 
 type IconPropTypes = {
   src: string;
 };
 
 export const Icon: FC<IconPropTypes> = ({ src }) => (
-  <div style={iconStyle}>
+  <div className={iconStyle}>
     <Image src={src} width={16} height={16} alt="" />
   </div>
 );

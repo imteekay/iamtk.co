@@ -22,7 +22,7 @@ const positionerStyle: CSSProperties = {
   inset: '0px',
   padding: '14vh 16px 16px',
   background: 'var(--color-overlay)',
-  zIndex: 200,
+  zIndex: 2000,
   boxSizing: 'border-box',
 };
 
@@ -194,13 +194,11 @@ export const SearchBar: FC<PropsWithChildren<unknown>> = ({ children }) => {
   return (
     <KBarProvider actions={actions}>
       <KBarPortal>
-        <KBarPositioner>
-          <div style={positionerStyle}>
-            <KBarAnimator style={animatorStyle}>
-              <KBarSearch style={searchStyle} />
-              <RenderResults />
-            </KBarAnimator>
-          </div>
+        <KBarPositioner style={positionerStyle}>
+          <KBarAnimator style={animatorStyle}>
+            <KBarSearch style={searchStyle} />
+            <RenderResults />
+          </KBarAnimator>
         </KBarPositioner>
       </KBarPortal>
       {children}

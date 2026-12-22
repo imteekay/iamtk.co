@@ -45,4 +45,26 @@ test.describe('Theme settings and kbar command palette', () => {
     await expect(page).toHaveURL(/\/writings$/);
     await expect(page.locator('main h1').first()).toBeVisible();
   });
+
+  test('renders kbar command palette above article content on post pages', async ({
+    page,
+  }) => {
+    await page.goto('/finetuning-foundation-models');
+    await expect(page.locator('article.post')).toBeVisible();
+    await page.evaluate(() => window.scrollTo(0, 600));
+
+    await page.keyboard.press('ControlOrMeta+k');
+    const searchInput = page.locator('input[placeholder]').last();
+    await expect(searchInput).toBeVisible();
+
+    const isTopmost = await searchInput.evaluate((input) => {
+      const rect = input.getBoundingClientRect();
+      const topEl = document.elementFromPoint(
+        rect.left + rect.width / 2,
+        rect.top + rect.height / 2,
+      );
+      return topEl === input || input.contains(topEl);
+    });
+    expect(isTopmost).toBe(true);
+  });
 });
