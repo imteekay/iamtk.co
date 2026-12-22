@@ -1,6 +1,6 @@
 In the previous post, I talked about [how to build a foundation model from scratch](/self-attention-foundation-models-and-the-gpt-architecture-from-scratch), following a GPT model architecture. In this one, I plan to write about a new type of training on top of that model implementation.
 
-This type of training is famously called finetuning. The idea behind this ML technique is to train a pre-trained foundation model on a task-specific dataset. It's a type of transfer learning that uses a trained model as the base model and repurposes it for a specific task.
+This type of training is famously called finetuning. The idea behind this ML technique is to train a pre-trained foundation model on a task-specific dataset. It's a type of transfer learning that uses a trained model as the base model and repurposes it for a specific task.[^1]
 
 With a foundation model as the base model, we can create smaller models, targeting other problems, and there is no need to train them from scratch. We transform the generalist AI model into a domain-specific specialist model.
 
@@ -71,7 +71,7 @@ Here, we not only download the dataset, but wrap it into a dataframe to prepare 
 | 3 | ham | U dun say so early hor... U c already then say... |
 | 4 | ham | Nah I don't think he goes to usf, he lives aro... |
 
-In this dataset, we have 747 “spams” and 4825 “hams”. To balance it, we build a helper function:
+In this dataset, we have 747 “spams” and 4825 “hams”.[^2] To balance it, we build a helper function:
 
 ```python
 def create_balanced_dataset(df):
@@ -179,7 +179,7 @@ class SpamDataset(Dataset):
     return max_length
 ```
 
-The idea is simple: get the longest encoded length from the input and use it as the max length. Then, we pad each token ids. The pad token IDs to be added are the difference between the max length and the actual size of those token IDs.
+The idea is simple: get the longest encoded length from the input and use it as the max length. Then, we pad each token ids.[^3] The pad token IDs to be added are the difference between the max length and the actual size of those token IDs.
 
 The third and last part: handling the items:
 
@@ -358,7 +358,7 @@ We are doing a selective layer freezing for fine-tuning.
 2. **Unfreeze the last transformer block:** re-enables gradient updates only for the final transformer block (`transformer_blocks[-1]`).
 3. **Unfreeze the final layer norm:** also re-enables gradients for `final_norm`.
 
-Most of the parameters are frozen to preserve what was learned in the pretrained model and handle a possible catastrophic forgetting, but let some layers be updated to let the model learn certain patterns for the classification task.
+Most of the parameters are frozen to preserve what was learned in the pretrained model and handle a possible catastrophic forgetting,[^4] but let some layers be updated to let the model learn certain patterns for the classification task.
 
 Let's implement the model training:
 
@@ -423,7 +423,7 @@ As the function states, these are the steps:
 
 We need to understand what these 4 functions are doing: `calculate_loss_batch`, `calculate_accuracy_loader`, `evaluate_model`, and `calculate_accuracy_loader`.
 
-`calculate_loss_batch` computes the cross-entropy for a single batch:
+`calculate_loss_batch` computes the cross-entropy for a single batch:[^5]
 
 ```python
 def calculate_loss_batch(input_batch, target_batch, model):
@@ -705,3 +705,9 @@ The second test could be considered spam depending on the user. But the other on
 - [LLM from Scratch Repo](https://github.com/imteekay/llm)
 - [Build a Large Language Model](https://www.manning.com/books/build-a-large-language-model-from-scratch)
 - [Mastering PyTorch: From Linear Regression to Computer Vision](/mastering-pytorch-from-linear-regression-to-computer-vision)
+
+[^1]: Unlike pretraining—which optimizes next-token prediction over massive unlabeled corpora—classification finetuning replaces the output head and adapts the learned representations to a smaller labeled dataset.
+[^2]: Downsampling the majority class ("ham") prevents a trivial baseline that predicts "not spam" for every message from scoring ~86.6% accuracy without learning anything useful.
+[^3]: GPT-2's BPE tokenizer uses token ID `50256` (`<|endoftext|>`) as the padding token so every sequence in a batch shares the same tensor shape.
+[^4]: Catastrophic forgetting happens when updating all weights on a small task-specific dataset overwrites the general language representations learned during pretraining.
+[^5]: Because GPT uses causal self-attention, only the final token attends to every preceding token in the sequence, making `logits[:, -1, :]` the natural summary vector for classification.
