@@ -59,6 +59,10 @@ test.describe('Stories in Japan (EN & pt-BR)', () => {
 
       // Open lightbox on click, navigate with Next / Keyboard, close on Escape
       await firstPhotoBtn.scrollIntoViewIfNeeded();
+      const triggerCursor = await firstPhotoBtn.evaluate(
+        (el) => getComputedStyle(el).cursor,
+      );
+      expect(triggerCursor).toBe('zoom-in');
       await firstPhotoBtn.click();
 
       const dialog = page.getByRole('dialog', { name: 'Photo viewer' });
@@ -66,6 +70,10 @@ test.describe('Stories in Japan (EN & pt-BR)', () => {
       await expect(dialog.locator('.story-lightbox-counter')).toHaveText(
         '1 / 194',
       );
+      const zoomedCursor = await dialog
+        .locator('.story-lightbox-img')
+        .evaluate((el) => getComputedStyle(el).cursor);
+      expect(zoomedCursor).toBe('zoom-out');
 
       await page.keyboard.press('ArrowRight');
       await expect(dialog.locator('.story-lightbox-counter')).toHaveText(
@@ -78,6 +86,17 @@ test.describe('Stories in Japan (EN & pt-BR)', () => {
       );
 
       await page.keyboard.press('Escape');
+      await expect(dialog).toBeHidden();
+
+      // Click zoomed image closes it, and scrolling dismisses it
+      await firstPhotoBtn.click();
+      await expect(dialog).toBeVisible();
+      await dialog.locator('.story-lightbox-img').click();
+      await expect(dialog).toBeHidden();
+
+      await firstPhotoBtn.click();
+      await expect(dialog).toBeVisible();
+      await page.evaluate(() => window.scrollBy(0, 140));
       await expect(dialog).toBeHidden();
     });
 
