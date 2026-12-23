@@ -1,4 +1,3 @@
-import styled from '@emotion/styled';
 import type { GetStaticProps, NextPage } from 'next';
 
 import { Head } from 'Base/components/Head';
@@ -11,16 +10,6 @@ import { Series } from 'Home/components/Series';
 import { SkipLink } from 'Home/components/SkipLink';
 import { getLatest, LatestItem } from 'src/lib/getLatest';
 
-const LayoutFade = styled.div`
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 40px;
-  background: linear-gradient(180deg, transparent, var(--color-bg));
-  pointer-events: none;
-`;
-
 type PageProps = { latest: LatestItem[] };
 
 const Page: NextPage<PageProps> = ({ latest }) => (
@@ -31,19 +20,16 @@ const Page: NextPage<PageProps> = ({ latest }) => (
       imageUrl="/logo.jpeg"
     />
     <SkipLink />
-    <>
-      <main id="main">
-        <div className="content">
-          <Title text="TK Kinoshita" />
-          <About />
-          <Latest items={latest} />
-          <Series />
-          <Projects />
-          <Experiments />
-        </div>
-        <LayoutFade />
-      </main>
-    </>
+    <main id="main">
+      <div className="content">
+        <Title text="TK Kinoshita" />
+        <About />
+        <Latest items={latest} />
+        <Series />
+        <Projects />
+        <Experiments />
+      </div>
+    </main>
   </>
 );
 
