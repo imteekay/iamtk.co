@@ -1,0 +1,1 @@
+export { PaperFigure } from './PaperFigure';

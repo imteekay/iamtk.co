@@ -64,8 +64,10 @@ ${items}
 
 const notes = readEntries('notes');
 const microblog = readEntries('microblog');
+const papers = readEntries('papers');
 writeFeed('notes.xml', "TK's Notes", notes);
 writeFeed('microblog.xml', "TK's Microblog", microblog);
+writeFeed('papers.xml', "TK's Paper Readings", papers);
 
 // .md twins for top-level posts: /<slug>.md
 const posts = [];
@@ -96,13 +98,20 @@ const lines = [
       }`,
   ),
   '',
+  '## Paper Readings',
+  ...papers.map(
+    (p) =>
+      `- [${p.title}](${p.url})${p.description ? `: ${p.description}` : ''}`,
+  ),
+  '',
   '## Feeds',
   `- [All posts](${SITE}/rss.xml)`,
+  `- [Paper Readings](${SITE}/papers.xml)`,
   `- [Notes](${SITE}/notes.xml)`,
   `- [Microblog](${SITE}/microblog.xml)`,
   '',
 ];
 fs.writeFileSync(path.join(out, 'llms.txt'), lines.join('\n'));
 console.log(
-  `feeds: ${notes.length} notes, ${microblog.length} microblog, ${posts.length} .md twins`,
+  `feeds: ${notes.length} notes, ${microblog.length} microblog, ${papers.length} papers, ${posts.length} .md twins`,
 );

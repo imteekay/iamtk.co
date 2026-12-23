@@ -1,0 +1,27 @@
+{
+  "title": "Your Spending Needs Attention",
+  "description": "Self-supervised representation learning on raw financial transactions: causal self-attention with NoPE + FlashAttention, tabular embeddings with DCNv2, and end-to-end joint fusion (nuFormer).",
+  "date": "2026-05-17",
+  "status": "evergreen",
+  "tags": [
+    {
+      "href": "/tags/machine-learning",
+      "name": "machine-learning"
+    }
+  ],
+  "paper": {
+    "title": "Your Spending Needs Attention: Modeling Financial Habits with Transformers",
+    "authors": "D. T. Braithwaite*, Misael Cavalcanti*, R. Austin McEver*, Hiroto Udagawa, Daniel Silva, Rohan Ramanath, Felipe Meneses, Arissa Yoshida, Evan Wingert, Matheus Ramos, Brian Zanfelice, Aman Gupta",
+    "venue": "Nubank",
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2507.23267",
+    "arxiv": "2507.23267",
+    "threadUrl": "https://x.com/wordsofteekay/status/2056118518832128212",
+    "topics": [
+      "transformers",
+      "representation-learning",
+      "recsys",
+      "tabular"
+    ]
+  }
+}

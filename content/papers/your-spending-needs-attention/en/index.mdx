@@ -1,0 +1,101 @@
+I've just finished reading the **"Your Spending Needs Attention"** paper by Nubank, and not only are the results impressive, but the ML and engineering approach is also very interesting. It shows the power of self-supervised representation learning to automatically understand user behavior from raw (transaction) data, which made me think about how many insightful representations we are missing by not using it, and why (engineering and money trade-offs come to mind).
+
+Here's the research breakdown: **causal self-attention + tabular feature embedding + fine-tuning for RecSys**.
+
+## Transformer-based model
+
+- **Text is All You Need:** Individual transactions are tokenized, concatenated into a transaction string, and fed through a Transformer[^1] to produce a transaction sequence embedding.
+- **No Positional Embeddings (NoPE):**[^2] Drop the explicit positional embeddings and let causal self-attention handle sequence order.
+- **FlashAttention[^3] + NoPE = Efficient Long Contexts:** Each transaction takes ~14 tokens, so sequences get large very fast. Combining FlashAttention and NoPE lets the model train on much larger context lengths.
+
+## Tabular features
+
+- **Feature embeddings** for numerical (Periodic Linear / PLR embeddings) and categorical (lookup table) variables.
+- **LightGBM:** Gradient-boosted tabular modeling baseline.
+- **Deep Cross Network V2 (DCNv2):**[^4] Explicitly learns bounded-degree feature interactions alongside the embeddings.
+
+## Fine-tuning for RecSys
+
+- **Low-Rank Adaptation (LoRA):**[^5] Injecting trainable low-rank matrices into attention layers to handle overfitting and catastrophic forgetting.
+- **Late Fusion:** Freeze the transformer embeddings and use them as static features passed into LightGBM or DCNv2 independently.
+- **Joint Fusion (`nuFormer`):** Keep the transformer embeddings trainable end-to-end alongside the tabular features.
+
+It's very insightful how joint fusion trains the entire system end-to-end using a DNN, so gradients can flow through the transaction embeddings — something you don't get with a GBT on frozen embeddings.
+
+## Architecture
+
+<PaperFigure
+  src="/papers/your-spending-needs-attention/nuFormer.png"
+  alt="Joint fusion architecture diagram of nuFormer showing the sequential transaction pipeline, tabular feature pipeline, and MLP classification head"
+  caption="Joint fusion architecture (nuFormer): sequential transaction pipeline (causal Transformer with LoRA, NoPE, FlashAttention) fused end-to-end with the tabular feature pipeline (PLR/lookup embeddings + DCNv2) into an MLP classification head."
+  lightSurface
+/>
+
+<details>
+<summary>ASCII pipeline diagram</summary>
+
+```text
+============================ JOINT FUSION ARCHITECTURE (nuFormer) ============================
+
+      [ SEQUENTIAL TRANSACTION PIPELINE ]                 [ TABULAR FEATURE PIPELINE ]
+      -----------------------------------                 ----------------------------
+             Member Transactions                           Hand-crafted Tabular Features
+                      |                                   (e.g., demographics, bureau scores)
+                      v                                                 |
+            Stringification &                                           |
+         Tokenization (BPE, Special)                                    v
+                      |                                   +-------------------------------+
+                      v                                   |  Feature Embedding Layer      |
+             Tokenized Sequence                           |  - Numerical: Periodic Linear |
+                      |                                   |    (PLR) Embeddings           |
+                      v                                   |  - Categorical: Lookup Table  |
+            +-------------------+                         |    Embeddings                 |
+            |   Transformer     |                         +-------------------------------+
+            |     Layers        | <--- (LoRA weights)                   |
+            |  (Causal/GPT)     |                                       v
+            +-------------------+                         +-------------------------------+
+                      |                                   |  DCNv2 Architecture           |
+                      v                                   |  - Cross-Layers               |
+           Final Token Embedding                          |  - L2 Regularization          |
+                      |                                   |  - Dropout                    |
+                      v                                   +-------------------------------+
+            +-------------------+                                       |
+            |   Normalization   |                                       v
+            +-------------------+                          Low-Dimensional Feature Embedding
+                      |                                                 |
+                      |                                                 |
+                      +---------------------> <-------------------------+
+                                         |
+                                         v
+                                [ CONCATENATION ]
+                                         |
+                                         v
+                         +-------------------------------+
+                         |    Multi-Layer Perceptron     |
+                         |            (MLP)              |
+                         +-------------------------------+
+                                         |
+                                         v
+                                  [ FINAL SCORE ]
+                               (Binary Classification)
+                                         |
+                                         v
+                      <------------------------------------->
+                         [ GRADIENTS PROPAGATE END-TO-END ]
+```
+
+</details>
+
+## Other insightful ideas
+
+- **Context window problem:** Adding more data sources (e.g. financial products) can actually lead to worse results because each data source competes for the available tokens inside a fixed context window.
+- **Scaling laws:** Larger model size, context lengths, and data volume lead to improved performance.
+
+There are still many interesting avenues they will explore, especially scaling laws and scaling the application to other products. It was also insightful how they are not just following the state of the art, but doing research to find new ideas.[^6]
+
+[^1]: Vaswani et al., [*Attention Is All You Need*](https://arxiv.org/abs/1706.03762) (arXiv:1706.03762).
+[^2]: Kazemnejad et al., [*The Impact of Positional Encoding on Length Generalization in Transformers*](https://arxiv.org/abs/2305.19466) (NoPE, arXiv:2305.19466).
+[^3]: Dao et al., [*FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness*](https://arxiv.org/abs/2205.14135) (arXiv:2205.14135).
+[^4]: Wang et al., [*DCN V2: Improved Deep & Cross Network and Practical Lessons for Web-scale Learning to Rank Systems*](https://arxiv.org/abs/2008.13535) (arXiv:2008.13535).
+[^5]: Hu et al., [*LoRA: Low-Rank Adaptation of Large Language Models*](https://arxiv.org/abs/2106.09685) (arXiv:2106.09685).
+[^6]: Nubank engineering & research discussion on [Spotify](https://open.spotify.com/episode/11v4TlzKuHr4TEfsC5Bmpf).

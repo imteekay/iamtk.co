@@ -6,6 +6,7 @@ import { InlineMath, BlockMath } from 'react-katex';
 import TweetEmbed from 'react-tweet-embed';
 
 import { createPreviewLink } from 'Base/components/LinkPopup';
+import { PaperFigure } from 'Base/components/PaperFigure';
 import { PostAndDate } from 'Base/components/PostAndDate';
 import { SideBySideImages } from 'Base/components/SideBySideImages';
 import { SideBySideVideos } from 'Base/components/SideBySideVideos';
@@ -62,6 +63,7 @@ export const linksOutCount = (content: Content) =>
 const components = {
   ...fadeComponents,
   pre: CodeBlock,
+  PaperFigure,
   PostAndDate,
   SideBySideImages,
   TweetEmbed,

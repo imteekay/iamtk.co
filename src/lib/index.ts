@@ -13,3 +13,19 @@ export {
 } from './getPostMetadata';
 
 export type { PostMetadata } from './getPostMetadata';
+
+export {
+  getAllPapers,
+  getPaperContent,
+  getPaperMetadata,
+  getPaperPaths,
+  getPaperSlugs,
+  getPaperTopics,
+} from './papers';
+
+export type {
+  PaperMetadata,
+  PaperSource,
+  PaperSummary,
+  PaperTopicCount,
+} from './papers';
