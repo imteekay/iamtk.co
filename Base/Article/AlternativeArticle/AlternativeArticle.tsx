@@ -21,7 +21,7 @@ export const AlternativeArticle: FC<AlternativeArticlePropTypes> = ({
       : '🇬🇧 Read in English';
 
   return (
-    <div style={alternativeArticleStyle}>
+    <div style={alternativeArticleStyle} data-preview-off>
       • <Link href={alternativeArticle.url}>{linkText}</Link>
     </div>
   );

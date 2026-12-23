@@ -69,29 +69,4 @@ export const projectsList = [
     target: '_blank',
     rel: 'noopener noreferrer',
   },
-  {
-    title: 'Notes',
-    description: 'My notes',
-    link: '/notes',
-  },
-  {
-    title: 'Digital Bookshelf',
-    description: "My digital bookshelf — all the books I've read",
-    link: '/bookshelf',
-  },
-  {
-    title: 'Microblog',
-    description: 'Micro posts about thoughts & reflections',
-    link: '/microblog',
-  },
-  {
-    title: 'Habit Tracker',
-    description: 'Daily habits visualized with activity calendars',
-    link: '/habit-tracker',
-  },
-  {
-    title: 'Commonplace Book',
-    description: 'A growing map of everything I learn, by topic',
-    link: '/commonplace',
-  },
 ];

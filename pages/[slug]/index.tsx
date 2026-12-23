@@ -6,6 +6,7 @@ import { ParsedUrlQuery } from 'querystring';
 import { Layout } from 'Base/Article/Layout';
 import { Head } from 'Base/components/Head';
 import { MDX } from 'Base/components/MDX';
+import { isStorySlug } from 'data/stories';
 import { getPaths } from 'src/lib';
 import {
   type ArticlePageProps,
@@ -16,11 +17,16 @@ interface Params extends ParsedUrlQuery {
   slug: string;
 }
 
-const Page: NextPage<ArticlePageProps> = ({
+type PostPageProps = ArticlePageProps & {
+  backLink?: { href: string; label: string };
+};
+
+const Page: NextPage<PostPageProps> = ({
   content,
   postMetadata,
   minutes,
   words,
+  backLink,
 }) => {
   useEffect(() => {
     const lazyVideos = [].slice.call(document.querySelectorAll('video.lazy'));
@@ -51,6 +57,7 @@ const Page: NextPage<ArticlePageProps> = ({
         imageUrl={postMetadata.coverImage?.src}
       />
       <Layout
+        backLink={backLink}
         tags={postMetadata.tags}
         title={postMetadata.title}
         date={postMetadata.date}
@@ -73,10 +80,20 @@ export async function getStaticPaths() {
   };
 }
 
-export const getStaticProps: GetStaticProps<ArticlePageProps, Params> = async (
+export const getStaticProps: GetStaticProps<PostPageProps, Params> = async (
   context,
-) => ({
-  props: await loadPostArticleProps(context.params!.slug),
-});
+) => {
+  const slug = context.params!.slug;
+  const articleProps = await loadPostArticleProps(slug);
+
+  return {
+    props: {
+      ...articleProps,
+      ...(isStorySlug(slug)
+        ? { backLink: { href: '/stories', label: 'Stories' } }
+        : {}),
+    },
+  };
+};
 
 export default Page;

@@ -3,18 +3,40 @@ import { postsList } from '../../Home/components/Writings/postsList';
 import { expect, test } from '@playwright/test';
 
 test.describe('Core navigation and static pages', () => {
-  test('renders home page landmarks and primary links', async ({ page }) => {
+  test('renders home page landmarks, 4-item navbar, featured series, and rooms', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto('/');
 
     await expect(page.locator('main#main')).toBeVisible();
     await expect(page.locator('header nav')).toBeVisible();
     await expect(page.locator('footer#footer')).toBeVisible();
+
+    const navLinks = page.locator('header nav[aria-label="Main"] a');
+    await expect(navLinks).toHaveCount(4);
+    await expect(navLinks.nth(0)).toHaveAttribute('href', '/writings');
+    await expect(navLinks.nth(1)).toHaveAttribute('href', '/stories');
+    await expect(navLinks.nth(2)).toHaveAttribute('href', '/library');
+    await expect(navLinks.nth(3)).toHaveAttribute('href', '/projects');
+
+    // Series stays on the homepage with ML & Math leading
+    await expect(page.locator('section#series')).toBeVisible();
     await expect(
-      page.locator('header nav a[href="/writings"]').first(),
+      page.locator(`section#series a[href="${seriesList[0].link}"]`),
+    ).toBeVisible();
+    await expect(page.locator('main a[href="/series"]').last()).toBeVisible();
+
+    // Explore by room directory
+    await expect(
+      page.locator('section#explore a[href="/stories"]'),
+    ).toBeVisible();
+    await expect(
+      page.locator('section#explore a[href="/library"]'),
     ).toBeVisible();
   });
 
-  test('renders writings list from postsList and navigates to a post', async ({
+  test('renders writings list with scope filters and navigates to a post', async ({
     page,
   }) => {
     await page.goto('/writings');
@@ -26,10 +48,53 @@ test.describe('Core navigation and static pages', () => {
       ).toBeVisible();
     }
 
+    // Filter by stories scope pill
+    const storiesPill = page.getByRole('button', { name: /^stories\b/i });
+    await storiesPill.click();
+    await expect(storiesPill).toHaveAttribute('aria-pressed', 'true');
+    await expect(
+      page.locator('main a[href="/stories-in-japan"]').first(),
+    ).toBeVisible();
+
+    // Reset to all and open first post
+    await page.getByRole('button', { name: /^all\b/i }).click();
     const firstPost = postsList[0];
     await page.locator(`main a[href="${firstPost.link}"]`).first().click();
     await expect(page).toHaveURL(new RegExp(`${firstPost.link}$`));
     await expect(page.locator('article h1, main h1').first()).toBeVisible();
+  });
+
+  test('renders stories room and navigates to Stories in Japan', async ({
+    page,
+  }) => {
+    await page.goto('/stories');
+
+    await expect(
+      page.getByRole('heading', { level: 1, name: /stories/i }),
+    ).toBeVisible();
+    const japanCard = page.locator('main a[href="/stories-in-japan"]').first();
+    await expect(japanCard).toBeVisible();
+    await japanCard.click();
+    await expect(page).toHaveURL(/\/stories-in-japan$/);
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Stories in Japan' }),
+    ).toBeVisible();
+  });
+
+  test('renders library room with bookshelf, commonplace, habits, and essays', async ({
+    page,
+  }) => {
+    await page.goto('/library');
+
+    await expect(
+      page.getByRole('heading', { level: 1, name: /library/i }),
+    ).toBeVisible();
+    await expect(page.locator('main a[href="/bookshelf"]')).toBeVisible();
+    await expect(page.locator('main a[href="/commonplace"]')).toBeVisible();
+    await expect(page.locator('main a[href="/habit-tracker"]')).toBeVisible();
+    await expect(
+      page.locator('main a[href="/essays/the-art-of-learning"]'),
+    ).toBeVisible();
   });
 
   test('renders series list from seriesList and opens a series', async ({
@@ -50,6 +115,13 @@ test.describe('Core navigation and static pages', () => {
     await expect(page.locator('article h1, main h1').first()).toBeVisible();
   });
 
+  test('renders projects page with h1 heading', async ({ page }) => {
+    await page.goto('/projects');
+    await expect(
+      page.getByRole('heading', { level: 1, name: /projects/i }),
+    ).toBeVisible();
+  });
+
   test('renders habit tracker calendars', async ({ page }) => {
     await page.goto('/habit-tracker');
 
@@ -59,7 +131,7 @@ test.describe('Core navigation and static pages', () => {
     await expect(page.locator('main section svg').first()).toBeVisible();
   });
 
-  test('renders commonplace book, filters search, and opens a topic page', async ({
+  test('renders commonplace book with Index/Graph toggle, search, topic, and resource pages', async ({
     page,
   }) => {
     await page.goto('/commonplace');
@@ -67,6 +139,17 @@ test.describe('Core navigation and static pages', () => {
     await expect(
       page.getByRole('heading', { level: 1, name: /commonplace book/i }),
     ).toBeVisible();
+
+    const indexTab = page.getByRole('tab', { name: /index/i });
+    const graphTab = page.getByRole('tab', { name: /graph/i });
+    await expect(indexTab).toHaveAttribute('aria-selected', 'true');
+
+    await graphTab.click();
+    await expect(graphTab).toHaveAttribute('aria-selected', 'true');
+    await expect(page.locator('.react-flow')).toBeVisible();
+
+    await indexTab.click();
+    await expect(indexTab).toHaveAttribute('aria-selected', 'true');
 
     const searchInput = page.getByPlaceholder(/search resources/i);
     await searchInput.fill('nonexistent-xyz-term-999');
@@ -80,5 +163,11 @@ test.describe('Core navigation and static pages', () => {
     await softwareTopic.click();
     await expect(page).toHaveURL(/\/commonplace\/software$/);
     await expect(page.locator('main h1').first()).toBeVisible();
+
+    await page.goto('/commonplace/r/deep-work');
+    await expect(
+      page.getByRole('heading', { level: 1, name: /deep work/i }),
+    ).toBeVisible();
+    await expect(page.locator('article.post')).toBeVisible();
   });
 });

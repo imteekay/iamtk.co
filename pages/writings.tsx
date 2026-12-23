@@ -25,7 +25,7 @@ const Page: NextPage<PageProps> = ({ descriptions }) => (
             series (long form). Polishing takes time, so I publish rough things
             too.
           </p>
-          <Writings header="h1" descriptions={descriptions} />
+          <Writings header="h1" descriptions={descriptions} showFilters />
         </div>
       </main>
     </>

@@ -14,7 +14,7 @@ const Page: NextPage = () => (
     />
     <main id="main">
       <div className="content">
-        <BackLink />
+        <BackLink href="/library" label="Library" />
         <Title text="bookshelf" />
         <Bookshelf />
       </div>
