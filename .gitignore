@@ -46,3 +46,4 @@ yarn-error.log*
 /public/llms.txt
 /public/notes.xml
 /public/microblog.xml
+/public/papers.xml

@@ -17,7 +17,7 @@ describe('getLatest', () => {
 
     expect(items).toHaveLength(20);
     for (const item of items) {
-      expect(['post', 'note', 'microblog']).toContain(item.type);
+      expect(['post', 'note', 'microblog', 'paper']).toContain(item.type);
       expect(item.title.trim().length).toBeGreaterThan(0);
       expect(item.link.startsWith('/')).toBe(true);
       expect(item.datetime).toMatch(/^\d{4}-\d{2}-\d{2}$/);

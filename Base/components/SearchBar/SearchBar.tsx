@@ -108,6 +108,15 @@ export const SearchBar: FC<PropsWithChildren<unknown>> = ({ children }) => {
         icon: <Icon src="/pencil.svg" />,
       },
       {
+        id: 'papers',
+        name: 'Paper Reading',
+        shortcut: ['g', 'r'],
+        keywords: 'papers reading ml research arxiv notes summaries',
+        section: 'Go To',
+        perform: () => router.push('/papers'),
+        icon: <Icon src="/pencil.svg" />,
+      },
+      {
         id: 'stories',
         name: 'Stories',
         shortcut: ['g', 'o'],

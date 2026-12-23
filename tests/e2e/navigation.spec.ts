@@ -170,4 +170,45 @@ test.describe('Core navigation and static pages', () => {
     ).toBeVisible();
     await expect(page.locator('article.post')).toBeVisible();
   });
+
+  test('renders paper reading subtrack from writings and opens Nubank paper summary', async ({
+    page,
+  }) => {
+    await page.goto('/writings');
+
+    const papersLink = page.locator('main a[href="/papers"]').first();
+    await expect(papersLink).toBeVisible();
+    await papersLink.click();
+
+    await expect(page).toHaveURL(/\/papers$/);
+    await expect(
+      page.getByRole('heading', { level: 1, name: /paper reading/i }),
+    ).toBeVisible();
+
+    const transformersPill = page.locator('main#main').getByRole('button', {
+      name: /^transformers\b/i,
+    });
+    await transformersPill.click();
+    await expect(transformersPill).toHaveAttribute('aria-pressed', 'true');
+
+    const nubankCard = page
+      .locator('main a[href="/papers/your-spending-needs-attention"]')
+      .first();
+    await expect(nubankCard).toBeVisible();
+    await nubankCard.click();
+
+    await expect(page).toHaveURL(/\/papers\/your-spending-needs-attention$/);
+    await expect(
+      page.getByRole('heading', {
+        level: 1,
+        name: /your spending needs attention/i,
+      }),
+    ).toBeVisible();
+    await expect(page.getByText(/arXiv:2507\.23267/i)).toBeVisible();
+    await expect(
+      page.locator(
+        'img[src="/papers/your-spending-needs-attention/nuFormer.png"]',
+      ),
+    ).toBeVisible();
+  });
 });

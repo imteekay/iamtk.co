@@ -17,6 +17,8 @@ export const NAV_LINKS = [
   { href: '/projects', label: 'Projects' },
 ];
 
+const WRITING_PREFIXES = ['/writings', '/papers'];
+
 const LIBRARY_PREFIXES = [
   '/library',
   '/bookshelf',
@@ -30,6 +32,9 @@ const matchesPrefix = (path: string, prefix: string) =>
   path === prefix || path.startsWith(`${prefix}/`);
 
 const isActive = (pathname: string, asPath: string, href: string) => {
+  if (href === '/writings') {
+    return WRITING_PREFIXES.some((prefix) => matchesPrefix(pathname, prefix));
+  }
   if (href === '/library') {
     return LIBRARY_PREFIXES.some((prefix) => matchesPrefix(pathname, prefix));
   }
@@ -256,6 +261,16 @@ export const Navbar = () => {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link
+                href="/papers"
+                aria-current={
+                  isActive(pathname, asPath, '/papers') ? 'page' : undefined
+                }
+              >
+                Paper Reading
+              </Link>
+            </li>
             <li>
               <Link
                 href="/series"

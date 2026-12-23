@@ -3,7 +3,7 @@ import path from 'path';
 
 import { postsList } from 'Home/components/Writings/postsList';
 
-export type LatestType = 'post' | 'note' | 'microblog';
+export type LatestType = 'post' | 'note' | 'microblog' | 'paper';
 
 export type LatestItem = {
   type: LatestType;
@@ -12,7 +12,10 @@ export type LatestItem = {
   datetime: string;
 };
 
-function readFolder(folder: 'notes' | 'microblog', type: LatestType) {
+function readFolder(
+  folder: 'notes' | 'microblog' | 'papers',
+  type: LatestType,
+) {
   const dir = path.join(process.cwd(), 'content', folder);
   if (!fs.existsSync(dir)) return [];
 
@@ -42,6 +45,7 @@ export function getLatest(limit = 6): LatestItem[] {
 
   return [
     ...posts,
+    ...readFolder('papers', 'paper'),
     ...readFolder('notes', 'note'),
     ...readFolder('microblog', 'microblog'),
   ]
