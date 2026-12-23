@@ -8,17 +8,38 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
 import { SettingsToggle } from 'Base/components/Settings';
 import { mediaQuery } from 'Base/mediaQuery';
+import { isStorySlug } from 'data/stories';
 
 export const NAV_LINKS = [
   { href: '/writings', label: 'Writing' },
-  { href: '/series', label: 'Series' },
+  { href: '/stories', label: 'Stories' },
+  { href: '/library', label: 'Library' },
   { href: '/projects', label: 'Projects' },
-  { href: '/bookshelf', label: 'Bookshelf' },
-  { href: '/commonplace', label: 'Commonplace' },
 ];
 
-const isActive = (pathname: string, href: string) =>
-  pathname === href || pathname.startsWith(`${href}/`);
+const LIBRARY_PREFIXES = [
+  '/library',
+  '/bookshelf',
+  '/commonplace',
+  '/habit-tracker',
+  '/essays',
+  '/notes',
+];
+
+const matchesPrefix = (path: string, prefix: string) =>
+  path === prefix || path.startsWith(`${prefix}/`);
+
+const isActive = (pathname: string, asPath: string, href: string) => {
+  if (href === '/library') {
+    return LIBRARY_PREFIXES.some((prefix) => matchesPrefix(pathname, prefix));
+  }
+  if (href === '/stories') {
+    const cleanPath = asPath.split(/[?#]/)[0].replace(/^\/pt-BR(?=\/)/, '');
+    const slug = cleanPath.replace(/^\//, '');
+    return matchesPrefix(pathname, href) || isStorySlug(slug);
+  }
+  return matchesPrefix(pathname, href);
+};
 
 const Header = styled.header`
   position: relative;
@@ -160,7 +181,7 @@ const Drawer = styled.nav`
 `;
 
 export const Navbar = () => {
-  const { pathname, events } = useRouter();
+  const { pathname, asPath, events } = useRouter();
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -190,7 +211,9 @@ export const Navbar = () => {
             <li key={href}>
               <NavLink
                 href={href}
-                aria-current={isActive(pathname, href) ? 'page' : undefined}
+                aria-current={
+                  isActive(pathname, asPath, href) ? 'page' : undefined
+                }
               >
                 {label}
               </NavLink>
@@ -225,12 +248,24 @@ export const Navbar = () => {
               <li key={href}>
                 <Link
                   href={href}
-                  aria-current={isActive(pathname, href) ? 'page' : undefined}
+                  aria-current={
+                    isActive(pathname, asPath, href) ? 'page' : undefined
+                  }
                 >
                   {label}
                 </Link>
               </li>
             ))}
+            <li>
+              <Link
+                href="/series"
+                aria-current={
+                  isActive(pathname, asPath, '/series') ? 'page' : undefined
+                }
+              >
+                Series
+              </Link>
+            </li>
             <li>
               <Link href="/experiments">Experiments</Link>
             </li>

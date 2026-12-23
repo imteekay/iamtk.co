@@ -81,4 +81,43 @@ test.describe('Theme settings and kbar command palette', () => {
     await page.keyboard.press('Escape');
     await expect(searchInput).not.toBeVisible();
   });
+
+  test('navigates to Series and Library via kbar command palette', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await expect(page.locator('main#main')).toBeVisible();
+
+    await page
+      .getByRole('button', { name: /Open command menu/i })
+      .first()
+      .click();
+    const searchInput = page.locator('input[placeholder]').last();
+    await expect(searchInput).toBeVisible();
+
+    await searchInput.fill('Series');
+    const seriesOption = page.getByRole('option', { name: /^Series/i }).first();
+    await expect(seriesOption).toBeVisible();
+    await expect(seriesOption).toHaveAttribute('aria-selected', 'true');
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/\/series$/);
+    await expect(
+      page.getByRole('heading', { level: 1, name: /series/i }),
+    ).toBeVisible();
+
+    await page.keyboard.press('ControlOrMeta+k');
+    const libraryInput = page.locator('input[placeholder]').last();
+    await expect(libraryInput).toBeVisible();
+    await libraryInput.fill('Library');
+    const libraryOption = page
+      .getByRole('option', { name: /^Library/i })
+      .first();
+    await expect(libraryOption).toBeVisible();
+    await expect(libraryOption).toHaveAttribute('aria-selected', 'true');
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/\/library$/);
+    await expect(
+      page.getByRole('heading', { level: 1, name: /library/i }),
+    ).toBeVisible();
+  });
 });

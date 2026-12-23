@@ -81,7 +81,7 @@ Syntax classes (`.hljs-*`) read from `--color-syntax-*` tokens rather than a sin
 
 ## 6. Accessibility & Navigation
 
-- **Top navigation:** `<= 5` top-level links (`Writing`, `Series`, `Projects`, `Bookshelf`, `Commonplace`). Everything else belongs in the command palette (`kbar`).
+- **Top navigation:** `<= 5` top-level links (`Writing`, `Stories`, `Library`, `Projects`). Everything else (`Series`, `Bookshelf`, `Commonplace Book`, `Habit Tracker`, `Notes`, `Microblog`, `Experiments`, `Tags`, `Support`) belongs in `Library`, `/` or the command palette (`kbar`).
 - **Unified stacking order:** Content (`0`–`1`) < Navbar (`50`) < ReadingProgress (`60`) < SettingsSidebar (`100`–`101`) < LinkPopups (`1000+`) < `kbar` Positioner (`2000`).
 - **Keyboard focus:** Global `:focus-visible` renders a `2px solid var(--color-accent)` outline with `2px` offset. Do not override global `a:focus-visible` in feature stylesheets.
 - **Tap targets:** Interactive controls maintain a minimum `--tap-size: 44px` hit target on touch devices.

@@ -1,10 +1,17 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('Sidenotes experiment and engine', () => {
-  test('links Sidenotes from the home experiments section', async ({
+  test('links Sidenotes from the experiments room reached from home', async ({
     page,
   }) => {
     await page.goto('/');
+    const experimentsRoomLink = page.locator(
+      'section#explore a[href="/experiments"]',
+    );
+    await expect(experimentsRoomLink).toBeVisible();
+    await experimentsRoomLink.click();
+    await expect(page).toHaveURL(/\/experiments$/);
+
     const experimentsSection = page.locator('section#experiments');
     await expect(experimentsSection).toBeVisible();
 

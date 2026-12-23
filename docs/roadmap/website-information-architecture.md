@@ -2,7 +2,7 @@
 
 - **Area:** IA / Navigation
 - **Priority:** High
-- **Status:** `exploring`
+- **Status:** `done` (Avenue B with 4-item navbar: `Writing`, `Stories`, `Library`, `Projects`; `Series` on `/` and `kbar`)
 
 ## 1. Context & Goal
 
