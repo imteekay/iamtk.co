@@ -26,6 +26,8 @@ export type AlternativeArticle = {
   language: string;
 };
 
+export type NoteKind = 'note' | 'lab-log' | 'derivation' | 'reproduction';
+
 export type PostMetadata = {
   title: string;
   description: string;
@@ -37,6 +39,8 @@ export type PostMetadata = {
   status?: 'seedling' | 'growing' | 'evergreen';
   /** Optional ISO date of the last meaningful update. */
   updated?: string;
+  /** Optional subtype for Open Lab Notebook entries under content/notes/. */
+  kind?: NoteKind;
 };
 
 export function getPostMetadata(

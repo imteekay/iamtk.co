@@ -2,6 +2,7 @@
   "title": "Deep Learning for Biology: Predicting Protein Functions from Sequences",
   "description": "Learning biology, proteins, deep learning for biology, and predicting protein functions from sequences",
   "date": "2025-10-24",
+  "status": "evergreen",
   "tags": [
     {
       "href": "/tags/python",

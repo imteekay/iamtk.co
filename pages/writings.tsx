@@ -7,19 +7,33 @@ import { BackLink } from 'Base/components/BackLink';
 import { Head } from 'Base/components/Head';
 import { Writings } from 'Home/components/Writings';
 import { postsList } from 'Home/components/Writings/postsList';
+import type { MaturityStatus } from 'src/design-system';
 import { getPostMetadata } from 'src/lib';
+import { getAllNotes } from 'src/lib/notes';
 import { getAllPapers } from 'src/lib/papers';
 
 type PageProps = {
   descriptions: Record<string, string>;
+  statuses: Record<string, MaturityStatus>;
   paperCount: number;
+  noteCount: number;
 };
+
+const SubtrackGrid = styled.div`
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+  margin: var(--space-4) 0 var(--space-5);
+
+  @media (min-width: 576px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+`;
 
 const SubtrackCard = styled(Link)`
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
-  margin: var(--space-4) 0 var(--space-5);
   padding: var(--space-4);
   text-decoration: none;
   color: inherit;
@@ -63,7 +77,12 @@ const SubtrackDescription = styled.span`
   color: var(--color-text-muted);
 `;
 
-const Page: NextPage<PageProps> = ({ descriptions, paperCount }) => (
+const Page: NextPage<PageProps> = ({
+  descriptions,
+  statuses,
+  paperCount,
+  noteCount,
+}) => (
   <>
     <Head
       title="TK —— Writings"
@@ -76,23 +95,43 @@ const Page: NextPage<PageProps> = ({ descriptions, paperCount }) => (
           <BackLink />
           <p style={{ color: 'var(--color-text-muted)' }}>
             I share at different levels of polish: microblog (quick thoughts),
-            notes (rough, growing), paper readings (ML paper summaries),
-            writings (finished posts), and essays and series (long form).
-            Polishing takes time, so I publish rough things too.
+            notes &amp; lab notebook (rough, growing research logs), paper
+            readings (ML paper breakdowns), writings (finished posts), and
+            essays and series (long form). Polishing takes time, so I publish
+            rough things too.
           </p>
-          <SubtrackCard href="/papers" data-preview-off>
-            <SubtrackHeader>
-              <SubtrackTitle>Paper Reading →</SubtrackTitle>
-              <SubtrackMeta>
-                {paperCount} {paperCount === 1 ? 'paper' : 'papers'}
-              </SubtrackMeta>
-            </SubtrackHeader>
-            <SubtrackDescription>
-              Technical ML paper notes, architecture breakdowns, and personal
-              reading takeaways.
-            </SubtrackDescription>
-          </SubtrackCard>
-          <Writings header="h1" descriptions={descriptions} showFilters />
+          <SubtrackGrid>
+            <SubtrackCard href="/papers" data-preview-off>
+              <SubtrackHeader>
+                <SubtrackTitle>Paper Reading →</SubtrackTitle>
+                <SubtrackMeta>
+                  {paperCount} {paperCount === 1 ? 'paper' : 'papers'}
+                </SubtrackMeta>
+              </SubtrackHeader>
+              <SubtrackDescription>
+                Technical ML paper notes, architecture breakdowns, and reading
+                takeaways.
+              </SubtrackDescription>
+            </SubtrackCard>
+            <SubtrackCard href="/notes" data-preview-off>
+              <SubtrackHeader>
+                <SubtrackTitle>Notes &amp; Lab Notebook →</SubtrackTitle>
+                <SubtrackMeta>
+                  {noteCount} {noteCount === 1 ? 'note' : 'notes'}
+                </SubtrackMeta>
+              </SubtrackHeader>
+              <SubtrackDescription>
+                Rough study notes, derivations, reproductions, and logs tracked
+                by maturity.
+              </SubtrackDescription>
+            </SubtrackCard>
+          </SubtrackGrid>
+          <Writings
+            header="h1"
+            descriptions={descriptions}
+            statuses={statuses}
+            showFilters
+          />
         </div>
       </main>
     </>
@@ -101,20 +140,26 @@ const Page: NextPage<PageProps> = ({ descriptions, paperCount }) => (
 
 export const getStaticProps: GetStaticProps<PageProps> = async () => {
   const descriptions: Record<string, string> = {};
+  const statuses: Record<string, MaturityStatus> = {};
 
   for (const post of postsList) {
     try {
-      const { description } = getPostMetadata(post.link.replace(/^\//, ''));
+      const { description, status } = getPostMetadata(
+        post.link.replace(/^\//, ''),
+      );
       if (description) descriptions[post.link] = description;
+      if (status) statuses[post.link] = status;
     } catch {
-      // post without local metadata: render without subtitle
+      // post without local metadata: render without subtitle/status
     }
   }
 
   return {
     props: {
       descriptions,
+      statuses,
       paperCount: getAllPapers().length,
+      noteCount: getAllNotes().length,
     },
   };
 };

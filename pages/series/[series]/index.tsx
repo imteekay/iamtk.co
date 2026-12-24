@@ -38,6 +38,8 @@ const Page: NextPage<PageProps> = ({ content, postMetadata, minutes }) => (
       date={postMetadata.date}
       alternativeArticle={postMetadata.alternativeArticle}
       minutes={minutes}
+      status={postMetadata.status}
+      updated={postMetadata.updated}
       showSocialLinks
       coverImage={postMetadata.coverImage}
     >

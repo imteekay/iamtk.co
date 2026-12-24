@@ -17,10 +17,11 @@ export const NAV_LINKS = [
   { href: '/projects', label: 'Projects' },
 ];
 
-const WRITING_PREFIXES = ['/writings', '/papers'];
+const WRITING_PREFIXES = ['/writings', '/papers', '/updates'];
 
 const LIBRARY_PREFIXES = [
   '/library',
+  '/syllabi',
   '/bookshelf',
   '/commonplace',
   '/habit-tracker',
@@ -269,6 +270,36 @@ export const Navbar = () => {
                 }
               >
                 Paper Reading
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/syllabi"
+                aria-current={
+                  isActive(pathname, asPath, '/syllabi') ? 'page' : undefined
+                }
+              >
+                Reading Syllabi
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/notes"
+                aria-current={
+                  isActive(pathname, asPath, '/notes') ? 'page' : undefined
+                }
+              >
+                Notes &amp; Lab Notebook
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/updates"
+                aria-current={
+                  isActive(pathname, asPath, '/updates') ? 'page' : undefined
+                }
+              >
+                Updates
               </Link>
             </li>
             <li>

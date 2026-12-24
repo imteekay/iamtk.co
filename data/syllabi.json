@@ -1,0 +1,134 @@
+[
+  {
+    "slug": "transformers-foundation-models",
+    "part": "Part I",
+    "title": "Transformers, Attention & Foundation Models",
+    "thesis": "From basic neural networks and recurrence to causal self-attention, GPT from scratch, finetuning, and modern sequence architectures.",
+    "scope": "Deep Learning & LLMs",
+    "updated": "2026-06-15",
+    "steps": [
+      {
+        "title": "Building a Neural Network from Scratch with Mathematics and Python",
+        "href": "/building-a-neural-network-from-scratch-with-mathematics-and-python",
+        "kind": "post",
+        "why": "Establishes forward propagation, loss functions, and backpropagation from first principles."
+      },
+      {
+        "title": "Building A Deep Neural Network from Scratch",
+        "href": "/building-a-deep-neural-network-from-scratch",
+        "kind": "post",
+        "why": "Extends single-layer intuition to multi-layer architectures, initialization, and gradient flow."
+      },
+      {
+        "title": "Building a Recurrent Neural Network from Scratch with Python and Mathematics",
+        "href": "/building-a-recurrent-neural-network-from-scratch-with-python-and-mathematics",
+        "kind": "post",
+        "why": "Motivates why sequence modeling struggled with long-range dependencies before attention."
+      },
+      {
+        "title": "Self-Attention, Foundation Models, and the GPT Architecture from Scratch",
+        "href": "/self-attention-foundation-models-and-the-gpt-architecture-from-scratch",
+        "kind": "post",
+        "why": "Core implementation walkthrough of scaled dot-product attention, multi-head blocks, and GPT."
+      },
+      {
+        "title": "Finetuning Foundation Models",
+        "href": "/finetuning-foundation-models",
+        "kind": "post",
+        "why": "Bridges pretrained language model weights to supervised downstream tasks."
+      },
+      {
+        "title": "Your Spending Needs Attention (nuFormer)",
+        "href": "/papers/your-spending-needs-attention",
+        "kind": "paper",
+        "why": "Shows how causal self-attention, NoPE, and tabular fusion scale to real industrial sequences."
+      }
+    ]
+  },
+  {
+    "slug": "ml-biology-healthcare",
+    "part": "Part II",
+    "title": "ML for Biology & Healthcare",
+    "thesis": "Learning pathways and hands-on experiments applying classical ML and deep learning to biomedical and clinical data.",
+    "scope": "AI for Science",
+    "updated": "2025-12-10",
+    "steps": [
+      {
+        "title": "ML/AI & Biomedicine Learning Path",
+        "href": "/ml-ai-learning-path",
+        "kind": "post",
+        "why": "Initial roadmap mapping the intersection of machine learning fundamentals and biomedicine."
+      },
+      {
+        "title": "AI/ML for Biology & Healthcare: A Learning Path",
+        "href": "/ai-ml-for-biology-and-healthcare-a-learning-path",
+        "kind": "post",
+        "why": "Refined study curriculum covering molecular biology, sequences, imaging, and engineering practices."
+      },
+      {
+        "title": "Training ML Models for Cancer Tumor Classification",
+        "href": "/training-ml-models-for-cancer-tumor-classification",
+        "kind": "post",
+        "why": "Baseline tabular modeling and evaluation on clinical tumor classification."
+      },
+      {
+        "title": "Deep Learning for Biology: Predicting Protein Functions from Sequences",
+        "href": "/deep-learning-for-biology-predicting-protein-functions-from-sequences",
+        "kind": "post",
+        "why": "Sequence representation learning applied directly to protein function prediction."
+      },
+      {
+        "title": "Deep Learning for Healthcare: Chest X-Ray Medical Diagnosis",
+        "href": "/deep-learning-for-healthcare-chest-x-ray-medical-diagnosis",
+        "kind": "post",
+        "why": "Multi-label computer vision pipelines and diagnostic trade-offs on medical imaging."
+      }
+    ]
+  },
+  {
+    "slug": "math-foundations-learning",
+    "part": "Part III",
+    "title": "Math Foundations & Deliberate Learning",
+    "thesis": "The mathematical toolkit, PyTorch fundamentals, and learning habits that sustain independent technical research alongside industry work.",
+    "scope": "Foundations & Craft",
+    "updated": "2025-11-26",
+    "steps": [
+      {
+        "title": "Mathematics for Machine Learning",
+        "href": "/series/mathematics-for-machine-learning",
+        "kind": "series",
+        "why": "Structured notes on algebra, linear algebra, multivariable calculus, and statistics."
+      },
+      {
+        "title": "Introduction to Machine Learning",
+        "href": "/series/introduction-to-machine-learning",
+        "kind": "series",
+        "why": "Core supervised learning models from logistic regression to multilayer perceptrons."
+      },
+      {
+        "title": "Mastering PyTorch: From Linear Regression to Computer Vision",
+        "href": "/mastering-pytorch-from-linear-regression-to-computer-vision",
+        "kind": "post",
+        "why": "Hands-on PyTorch fluency needed to translate math into reproducible experiments."
+      },
+      {
+        "title": "How to Learn Complex Skills Quickly",
+        "href": "/notes/how-to-learn-complex-skills-quickly",
+        "kind": "note",
+        "why": "Rough study notes on higher-order encoding and active synthesis for dense technical material."
+      },
+      {
+        "title": "Deep Work (Commonplace Notes)",
+        "href": "/commonplace/r/deep-work",
+        "kind": "commonplace",
+        "why": "Distilled principles on protecting uninterrupted focus for demanding analytical work."
+      },
+      {
+        "title": "Deep Work (Book Review)",
+        "href": "/bookshelf/deep-work",
+        "kind": "book",
+        "why": "Longer review translating deep focus routines into daily study and engineering practice."
+      }
+    ]
+  }
+]

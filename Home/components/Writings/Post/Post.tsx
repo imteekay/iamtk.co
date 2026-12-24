@@ -1,12 +1,13 @@
 import { FC } from 'react';
 
-import { EntryRow } from 'src/design-system';
+import { EntryRow, StatusBadge, type MaturityStatus } from 'src/design-system';
 
 type PostPropType = {
   datetime: string;
   link: string;
   title: string;
   description?: string;
+  status?: MaturityStatus;
 };
 
 export const Post: FC<PostPropType> = ({
@@ -14,11 +15,13 @@ export const Post: FC<PostPropType> = ({
   link,
   title,
   description,
+  status,
 }) => (
   <EntryRow
     datetime={datetime}
     href={link}
     title={title}
     description={description}
+    badge={status ? <StatusBadge status={status} /> : undefined}
   />
 );

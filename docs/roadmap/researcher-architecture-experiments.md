@@ -2,7 +2,7 @@
 
 - **Area:** IA / Content Architecture / UX
 - **Priority:** High
-- **Status:** `exploring`
+- **Status:** `in-progress` (Track 1 Modules 1.1, 1.2, and 1.4 shipped: Open Research + Start here on `/`, `/updates` + `updates.xml`, `/syllabi`, dynamic Open Lab Notebook `/notes`, and `StatusBadge` across article routes)
 - **Research basis:** [docs/researcher-website-inspiration.md](../researcher-website-inspiration.md) (Pass 1 sweep of 135 unique researcher/ML sites + Pass 2 browser study of 30 standouts)
 
 ## 1. Problem / Goal

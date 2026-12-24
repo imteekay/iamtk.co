@@ -40,6 +40,8 @@ const Page: NextPage<ArticlePageProps> = ({
         alternativeArticle={postMetadata.alternativeArticle}
         minutes={minutes}
         words={words}
+        status={postMetadata.status}
+        updated={postMetadata.updated}
         showSocialLinks
         coverImage={postMetadata.coverImage}
       >

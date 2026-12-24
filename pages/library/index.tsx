@@ -9,6 +9,7 @@ import { Title } from 'Base/components/Title';
 import { bookshelfList } from 'Home/components/Bookshelf/bookshelfList';
 import { reviewedBooks } from 'data/bookshelf/sampleBooks';
 import { habitRegistry } from 'data/habit-tracker/registry';
+import { syllabiList } from 'data/syllabi';
 import { EntryList, EntryRow } from 'src/design-system';
 import { getNestedPaths, getNestedPostMetadata } from 'src/lib';
 import { getAllResources, getTopicSummaries } from 'src/lib/commonplace';
@@ -107,8 +108,9 @@ const RoomDescription = styled.p`
 const ARCHIVE_LINKS = [
   {
     href: '/notes',
-    title: 'Notes',
-    description: 'Rough, growing notes on books, engineering, and learning',
+    title: 'Notes & Lab Notebook',
+    description:
+      'Rough, growing research notes, derivations, reproductions, and logs',
   },
   {
     href: '/microblog',
@@ -212,7 +214,19 @@ export const getStaticProps: GetStaticProps<PageProps> = async () => {
     (habit) => habit.status === 'active',
   ).length;
 
+  const totalSyllabiSteps = syllabiList.reduce(
+    (sum, track) => sum + track.steps.length,
+    0,
+  );
+
   const rooms: LibraryRoom[] = [
+    {
+      href: '/syllabi',
+      name: 'Reading Syllabi',
+      description:
+        'Ordered, shareable study paths connecting paper readings, ML posts, series, notes, and books.',
+      meta: `${syllabiList.length} tracks · ${totalSyllabiSteps} items`,
+    },
     {
       href: '/bookshelf',
       name: 'Bookshelf',

@@ -2,6 +2,7 @@
   "title": "Mastering PyTorch: From Linear Regression to Computer Vision",
   "description": "Learning PyTorch: tensors, operations, linear regression, datasets, dataloaders, and computer vision",
   "date": "2025-11-26",
+  "status": "evergreen",
   "tags": [
     {
       "href": "/tags/python",

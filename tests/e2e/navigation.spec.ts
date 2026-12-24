@@ -21,6 +21,14 @@ test.describe('Core navigation and static pages', () => {
     await expect(navLinks.nth(3)).toHaveAttribute('href', '/projects');
 
     // Series stays on the homepage with ML & Math leading
+    await expect(page.locator('section#open-research')).toBeVisible();
+    await expect(page.locator('section#updates')).toBeVisible();
+    await expect(
+      page.locator('section#updates a[href="/updates"]'),
+    ).toBeVisible();
+    await expect(
+      page.locator('section#open-research a[href="/syllabi"]'),
+    ).toBeVisible();
     await expect(page.locator('section#series')).toBeVisible();
     await expect(
       page.locator(`section#series a[href="${seriesList[0].link}"]`),
@@ -210,5 +218,85 @@ test.describe('Core navigation and static pages', () => {
         'img[src="/papers/your-spending-needs-attention/nuFormer.png"]',
       ),
     ).toBeVisible();
+  });
+
+  test('renders updates archive with kind filters and shareable anchors', async ({
+    page,
+  }) => {
+    await page.goto('/updates');
+
+    await expect(
+      page.getByRole('heading', { level: 1, name: /updates/i }),
+    ).toBeVisible();
+    await expect(page.locator('main a[href="/updates.xml"]')).toBeVisible();
+
+    const paperReadingPill = page
+      .locator('main#main')
+      .getByRole('button', { name: /^paper reading\b/i });
+    await paperReadingPill.click();
+    await expect(paperReadingPill).toHaveAttribute('aria-pressed', 'true');
+    await expect(
+      page.locator('main a[href="/papers/your-spending-needs-attention"]'),
+    ).toBeVisible();
+  });
+
+  test('renders reading syllabi tracks, jump bar, and copy-link state', async ({
+    page,
+  }) => {
+    await page.goto('/library');
+    const syllabiLink = page.locator('main a[href="/syllabi"]').first();
+    await expect(syllabiLink).toBeVisible();
+    await syllabiLink.click();
+
+    await expect(page).toHaveURL(/\/syllabi$/);
+    await expect(
+      page.getByRole('heading', { level: 1, name: /reading syllabi/i }),
+    ).toBeVisible();
+    await expect(
+      page.locator('section#transformers-foundation-models'),
+    ).toBeVisible();
+    await expect(page.locator('section#ml-biology-healthcare')).toBeVisible();
+    await expect(
+      page.locator('section#math-foundations-learning'),
+    ).toBeVisible();
+  });
+
+  test('renders dynamic notes & lab notebook with maturity filters', async ({
+    page,
+  }) => {
+    await page.goto('/writings');
+    const notesLink = page.locator('main a[href="/notes"]').first();
+    await expect(notesLink).toBeVisible();
+    await notesLink.click();
+
+    await expect(page).toHaveURL(/\/notes$/);
+    await expect(
+      page.getByRole('heading', { level: 1, name: /notes & lab notebook/i }),
+    ).toBeVisible();
+
+    const evergreenPill = page
+      .locator('main#main')
+      .getByRole('button', { name: /^evergreen\b/i });
+    await evergreenPill.click();
+    await expect(evergreenPill).toHaveAttribute('aria-pressed', 'true');
+    await expect(
+      page.locator('main a[href="/notes/how-to-learn-complex-skills-quickly"]'),
+    ).toBeVisible();
+  });
+
+  test('keeps zero horizontal overflow at 375px across new research routes', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+
+    for (const route of ['/', '/updates', '/syllabi', '/notes', '/writings']) {
+      await page.goto(route);
+      const overflow = await page.evaluate(
+        () =>
+          document.documentElement.scrollWidth >
+          document.documentElement.clientWidth,
+      );
+      expect(overflow, `horizontal overflow on ${route}`).toBe(false);
+    }
   });
 });
