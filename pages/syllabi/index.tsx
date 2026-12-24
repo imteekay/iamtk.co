@@ -189,7 +189,7 @@ const Page: NextPage = () => (
     <main id="main">
       <div className="content">
         <BackLink href="/library" label="Library" />
-        <Title text="reading syllabi" />
+        <Title text="Reading Syllabi" />
         <Intro>
           Living, ordered study paths connecting paper readings, from-scratch
           implementations, series, lab notes, and books. Each track has a stable

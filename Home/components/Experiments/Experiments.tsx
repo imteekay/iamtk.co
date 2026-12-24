@@ -7,7 +7,7 @@ export const Experiments: FC = () => (
   <List
     sectionId="experiments"
     titleLink="/experiments"
-    titleText="experiments"
+    titleText="Experiments"
     list={experimentsList}
     openNewTab={false}
   />

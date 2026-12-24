@@ -324,7 +324,7 @@ const Page: NextPage<Props> = ({ resources, topics, connections }) => {
       <main id="main">
         <div className={`content ${contentWideClass}`}>
           <BackLink href="/library" label="Library" />
-          <Title text="commonplace book" />
+          <Title text="Commonplace Book" />
           <Intro>
             Distilled ideas, verbatim quotes, and source notes organized by
             topic. Every new resource strengthens the index.

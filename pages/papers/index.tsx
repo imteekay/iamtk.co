@@ -208,7 +208,7 @@ const Page: NextPage<PageProps> = ({ papers, topics }) => {
       <main id="main">
         <div className="content">
           <BackLink href="/writings" label="Writings" />
-          <Title text="paper reading" />
+          <Title text="Paper Reading" />
           <Intro>
             Technical ML paper notes — architectures, key ideas, and takeaways I
             read to learn and share.

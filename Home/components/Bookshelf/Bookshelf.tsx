@@ -80,7 +80,7 @@ const Columns = () => (
 
 export const Bookshelf: FC = () => (
   <>
-    <Title text="bookshelf" />
+    <Title text="Bookshelf" />
     <TableWrapper>
       <Table>
         <Columns />

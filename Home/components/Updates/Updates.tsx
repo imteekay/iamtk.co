@@ -120,7 +120,7 @@ export const Updates: FC<UpdatesProps> = ({
     >
       {showHeading ? (
         <h2 id="updates-heading" className={titleStyle}>
-          updates
+          Updates
         </h2>
       ) : null}
       <Timeline>

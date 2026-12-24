@@ -248,7 +248,7 @@ const Page: NextPage = () => (
     />
     <main id="main" className="content">
       <BackLink href="/experiments" label="Experiments" />
-      <Title text="nested comments" />
+      <Title text="Nested Comments" />
       <CommentsProvider initialComments={initialComments}>
         <Wrapper />
       </CommentsProvider>

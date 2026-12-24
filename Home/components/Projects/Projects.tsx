@@ -10,7 +10,7 @@ export const Projects: FC<ProjectsPropTypes> = ({ header }) => (
   <List
     sectionId="projects"
     titleLink="https://github.com/imteekay"
-    titleText="projects"
+    titleText="Projects"
     list={projectsList}
     openNewTab
     header={header}

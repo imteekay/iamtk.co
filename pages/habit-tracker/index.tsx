@@ -143,7 +143,7 @@ export default function HabitTracker({ years, byYear }: Props) {
       <main id="main">
         <div className={`content ${contentWideClass}`}>
           <BackLink href="/library" label="Library" />
-          <Title text="habit tracker" />
+          <Title text="Habit Tracker" />
 
           <HabitControls
             years={years}

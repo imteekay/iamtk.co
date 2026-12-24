@@ -155,7 +155,7 @@ const FooterLink = styled(Link)`
 export const ResearchFocus: FC = () => (
   <section id="open-research" aria-labelledby="open-research-heading">
     <h2 id="open-research-heading" className={titleStyle}>
-      open research
+      Open Research
     </h2>
     <Intro>{openResearchIntro}</Intro>
 

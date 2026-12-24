@@ -139,7 +139,7 @@ const Page: NextPage<PageProps> = ({ rooms, essays }) => (
     <main id="main">
       <div className="content">
         <BackLink />
-        <Title text="library" />
+        <Title text="Library" />
         <Intro>
           Books, distilled ideas, daily habits, and essays on learning systems —
           the personal knowledge shelves alongside technical writing.

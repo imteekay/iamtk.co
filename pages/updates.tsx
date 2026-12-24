@@ -159,7 +159,7 @@ const Page: NextPage = () => {
       <main id="main">
         <div className="content">
           <BackLink />
-          <Title text="updates" />
+          <Title text="Updates" />
           <IntroRow>
             <Intro>
               A dated log of open ML study, paper breakdowns, experiments,

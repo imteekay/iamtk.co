@@ -250,7 +250,7 @@ const Page: NextPage<PageProps> = ({ notes }) => {
       <main id="main">
         <div className="content">
           <BackLink href="/writings" label="Writings" />
-          <Title text="notes & lab notebook" />
+          <Title text="Notes & Lab Notebook" />
           <Intro>
             An open notebook for rough study notes, mathematical derivations,
             PyTorch reproductions, and experiment logs — published early and

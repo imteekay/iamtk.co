@@ -23,7 +23,7 @@ const Page: NextPage<Props> = ({ tags }) => (
         <List
           sectionId="tags"
           titleLink="/tags"
-          titleText="tags"
+          titleText="Tags"
           list={tags.map((tag) => ({ ...tag, target: '', rel: '' }))}
           openNewTab={false}
           header="h1"

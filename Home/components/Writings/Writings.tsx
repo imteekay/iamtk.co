@@ -130,10 +130,10 @@ export const Writings: FC<WritingsPropTypes> = ({
   return (
     <section id="writings">
       {header === 'h1' ? (
-        <Title text="writings" />
+        <Title text="Writings" />
       ) : (
         <Link href="/writings" passHref style={titleLinkStyle}>
-          <h2 className={titleStyle}>writings</h2>
+          <h2 className={titleStyle}>Writings</h2>
         </Link>
       )}
       {showFilters ? (
