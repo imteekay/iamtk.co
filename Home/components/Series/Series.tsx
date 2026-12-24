@@ -30,7 +30,7 @@ export const Series: FC<SeriesPropTypes> = ({
       <List
         sectionId="series"
         titleLink="/series"
-        titleText="series"
+        titleText="Series"
         list={items}
         openNewTab={false}
         header={header}

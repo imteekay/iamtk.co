@@ -12,7 +12,14 @@ export {
   getSeriesPostMetadata,
 } from './getPostMetadata';
 
-export type { PostMetadata } from './getPostMetadata';
+export type { NoteKind, PostMetadata } from './getPostMetadata';
+
+export {
+  getAllNotes,
+  getNoteSlugs,
+  NOTE_KINDS,
+  type NoteSummary,
+} from './notes';
 
 export {
   getAllPapers,

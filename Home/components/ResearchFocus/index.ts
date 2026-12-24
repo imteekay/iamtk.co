@@ -1,0 +1,1 @@
+export { ResearchFocus } from './ResearchFocus';

@@ -35,7 +35,7 @@ const Page: NextPage = () => (
       <div className="content">
         <BackLink />
 
-        <Title text="microblog" />
+        <Title text="Microblog" />
 
         {posts.map((post, index) => {
           const postTitleSlug = toSlug(post.title);

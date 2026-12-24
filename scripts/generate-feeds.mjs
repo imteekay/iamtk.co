@@ -5,9 +5,9 @@ import path from 'path';
 
 const root = process.cwd();
 const content = path.join(root, 'content');
+const dataDir = path.join(root, 'data');
 const out = path.join(root, 'public');
 const SITE = 'https://www.iamtk.co';
-
 const esc = (s = '') =>
   String(s)
     .replace(/&/g, '&amp;')
@@ -32,6 +32,12 @@ function readEntries(folder) {
       },
     ];
   });
+}
+
+function readJsonData(filename) {
+  const filePath = path.join(dataDir, filename);
+  if (!fs.existsSync(filePath)) return [];
+  return JSON.parse(fs.readFileSync(filePath, 'utf8'));
 }
 
 function writeFeed(file, title, entries) {
@@ -65,9 +71,21 @@ ${items}
 const notes = readEntries('notes');
 const microblog = readEntries('microblog');
 const papers = readEntries('papers');
-writeFeed('notes.xml', "TK's Notes", notes);
+const rawUpdates = readJsonData('updates.json');
+const syllabi = readJsonData('syllabi.json');
+
+const updateFeedEntries = rawUpdates.map((u) => ({
+  slug: u.id,
+  title: `[${u.kind}] ${u.linkLabel ?? u.text.slice(0, 72)}`,
+  description: u.text,
+  date: String(u.date).slice(0, 10),
+  url: u.href ? `${SITE}${u.href}` : `${SITE}/updates#${u.id}`,
+}));
+
+writeFeed('notes.xml', "TK's Notes & Lab Notebook", notes);
 writeFeed('microblog.xml', "TK's Microblog", microblog);
 writeFeed('papers.xml', "TK's Paper Readings", papers);
+writeFeed('updates.xml', "TK's Research & Learning Updates", updateFeedEntries);
 
 // .md twins for top-level posts: /<slug>.md
 const posts = [];
@@ -104,14 +122,31 @@ const lines = [
       `- [${p.title}](${p.url})${p.description ? `: ${p.description}` : ''}`,
   ),
   '',
+  '## Reading Syllabi',
+  `- [All Reading Syllabi](${SITE}/syllabi)`,
+  ...syllabi.map(
+    (s) => `- [${s.part}: ${s.title}](${SITE}/syllabi#${s.slug}): ${s.thesis}`,
+  ),
+  '',
+  '## Notes & Lab Notebook',
+  `- [All Notes & Lab Notebook](${SITE}/notes)`,
+  ...notes.map(
+    (n) =>
+      `- [${n.title}](${n.url})${n.description ? `: ${n.description}` : ''}`,
+  ),
+  '',
+  '## Updates',
+  `- [Updates log](${SITE}/updates)`,
+  '',
   '## Feeds',
   `- [All posts](${SITE}/rss.xml)`,
+  `- [Updates](${SITE}/updates.xml)`,
   `- [Paper Readings](${SITE}/papers.xml)`,
-  `- [Notes](${SITE}/notes.xml)`,
+  `- [Notes & Lab Notebook](${SITE}/notes.xml)`,
   `- [Microblog](${SITE}/microblog.xml)`,
   '',
 ];
 fs.writeFileSync(path.join(out, 'llms.txt'), lines.join('\n'));
 console.log(
-  `feeds: ${notes.length} notes, ${microblog.length} microblog, ${papers.length} papers, ${posts.length} .md twins`,
+  `feeds: ${notes.length} notes, ${microblog.length} microblog, ${papers.length} papers, ${updateFeedEntries.length} updates, ${syllabi.length} syllabi, ${posts.length} .md twins`,
 );

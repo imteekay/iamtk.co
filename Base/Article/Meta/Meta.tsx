@@ -8,6 +8,7 @@ import { Author } from 'Base/Article/Author';
 import { Date } from 'Base/Article/Date';
 import { TagPropTypes } from 'Base/Article/Tag';
 import { Tags } from 'Base/Article/Tags';
+import { StatusBadge } from 'src/design-system';
 import { AlternativeArticle as AlternativeArticleType } from 'src/lib/getPostMetadata';
 
 type MetaPropTypes = {
@@ -48,10 +49,23 @@ export const Meta: FC<MetaPropTypes> = ({
       </span>
     ) : null}
     {status || updated ? (
-      <div style={{ fontSize: '0.85rem', color: 'var(--color-text-muted)' }}>
-        {status ? `status: ${status}` : null}
-        {status && updated ? ' · ' : null}
-        {updated ? `updated ${updated}` : null}
+      <div
+        style={{
+          display: 'inline-flex',
+          flexWrap: 'wrap',
+          alignItems: 'center',
+          gap: '8px',
+          marginTop: '6px',
+          fontSize: '0.85rem',
+          color: 'var(--color-text-muted)',
+        }}
+      >
+        {status ? <StatusBadge status={status} /> : null}
+        {updated ? (
+          <span style={{ fontVariantNumeric: 'tabular-nums' }}>
+            updated {updated}
+          </span>
+        ) : null}
       </div>
     ) : null}
     <div>

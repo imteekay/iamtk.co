@@ -10,12 +10,13 @@ import { Navbar } from 'Base/components/Navbar';
 /** Site shell used by every page: stationary navbar/footer around animated content. */
 export const Layout: FC<PropsWithChildren<unknown>> = ({ children }) => {
   const { asPath } = useRouter();
+  const routeKey = asPath.split(/[?#]/)[0];
 
   return (
     <>
       <Navbar />
       <AnimatePresence mode="wait" initial={false}>
-        <AnimationLayout key={asPath}>{children}</AnimationLayout>
+        <AnimationLayout key={routeKey}>{children}</AnimationLayout>
       </AnimatePresence>
       <Footer />
     </>

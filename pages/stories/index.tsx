@@ -210,7 +210,7 @@ const Page: NextPage<PageProps> = ({ stories }) => {
       <main id="main">
         <div className="content">
           <BackLink />
-          <Title text="stories" />
+          <Title text="Stories" />
           <Intro>
             Travel diaries, photo-essays, and personal narratives — a quieter
             room for experiences beyond technical writing.

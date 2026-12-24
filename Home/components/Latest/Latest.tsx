@@ -14,7 +14,7 @@ const AllLink = styled(Link)`
 
 export const Latest: FC<{ items: LatestItem[] }> = ({ items }) => (
   <section id="latest">
-    <h2 className={titleStyle}>writings</h2>
+    <h2 className={titleStyle}>Writings</h2>
     <EntryList dense>
       {items.map((item) => (
         <EntryRow

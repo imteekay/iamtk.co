@@ -3,6 +3,7 @@ import type { FC } from 'react';
 
 import styled from '@emotion/styled';
 
+import { StatusBadge } from 'src/design-system';
 import type { PaperSummary } from 'src/lib/papers';
 
 const CardLink = styled(Link)`
@@ -83,6 +84,7 @@ export const PaperCard: FC<{ item: PaperSummary }> = ({ item }) => (
       ) : null}
       <span aria-hidden="true">·</span>
       <span>{item.minutes} min read</span>
+      {item.status ? <StatusBadge status={item.status} /> : null}
     </MetaRow>
     <CardTitle>{item.title}</CardTitle>
     {item.description ? <Description>{item.description}</Description> : null}

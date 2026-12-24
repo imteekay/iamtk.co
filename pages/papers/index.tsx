@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useMemo, useState } from 'react';
 
@@ -21,8 +22,34 @@ type PageProps = {
 };
 
 const Intro = styled.p`
-  margin: var(--space-3) 0 var(--space-5);
+  margin: var(--space-3) 0 var(--space-4);
   color: var(--color-text-muted);
+`;
+
+const SyllabiCallout = styled.p`
+  margin: 0 0 var(--space-5);
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+
+  a {
+    color: var(--color-heading);
+    text-decoration: none;
+    border-bottom: 1px solid var(--color-link-underline);
+    margin-left: var(--space-2);
+    transition: color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out);
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        color: var(--color-accent);
+        border-color: var(--color-accent);
+      }
+    }
+  }
 `;
 
 const Controls = styled.div`
@@ -181,11 +208,16 @@ const Page: NextPage<PageProps> = ({ papers, topics }) => {
       <main id="main">
         <div className="content">
           <BackLink href="/writings" label="Writings" />
-          <Title text="paper reading" />
+          <Title text="Paper Reading" />
           <Intro>
             Technical ML paper notes — architectures, key ideas, and takeaways I
             read to learn and share.
           </Intro>
+          <SyllabiCallout data-preview-off>
+            Looking for a guided sequence connecting papers, implementations,
+            and math?
+            <Link href="/syllabi">Browse Reading Syllabi →</Link>
+          </SyllabiCallout>
 
           <Controls>
             <SearchInput

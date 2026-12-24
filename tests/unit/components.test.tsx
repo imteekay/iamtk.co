@@ -1,12 +1,13 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { KBarProvider } from 'kbar';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { BackLink } from 'Base/components/BackLink';
 import { Footer } from 'Base/components/Footer';
 import { PostAndDate } from 'Base/components/PostAndDate';
 import { Title } from 'Base/components/Title';
 import { About } from 'Home/components/About';
+import { CopyLinkButton, StatusBadge } from 'src/design-system';
 
 describe('Core UI components', () => {
   it('renders BackLink with default and custom props', () => {
@@ -103,5 +104,35 @@ describe('Core UI components', () => {
       'href',
       'https://teekay.substack.com',
     );
+  });
+
+  it('renders StatusBadge for seedling, growing, and evergreen states', () => {
+    const { rerender } = render(<StatusBadge status="seedling" />);
+    expect(screen.getByText('seedling')).toBeInTheDocument();
+
+    rerender(<StatusBadge status="growing" />);
+    expect(screen.getByText('growing')).toBeInTheDocument();
+
+    rerender(<StatusBadge status="evergreen" />);
+    expect(screen.getByText('evergreen')).toBeInTheDocument();
+  });
+
+  it('copies the full URL and shows copied feedback in CopyLinkButton', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText },
+      configurable: true,
+    });
+
+    render(<CopyLinkButton path="/syllabi#transformers-foundation-models" />);
+    const button = screen.getByRole('button', { name: /copy link/i });
+    fireEvent.click(button);
+
+    await waitFor(() => {
+      expect(writeText).toHaveBeenCalledWith(
+        `${window.location.origin}/syllabi#transformers-foundation-models`,
+      );
+      expect(button).toHaveTextContent('copied');
+    });
   });
 });

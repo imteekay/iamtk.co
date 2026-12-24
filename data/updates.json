@@ -1,0 +1,58 @@
+[
+  {
+    "id": "2026-06-15-finetuning-foundation-models",
+    "date": "2026-06-15",
+    "kind": "writing",
+    "text": "Published a practical walkthrough on finetuning LLMs with classification heads and evaluation loops.",
+    "href": "/finetuning-foundation-models",
+    "linkLabel": "Finetuning Foundation Models"
+  },
+  {
+    "id": "2026-05-31-gpt-from-scratch",
+    "date": "2026-05-31",
+    "kind": "code",
+    "text": "Built causal self-attention, transformer blocks, and a GPT-style model from scratch in PyTorch.",
+    "href": "/self-attention-foundation-models-and-the-gpt-architecture-from-scratch",
+    "linkLabel": "Read the walkthrough"
+  },
+  {
+    "id": "2026-05-17-papers-subtrack-nuformer",
+    "date": "2026-05-17",
+    "kind": "paper-reading",
+    "text": "Launched the Paper Reading track with a breakdown of Nubank's nuFormer (NoPE + FlashAttention + DCNv2).",
+    "href": "/papers/your-spending-needs-attention",
+    "linkLabel": "Your Spending Needs Attention"
+  },
+  {
+    "id": "2026-01-05-2025-in-review",
+    "date": "2026-01-05",
+    "kind": "milestone",
+    "text": "Wrapped up 2025 reflections on transitioning deeper into ML, books read, writing, and career direction.",
+    "href": "/2025-in-review-ml-books-career-writing",
+    "linkLabel": "2025 in Review"
+  },
+  {
+    "id": "2025-12-10-chest-xray-diagnosis",
+    "date": "2025-12-10",
+    "kind": "experiment",
+    "text": "Trained multi-label computer vision classifiers on chest X-ray datasets for medical diagnosis.",
+    "href": "/deep-learning-for-healthcare-chest-x-ray-medical-diagnosis",
+    "linkLabel": "Chest X-Ray Diagnosis"
+  },
+  {
+    "id": "2025-11-26-mastering-pytorch",
+    "date": "2025-11-26",
+    "kind": "study",
+    "text": "Documented core PyTorch primitives from tensors and autograd to datasets, dataloaders, and CNNs.",
+    "href": "/mastering-pytorch-from-linear-regression-to-computer-vision",
+    "linkLabel": "Mastering PyTorch"
+  },
+  {
+    "id": "2025-10-24-protein-function-prediction",
+    "date": "2025-10-24",
+    "kind": "experiment",
+    "text": "Explored deep learning for biology by predicting protein functions directly from amino acid sequences.",
+    "href": "/deep-learning-for-biology-predicting-protein-functions-from-sequences",
+    "linkLabel": "Deep Learning for Biology"
+  }
+]

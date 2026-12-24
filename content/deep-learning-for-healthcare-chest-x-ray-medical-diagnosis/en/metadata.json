@@ -2,6 +2,7 @@
   "title": "Deep Learning for Healthcare: Chest X-Ray Medical Diagnosis",
   "description": "Working on Computer Vision Multiple Classification Problems for Medical Diagnosis",
   "date": "2025-12-10",
+  "status": "evergreen",
   "tags": [
     {
       "href": "/tags/python",

@@ -18,7 +18,7 @@ const NotFound: NextPage = () => (
     <main id="main">
       <div className="content">
         <BackLink />
-        <Title text="page not found" />
+        <Title text="Page Not Found" />
         <p>
           This page doesn&apos;t exist, or it moved. Press <kbd>⌘K</kbd> (
           <kbd>Ctrl+K</kbd>) to search, or try one of these:

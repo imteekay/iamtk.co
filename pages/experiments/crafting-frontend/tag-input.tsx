@@ -17,7 +17,7 @@ const Page: NextPage = () => {
       />
       <main id="main" className="content">
         <BackLink href="/experiments" label="Experiments" />
-        <Title text="tag input" />
+        <Title text="Tag Input" />
         <div style={{ display: 'flex', justifyContent: 'center' }}>
           <TagInput defaultTags={defaultTags} />
         </div>

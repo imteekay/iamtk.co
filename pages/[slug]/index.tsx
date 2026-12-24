@@ -65,6 +65,8 @@ const Page: NextPage<PostPageProps> = ({
         showSocialLinks
         minutes={minutes}
         words={words}
+        status={postMetadata.status}
+        updated={postMetadata.updated}
         coverImage={postMetadata.coverImage}
       >
         <MDX content={content} />

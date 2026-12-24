@@ -117,6 +117,24 @@ export const SearchBar: FC<PropsWithChildren<unknown>> = ({ children }) => {
         icon: <Icon src="/pencil.svg" />,
       },
       {
+        id: 'syllabi',
+        name: 'Reading Syllabi',
+        shortcut: ['g', 'y'],
+        keywords: 'syllabi curriculum study paths reading tracks ml learning',
+        section: 'Go To',
+        perform: () => router.push('/syllabi'),
+        icon: <Icon src="/pencil.svg" />,
+      },
+      {
+        id: 'updates',
+        name: 'Updates',
+        shortcut: ['g', 'u'],
+        keywords: 'updates news changelog research log milestones',
+        section: 'Go To',
+        perform: () => router.push('/updates'),
+        icon: <Icon src="/pencil.svg" />,
+      },
+      {
         id: 'stories',
         name: 'Stories',
         shortcut: ['g', 'o'],
@@ -181,8 +199,10 @@ export const SearchBar: FC<PropsWithChildren<unknown>> = ({ children }) => {
       },
       {
         id: 'notes',
-        name: 'Notes',
-        keywords: 'rough notes evergreen',
+        name: 'Notes & Lab Notebook',
+        shortcut: ['g', 'n'],
+        keywords:
+          'rough notes lab notebook derivations reproductions seedling growing evergreen',
         section: 'More',
         perform: () => router.push('/notes'),
         icon: <Icon src="/pencil.svg" />,

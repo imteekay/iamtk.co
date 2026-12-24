@@ -75,7 +75,7 @@ const RoomDescription = styled.span`
 export const Rooms: FC = () => (
   <section id="explore" aria-labelledby="explore-heading">
     <h2 id="explore-heading" className={titleStyle}>
-      explore
+      Explore
     </h2>
     <Grid>
       {ROOMS.map((room) => (

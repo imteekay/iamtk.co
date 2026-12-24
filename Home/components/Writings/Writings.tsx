@@ -13,12 +13,13 @@ import {
 import { titleLinkStyle } from './style';
 import { Title } from 'Base/components/Title';
 import { titleStyle } from 'Base/components/Title/style';
-import { EntryList } from 'src/design-system';
+import { EntryList, type MaturityStatus } from 'src/design-system';
 
 type Header = 'h1' | 'h2';
 type WritingsPropTypes = {
   header?: Header;
   descriptions?: Record<string, string>;
+  statuses?: Record<string, MaturityStatus>;
   showFilters?: boolean;
 };
 
@@ -78,6 +79,7 @@ const VALID_SCOPES = new Set<WritingScopeFilter>(
 export const Writings: FC<WritingsPropTypes> = ({
   header = 'h2',
   descriptions = {},
+  statuses = {},
   showFilters = false,
 }) => {
   const router = useRouter();
@@ -128,10 +130,10 @@ export const Writings: FC<WritingsPropTypes> = ({
   return (
     <section id="writings">
       {header === 'h1' ? (
-        <Title text="writings" />
+        <Title text="Writings" />
       ) : (
         <Link href="/writings" passHref style={titleLinkStyle}>
-          <h2 className={titleStyle}>writings</h2>
+          <h2 className={titleStyle}>Writings</h2>
         </Link>
       )}
       {showFilters ? (
@@ -161,6 +163,7 @@ export const Writings: FC<WritingsPropTypes> = ({
             link={post.link}
             title={post.title}
             description={descriptions[post.link]}
+            status={statuses[post.link]}
           />
         ))}
       </EntryList>
