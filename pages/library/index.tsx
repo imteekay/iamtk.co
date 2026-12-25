@@ -147,7 +147,7 @@ const Page: NextPage<PageProps> = ({ rooms, essays }) => (
 
         <section aria-labelledby="library-rooms">
           <SectionHeading id="library-rooms">rooms</SectionHeading>
-          <RoomStack>
+          <RoomStack data-preview-off>
             {rooms.map((room) => (
               <RoomCard key={room.href} href={room.href}>
                 <RoomHeader>
