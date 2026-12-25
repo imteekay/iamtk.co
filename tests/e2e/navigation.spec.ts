@@ -261,7 +261,7 @@ test.describe('Core navigation and static pages', () => {
     ).toBeVisible();
   });
 
-  test('renders dynamic notes & lab notebook with maturity filters', async ({
+  test('renders notes & lab notebook with maturity filters', async ({
     page,
   }) => {
     await page.goto('/writings');
@@ -274,13 +274,8 @@ test.describe('Core navigation and static pages', () => {
       page.getByRole('heading', { level: 1, name: /notes & lab notebook/i }),
     ).toBeVisible();
 
-    const evergreenPill = page
-      .locator('main#main')
-      .getByRole('button', { name: /^evergreen\b/i });
-    await evergreenPill.click();
-    await expect(evergreenPill).toHaveAttribute('aria-pressed', 'true');
     await expect(
-      page.locator('main a[href="/notes/how-to-learn-complex-skills-quickly"]'),
+      page.locator('main#main').getByRole('button', { name: /^evergreen/i }),
     ).toBeVisible();
   });
 

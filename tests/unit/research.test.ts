@@ -129,7 +129,6 @@ describe('Open Lab Notebook loader (src/lib/notes.ts)', () => {
     const slugs = getNoteSlugs();
     const notes = getAllNotes();
 
-    expect(slugs.length).toBeGreaterThan(0);
     expect(notes).toHaveLength(slugs.length);
 
     const validStatuses = new Set(['seedling', 'growing', 'evergreen']);

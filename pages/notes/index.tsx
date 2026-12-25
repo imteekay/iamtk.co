@@ -244,7 +244,7 @@ const Page: NextPage<PageProps> = ({ notes }) => {
     <>
       <Head
         title="TK —— Notes & Lab Notebook"
-        description="Public research notebook: rough study notes, mathematical derivations, paper reproductions, and experiment logs tracked by maturity."
+        description="Machine learning research notebook: experiments and what I learned from them, tracked by maturity."
         imageUrl="/logo.jpeg"
       />
       <main id="main">
@@ -252,9 +252,9 @@ const Page: NextPage<PageProps> = ({ notes }) => {
           <BackLink href="/writings" label="Writings" />
           <Title text="Notes & Lab Notebook" />
           <Intro>
-            An open notebook for rough study notes, mathematical derivations,
-            PyTorch reproductions, and experiment logs — published early and
-            revised in public as understanding deepens.
+            An open notebook for my machine learning research: experiments and
+            what I learn from them — published early and revised in public as
+            understanding deepens.
           </Intro>
 
           <Legend aria-label="Maturity status legend">
@@ -328,7 +328,11 @@ const Page: NextPage<PageProps> = ({ notes }) => {
           </Controls>
 
           {visibleNotes.length === 0 ? (
-            <EmptyState>No notes match this filter.</EmptyState>
+            <EmptyState>
+              {notes.length === 0
+                ? 'No research notes published yet.'
+                : 'No notes match this filter.'}
+            </EmptyState>
           ) : (
             <EntryList>
               {visibleNotes.map((note) => {

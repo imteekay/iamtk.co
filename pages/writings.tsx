@@ -95,8 +95,8 @@ const Page: NextPage<PageProps> = ({
           <BackLink />
           <p style={{ color: 'var(--color-text-muted)' }}>
             I share at different levels of polish: microblog (quick thoughts),
-            notes &amp; lab notebook (rough, growing research logs), paper
-            readings (ML paper breakdowns), writings (finished posts), and
+            notes &amp; lab notebook (ML research experiments and learnings),
+            paper readings (ML paper breakdowns), writings (finished posts), and
             essays and series (long form). Polishing takes time, so I publish
             rough things too.
           </p>
@@ -121,8 +121,8 @@ const Page: NextPage<PageProps> = ({
                 </SubtrackMeta>
               </SubtrackHeader>
               <SubtrackDescription>
-                Rough study notes, derivations, reproductions, and logs tracked
-                by maturity.
+                Machine learning research experiments and learnings, tracked by
+                maturity.
               </SubtrackDescription>
             </SubtrackCard>
           </SubtrackGrid>

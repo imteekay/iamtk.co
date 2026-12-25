@@ -202,7 +202,7 @@ export const SearchBar: FC<PropsWithChildren<unknown>> = ({ children }) => {
         name: 'Notes & Lab Notebook',
         shortcut: ['g', 'n'],
         keywords:
-          'rough notes lab notebook derivations reproductions seedling growing evergreen',
+          'machine learning research experiments notes lab notebook derivations reproductions',
         section: 'More',
         perform: () => router.push('/notes'),
         icon: <Icon src="/pencil.svg" />,

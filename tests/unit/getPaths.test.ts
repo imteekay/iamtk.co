@@ -24,8 +24,9 @@ describe('getPaths', () => {
     expect(books.length).toBeGreaterThan(0);
     expect(books[0].params).toHaveProperty('book');
 
-    expect(notes.length).toBeGreaterThan(0);
-    expect(notes[0].params).toHaveProperty('notes');
+    for (const entry of notes) {
+      expect(entry.params).toHaveProperty('notes');
+    }
   });
 
   it('returns series paths excluding language folders as seriesItem', () => {

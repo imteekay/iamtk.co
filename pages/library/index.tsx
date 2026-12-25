@@ -110,7 +110,7 @@ const ARCHIVE_LINKS = [
     href: '/notes',
     title: 'Notes & Lab Notebook',
     description:
-      'Rough, growing research notes, derivations, reproductions, and logs',
+      'Machine learning research experiments and what I learned from them',
   },
   {
     href: '/microblog',
