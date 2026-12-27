@@ -275,7 +275,7 @@ test.describe('Core navigation and static pages', () => {
     ).toBeVisible();
 
     await expect(
-      page.locator('main#main').getByRole('button', { name: /^evergreen/i }),
+      page.locator('main#main').getByRole('button', { name: /^evergreen\b/i }),
     ).toBeVisible();
   });
 
