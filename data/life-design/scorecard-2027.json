@@ -1,0 +1,33 @@
+{
+  "period": "2027-Q1",
+  "targets": {
+    "tier1": [
+      "research-mornings",
+      "paper-notes",
+      "research-log",
+      "face-sunscreen",
+      "meditation",
+      "pm-routine",
+      "water",
+      "reading",
+      "runs",
+      "strength"
+    ],
+    "tier2": [
+      "writing",
+      "date-night",
+      "family-call",
+      "weigh-in",
+      "srs-cards"
+    ]
+  },
+  "weeks": [],
+  "statusKeys": [
+    "research",
+    "work",
+    "habits",
+    "writing",
+    "relationships",
+    "nutrition"
+  ]
+}

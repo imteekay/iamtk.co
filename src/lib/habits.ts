@@ -4,7 +4,12 @@ export type ActivityEntry = {
   level: number;
 };
 
-export type HabitCategory = 'health' | 'fitness' | 'learning' | 'mindfulness';
+export type HabitCategory =
+  | 'health'
+  | 'fitness'
+  | 'learning'
+  | 'mindfulness'
+  | 'relationships';
 
 export type HabitStatus = 'active' | 'paused' | 'archived';
 

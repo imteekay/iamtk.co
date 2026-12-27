@@ -47,6 +47,12 @@ function internalRouteExists(href: string): boolean {
       path.join(CONTENT_DIR, 'commonplace', 'resources', `${slug}.md`),
     );
   }
+  if (
+    fs.existsSync(path.join(process.cwd(), 'pages', clean, 'index.tsx')) ||
+    fs.existsSync(path.join(process.cwd(), 'pages', `${clean}.tsx`))
+  ) {
+    return true;
+  }
   return fs.existsSync(path.join(CONTENT_DIR, clean, 'en', 'metadata.json'));
 }
 
