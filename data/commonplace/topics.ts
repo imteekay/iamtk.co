@@ -17,7 +17,8 @@ export const topics: Topic[] = [
   {
     slug: 'learning',
     name: 'Learning',
-    description: 'How to acquire, retain and apply knowledge faster.',
+    description:
+      'Acquiring and keeping knowledge, and practicing it to mastery.',
     color: 'var(--color-topic-learning)',
     icon: '🧠',
   },
@@ -64,13 +65,6 @@ export const topics: Topic[] = [
     icon: '🔬',
   },
   {
-    slug: 'mastery',
-    name: 'Mastery',
-    description: 'Deliberate practice and the long road to excellence.',
-    color: 'var(--color-topic-mastery)',
-    icon: '🏔️',
-  },
-  {
     slug: 'focus',
     name: 'Focus',
     description: 'Attention as the scarcest resource, and how to protect it.',
@@ -104,6 +98,21 @@ export const topics: Topic[] = [
     description: 'Showing up consistently, regardless of mood.',
     color: 'var(--color-topic-discipline)',
     icon: '🔥',
+  },
+  {
+    slug: 'goals',
+    name: 'Goals',
+    description:
+      'Choosing what to aim at, and letting the target filter the rest.',
+    color: 'var(--color-topic-goals)',
+    icon: '🏁',
+  },
+  {
+    slug: 'communication',
+    name: 'Communication',
+    description: 'Turning thoughts into words other people can follow.',
+    color: 'var(--color-topic-communication)',
+    icon: '💬',
   },
 ];
 

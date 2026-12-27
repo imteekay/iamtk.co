@@ -898,7 +898,8 @@ export const LinkPopups = () => {
       preloadLink(a);
       const warm = live().length > 0 || performance.now() - lastClose < 400;
       openTimer = window.setTimeout(
-        () => open(a, pointer),
+        // The page may have changed while waiting: that link is gone.
+        () => a.isConnected && open(a, pointer),
         warm ? WARM_DELAY : OPEN_DELAY,
       );
     };
@@ -921,7 +922,8 @@ export const LinkPopups = () => {
     };
     const onFocusIn = (e: FocusEvent) => {
       const a = target(e);
-      if (a && !touching && !popupOf(a)) {
+      // Keyboard focus only: a mouse press focuses the link it is about to follow.
+      if (a?.matches(':focus-visible') && !touching && !popupOf(a)) {
         keyboardOpened = a;
         open(a, null);
       }

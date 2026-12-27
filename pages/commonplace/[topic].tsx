@@ -1,5 +1,4 @@
-import Link from 'next/link';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 import styled from '@emotion/styled';
 import { MotionConfig } from 'framer-motion';
@@ -7,6 +6,9 @@ import type { GetStaticPaths, GetStaticProps, NextPage } from 'next';
 
 import { BackLink } from 'Base/components/BackLink';
 import { Head } from 'Base/components/Head';
+import { Content, MDX } from 'Base/components/MDX';
+import { serializeMDX } from 'Base/components/MDX/serialize';
+import { Sidenotes } from 'Base/components/Sidenotes';
 import { Title } from 'Base/components/Title';
 import { ResourceCard } from 'Home/components/Commonplace/ResourceCard';
 import { TopicDot, TopicPill } from 'Home/components/Commonplace/TopicPill';
@@ -14,22 +16,11 @@ import { Topic, topics, topicsBySlug } from 'data/commonplace/topics';
 import {
   getAllResources,
   getRelatedTopics,
+  getTopicPost,
   getTopicSummaries,
   Resource,
   TopicSummary,
 } from 'src/lib/commonplace';
-
-const Kicker = styled.div`
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  margin-top: var(--space-4);
-  font-size: var(--text-xs);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--color-text-muted);
-  font-variant-numeric: tabular-nums;
-`;
 
 const TopicTitle = styled(Title)`
   margin-top: var(--space-2);
@@ -51,6 +42,7 @@ const DepthBlock = styled.div`
 const DepthStats = styled.div`
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: var(--space-2);
   font-size: var(--text-xs);
   color: var(--color-text-muted);
@@ -83,63 +75,6 @@ const SectionHeading = styled.h2`
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--color-text-muted);
-`;
-
-const IdeaList = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-`;
-
-const QuoteCard = styled.blockquote<{ color: string }>`
-  margin: 0;
-  padding: var(--space-3) var(--space-4);
-  border-left: 2px solid ${({ color }) => color};
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  background: var(--color-surface);
-  color: var(--color-heading);
-  font-size: var(--text-base);
-  line-height: 1.65;
-`;
-
-const IdeaRow = styled.div`
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  background: var(--color-bg);
-  font-size: var(--text-sm);
-  line-height: 1.65;
-  color: var(--color-text);
-`;
-
-const IdeaMeta = styled.div`
-  margin-top: var(--space-2);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2);
-  font-size: var(--text-xs);
-  color: var(--color-text-muted);
-
-  a {
-    color: var(--color-text-muted);
-    text-decoration-color: var(--color-border-strong);
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    a:hover {
-      color: var(--color-heading);
-      text-decoration-color: var(--color-accent);
-    }
-  }
-`;
-
-const KindBadge = styled.span`
-  padding: 1px 6px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--color-border);
-  font-size: var(--text-xs);
   color: var(--color-text-muted);
 `;
 
@@ -202,35 +137,36 @@ const EmptyBox = styled.p`
   color: var(--color-text-muted);
 `;
 
-type IdeaItem = { text: string; from: string; slug: string; quote: boolean };
+const TopicPost = ({ content }: { content: Content }) => {
+  const articleRef = useRef<HTMLElement>(null);
+
+  return (
+    <article ref={articleRef} className="post">
+      <MDX content={content} />
+      <Sidenotes articleRef={articleRef} />
+    </article>
+  );
+};
 
 type Props = {
   topic: Topic;
   summary: TopicSummary;
   resources: Resource[];
   related: { slug: string; weight: number }[];
+  post: Content | null;
 };
 
-const Page: NextPage<Props> = ({ topic, summary, resources, related }) => {
+const Page: NextPage<Props> = ({
+  topic,
+  summary,
+  resources,
+  related,
+  post,
+}) => {
   const [type, setType] = useState('all');
 
   const types = Array.from(new Set(resources.map((r) => r.type)));
   const visible = resources.filter((r) => type === 'all' || r.type === type);
-
-  const ideas: IdeaItem[] = resources.flatMap((r) => [
-    ...r.quotes.map((text) => ({
-      text,
-      from: r.title,
-      slug: r.slug,
-      quote: true,
-    })),
-    ...r.ideas.map((text) => ({
-      text,
-      from: r.title,
-      slug: r.slug,
-      quote: false,
-    })),
-  ]);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -241,20 +177,23 @@ const Page: NextPage<Props> = ({ topic, summary, resources, related }) => {
       />
       <main id="main">
         <div className="content">
-          <BackLink href="/commonplace" label="Commonplace Book" />
-          <Kicker>
-            <TopicDot
-              color={topic.color}
-              muted={summary.resourceCount === 0}
-              aria-hidden="true"
-            />
-            <span>topic · depth {summary.depth}/100</span>
-          </Kicker>
+          <BackLink
+            href="/commonplace"
+            label="Commonplace Book"
+            preview={false}
+          />
           <TopicTitle text={topic.name} />
           <Description>{topic.description}</Description>
 
           <DepthBlock>
             <DepthStats>
+              <TopicDot
+                color={topic.color}
+                muted={summary.resourceCount === 0}
+                aria-hidden="true"
+              />
+              <span>depth {summary.depth}/100</span>
+              <span aria-hidden="true">·</span>
               <span>
                 {summary.resourceCount}{' '}
                 {summary.resourceCount === 1 ? 'resource' : 'resources'}
@@ -288,41 +227,8 @@ const Page: NextPage<Props> = ({ topic, summary, resources, related }) => {
             </EmptyBox>
           ) : (
             <>
-              {ideas.length > 0 ? (
-                <Section aria-labelledby="topic-ideas-heading">
-                  <SectionHeading id="topic-ideas-heading">
-                    ideas &amp; quotes
-                  </SectionHeading>
-                  <IdeaList>
-                    {ideas.map((idea, index) =>
-                      idea.quote ? (
-                        <QuoteCard
-                          key={`${idea.slug}-quote-${index}`}
-                          color={topic.color}
-                        >
-                          “{idea.text}”
-                          <IdeaMeta>
-                            <KindBadge>quote</KindBadge>
-                            <Link href={`/commonplace/r/${idea.slug}`}>
-                              {idea.from}
-                            </Link>
-                          </IdeaMeta>
-                        </QuoteCard>
-                      ) : (
-                        <IdeaRow key={`${idea.slug}-idea-${index}`}>
-                          {idea.text}
-                          <IdeaMeta>
-                            <KindBadge>idea</KindBadge>
-                            <Link href={`/commonplace/r/${idea.slug}`}>
-                              {idea.from}
-                            </Link>
-                          </IdeaMeta>
-                        </IdeaRow>
-                      ),
-                    )}
-                  </IdeaList>
-                </Section>
-              ) : null}
+              {/* Keyed so footnotes are re-read when the topic changes. */}
+              {post ? <TopicPost key={topic.slug} content={post} /> : null}
 
               <Section aria-labelledby="topic-resources-heading">
                 <SectionHeading id="topic-resources-heading">
@@ -390,12 +296,14 @@ export const getStaticPaths: GetStaticPaths = async () => ({
 export const getStaticProps: GetStaticProps<Props> = async ({ params }) => {
   const slug = String(params?.topic);
   const all = getAllResources();
+  const post = getTopicPost(slug);
   return {
     props: {
       topic: topicsBySlug[slug],
       summary: getTopicSummaries(all).find((t) => t.slug === slug)!,
       resources: all.filter((r) => r.topics.includes(slug)),
       related: getRelatedTopics(slug, all),
+      post: post ? await serializeMDX(post) : null,
     },
   };
 };

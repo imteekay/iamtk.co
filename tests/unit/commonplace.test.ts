@@ -9,6 +9,7 @@ import {
   getResourcesByTopic,
   getTopicSummaries,
   Resource,
+  getTopicPost,
 } from 'src/lib/commonplace';
 
 const fixtureResources: Resource[] = [
@@ -55,6 +56,29 @@ const fixtureResources: Resource[] = [
     notes: '',
   },
 ];
+
+describe('commonplace topic posts', () => {
+  const all = getAllResources();
+  const covered = topics.filter(({ slug }) =>
+    all.some((r) => r.topics.includes(slug)),
+  );
+
+  it.each(covered.map((t) => t.slug))(
+    '%s has a post citing exactly its resources',
+    (topic) => {
+      const cited = Array.from(
+        getTopicPost(topic)?.matchAll(/\]\(\/commonplace\/r\/([\w-]+)\)/g) ??
+          [],
+        (match) => match[1],
+      );
+      const expected = all
+        .filter((r) => r.topics.includes(topic))
+        .map((r) => r.slug);
+
+      expect(cited.sort()).toEqual(expected.sort());
+    },
+  );
+});
 
 describe('commonplace', () => {
   it('loads all markdown resources sorted newest-first with valid topic slugs', () => {

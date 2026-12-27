@@ -104,7 +104,7 @@ export const ResourceCard: FC<{ resource: Resource }> = ({ resource }) => {
   const excerpt = getExcerpt(resource);
 
   return (
-    <Card>
+    <Card data-preview-off>
       <Header>
         <TitleLine>
           <Link href={`/commonplace/r/${resource.slug}`}>{resource.title}</Link>

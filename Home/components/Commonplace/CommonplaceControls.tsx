@@ -153,8 +153,7 @@ type CommonplaceControlsProps = {
   onChangeQuery: (query: string) => void;
   resourceCount: number;
   ideaCount: number;
-  exploredTopicCount: number;
-  totalTopicCount: number;
+  topicCount: number;
 };
 
 const VIEWS: { id: CommonplaceView; label: string }[] = [
@@ -169,8 +168,7 @@ export const CommonplaceControls: FC<CommonplaceControlsProps> = ({
   onChangeQuery,
   resourceCount,
   ideaCount,
-  exploredTopicCount,
-  totalTopicCount,
+  topicCount,
 }) => (
   <Wrapper>
     <TopBar>
@@ -203,8 +201,7 @@ export const CommonplaceControls: FC<CommonplaceControlsProps> = ({
 
       <SummaryText>
         {resourceCount} {resourceCount === 1 ? 'resource' : 'resources'} ·{' '}
-        {ideaCount} {ideaCount === 1 ? 'idea' : 'ideas'} · {exploredTopicCount}/
-        {totalTopicCount} topics
+        {ideaCount} {ideaCount === 1 ? 'idea' : 'ideas'} · {topicCount} topics
       </SummaryText>
     </TopBar>
 

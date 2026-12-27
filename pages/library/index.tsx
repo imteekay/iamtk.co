@@ -204,7 +204,7 @@ export const getStaticProps: GetStaticProps<PageProps> = async () => {
   const resources = getAllResources();
   const topicSummaries = getTopicSummaries(resources);
   const exploredTopics = topicSummaries.filter(
-    (topic) => topic.resourceCount > 0,
+    (topic) => topic.ideaCount > 0,
   ).length;
   const totalIdeas = topicSummaries.reduce(
     (sum, topic) => sum + topic.ideaCount,
@@ -239,7 +239,7 @@ export const getStaticProps: GetStaticProps<PageProps> = async () => {
       name: 'Commonplace Book',
       description:
         'Distilled ideas, verbatim quotes, and source notes mapped across topics.',
-      meta: `${resources.length} resources · ${totalIdeas} ideas · ${exploredTopics}/${topicSummaries.length} topics`,
+      meta: `${resources.length} resources · ${totalIdeas} ideas · ${exploredTopics} topics`,
     },
     {
       href: '/habit-tracker',

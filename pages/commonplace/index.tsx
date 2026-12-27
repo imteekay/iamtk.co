@@ -86,17 +86,15 @@ const TopicGrid = styled.div`
   }
 `;
 
-const TopicCardLink = styled(Link)<{ explored: boolean }>`
+const TopicCardLink = styled(Link)`
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
   padding: var(--space-4);
   text-decoration: none;
   color: inherit;
-  background: ${({ explored }) =>
-    explored ? 'var(--color-surface)' : 'transparent'};
-  border: 1px ${({ explored }) => (explored ? 'solid' : 'dashed')}
-    var(--color-border);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius);
   transition: border-color var(--duration-fast) var(--ease-out),
     background-color var(--duration-fast) var(--ease-out);
@@ -171,44 +169,6 @@ const DepthTrack = styled.div<{ color: string; value: number }>`
   }
 `;
 
-const FilterRow = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-bottom: var(--space-4);
-`;
-
-const FilterPill = styled.button<{ active: boolean }>`
-  min-height: 32px;
-  padding: 0 var(--space-3);
-  border-radius: var(--radius-pill);
-  border: 1px solid
-    ${({ active }) => (active ? 'var(--color-accent)' : 'var(--color-border)')};
-  background: ${({ active }) =>
-    active ? 'var(--color-surface-hover)' : 'transparent'};
-  color: ${({ active }) =>
-    active ? 'var(--color-heading)' : 'var(--color-text-muted)'};
-  font: inherit;
-  font-size: var(--text-xs);
-  cursor: pointer;
-  transition: color var(--duration-fast) var(--ease-out),
-    border-color var(--duration-fast) var(--ease-out),
-    background-color var(--duration-fast) var(--ease-out),
-    transform var(--duration-fast) var(--ease-out);
-
-  @media (hover: hover) and (pointer: fine) {
-    &:hover {
-      color: var(--color-text);
-      border-color: ${({ active }) =>
-        active ? 'var(--color-accent)' : 'var(--color-border-strong)'};
-    }
-  }
-
-  &:active {
-    transform: scale(0.97);
-  }
-`;
-
 const Stack = styled.div`
   display: flex;
   flex-direction: column;
@@ -268,7 +228,6 @@ type Props = {
 const Page: NextPage<Props> = ({ resources, topics, connections }) => {
   const [view, setView] = useState<CommonplaceView>('index');
   const [query, setQuery] = useState('');
-  const [typeFilter, setTypeFilter] = useState<string>('all');
 
   const trimmedQuery = query.trim().toLowerCase();
 
@@ -282,27 +241,17 @@ const Page: NextPage<Props> = ({ resources, topics, connections }) => {
     );
   }, [trimmedQuery, resources]);
 
-  const availableTypes = useMemo(
-    () => Array.from(new Set(resources.map((r) => r.type))),
-    [resources],
-  );
-
-  const visibleResources = useMemo(() => {
-    const filtered =
-      typeFilter === 'all'
-        ? resources
-        : resources.filter((r) => r.type === typeFilter);
-    return filtered.slice(0, 10);
-  }, [resources, typeFilter]);
-
+  // Topics with nothing written down yet are left out.
   const sortedTopics = useMemo(
     () =>
-      [...topics].sort((a, b) => {
-        if (b.resourceCount !== a.resourceCount) {
-          return b.resourceCount - a.resourceCount;
-        }
-        return a.name.localeCompare(b.name);
-      }),
+      topics
+        .filter((t) => t.ideaCount > 0)
+        .sort((a, b) => {
+          if (b.resourceCount !== a.resourceCount) {
+            return b.resourceCount - a.resourceCount;
+          }
+          return a.name.localeCompare(b.name);
+        }),
     [topics],
   );
 
@@ -312,7 +261,6 @@ const Page: NextPage<Props> = ({ resources, topics, connections }) => {
   );
 
   const totalIdeas = topics.reduce((sum, t) => sum + t.ideaCount, 0);
-  const exploredCount = topics.filter((t) => t.resourceCount > 0).length;
 
   return (
     <MotionConfig reducedMotion="user">
@@ -337,8 +285,7 @@ const Page: NextPage<Props> = ({ resources, topics, connections }) => {
             onChangeQuery={setQuery}
             resourceCount={resources.length}
             ideaCount={totalIdeas}
-            exploredTopicCount={exploredCount}
-            totalTopicCount={topics.length}
+            topicCount={sortedTopics.length}
           />
 
           {trimmedQuery ? (
@@ -374,7 +321,7 @@ const Page: NextPage<Props> = ({ resources, topics, connections }) => {
                     {connections.length === 1 ? 'connection' : 'connections'}
                   </SectionMeta>
                 </SectionHeader>
-                <TopicGraph topics={topics} connections={connections} />
+                <TopicGraph topics={sortedTopics} connections={connections} />
               </section>
 
               {topConnections.length > 0 ? (
@@ -426,92 +373,41 @@ const Page: NextPage<Props> = ({ resources, topics, connections }) => {
                   <SectionHeading id="commonplace-topics-heading">
                     topics
                   </SectionHeading>
-                  <SectionMeta>
-                    {exploredCount} of {topics.length} explored
-                  </SectionMeta>
+                  <SectionMeta>{sortedTopics.length} topics</SectionMeta>
                 </SectionHeader>
-                <TopicGrid>
-                  {sortedTopics.map((topic) => {
-                    const explored = topic.resourceCount > 0;
-                    return (
-                      <TopicCardLink
-                        key={topic.slug}
-                        href={`/commonplace/${topic.slug}`}
-                        explored={explored}
-                      >
-                        <TopicCardHeader>
-                          <TopicTitleGroup>
-                            <TopicDot
-                              color={topic.color}
-                              muted={!explored}
-                              aria-hidden="true"
-                            />
-                            <TopicName>{topic.name}</TopicName>
-                          </TopicTitleGroup>
-                          <TopicCount>
-                            {explored ? topic.resourceCount : '—'}
-                          </TopicCount>
-                        </TopicCardHeader>
+                <TopicGrid data-preview-off>
+                  {sortedTopics.map((topic) => (
+                    <TopicCardLink
+                      key={topic.slug}
+                      href={`/commonplace/${topic.slug}`}
+                    >
+                      <TopicCardHeader>
+                        <TopicTitleGroup>
+                          <TopicDot color={topic.color} aria-hidden="true" />
+                          <TopicName>{topic.name}</TopicName>
+                        </TopicTitleGroup>
+                        <TopicCount>{topic.resourceCount}</TopicCount>
+                      </TopicCardHeader>
 
-                        <TopicDescription>{topic.description}</TopicDescription>
+                      <TopicDescription>{topic.description}</TopicDescription>
 
-                        <TopicFooter>
-                          <TopicStats>
-                            {explored
-                              ? `${topic.resourceCount} ${
-                                  topic.resourceCount === 1
-                                    ? 'resource'
-                                    : 'resources'
-                                } · ${topic.ideaCount} ${
-                                  topic.ideaCount === 1 ? 'idea' : 'ideas'
-                                }`
-                              : 'unexplored'}
-                          </TopicStats>
-                          <DepthTrack
-                            color={topic.color}
-                            value={topic.depth}
-                            aria-hidden="true"
-                          />
-                        </TopicFooter>
-                      </TopicCardLink>
-                    );
-                  })}
+                      <TopicFooter>
+                        <TopicStats>
+                          {topic.resourceCount}{' '}
+                          {topic.resourceCount === 1 ? 'resource' : 'resources'}{' '}
+                          · {topic.ideaCount}{' '}
+                          {topic.ideaCount === 1 ? 'idea' : 'ideas'}
+                        </TopicStats>
+                        <DepthTrack
+                          color={topic.color}
+                          value={topic.depth}
+                          aria-hidden="true"
+                        />
+                      </TopicFooter>
+                    </TopicCardLink>
+                  ))}
                 </TopicGrid>
               </section>
-
-              <Section aria-labelledby="commonplace-recent-heading">
-                <SectionHeader>
-                  <SectionHeading id="commonplace-recent-heading">
-                    recently added
-                  </SectionHeading>
-                  <SectionMeta>{visibleResources.length} shown</SectionMeta>
-                </SectionHeader>
-
-                {availableTypes.length > 1 ? (
-                  <FilterRow
-                    role="group"
-                    aria-label="Filter resources by format"
-                  >
-                    {['all', ...availableTypes].map((type) => (
-                      <FilterPill
-                        key={type}
-                        type="button"
-                        active={typeFilter === type}
-                        aria-pressed={typeFilter === type}
-                        onClick={() => setTypeFilter(type)}
-                      >
-                        {type}
-                      </FilterPill>
-                    ))}
-                  </FilterRow>
-                ) : null}
-
-                <Stack>
-                  {visibleResources.map((resource) => (
-                    <ResourceCard key={resource.slug} resource={resource} />
-                  ))}
-                </Stack>
-              </Section>
             </>
           )}
         </div>
