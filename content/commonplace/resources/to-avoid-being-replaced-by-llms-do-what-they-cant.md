@@ -3,7 +3,7 @@ title: To avoid being replaced by LLMs, do what they can't
 type: article
 url: https://www.seangoedecke.com/what-llms-cant-do/
 author: Sean Goedecke
-topics: [software, mastery]
+topics: [software, learning]
 date: 2026-12-27
 ---
 

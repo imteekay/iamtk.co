@@ -14,6 +14,11 @@ module.exports = {
   async redirects() {
     return [
       {
+        source: '/commonplace/mastery',
+        destination: '/commonplace/learning',
+        permanent: true,
+      },
+      {
         source: '/notes/building-a-good-life',
         destination: '/building-a-good-life',
         permanent: true,

@@ -3,7 +3,7 @@ title: Memory Systems and Card Craft
 type: other
 url: https://github.com/imteekay/machine-learning-research/blob/master/research/learning/memory-systems-and-card-craft.md
 author: TK
-topics: [learning, research, discipline]
+topics: [learning, discipline]
 date: 2026-12-27
 ---
 

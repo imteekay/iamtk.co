@@ -171,12 +171,40 @@ test.describe('Core navigation and static pages', () => {
     await softwareTopic.click();
     await expect(page).toHaveURL(/\/commonplace\/software$/);
     await expect(page.locator('main h1').first()).toBeVisible();
+    await expect(page.locator('main article.post')).toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: /ideas & quotes/i }),
+    ).toHaveCount(0);
 
     await page.goto('/commonplace/r/effective-learning');
     await expect(
       page.getByRole('heading', { level: 1, name: /effective learning/i }),
     ).toBeVisible();
     await expect(page.locator('article.post')).toBeVisible();
+  });
+
+  test('never scrolls the page being left when following a link', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1000, height: 500 });
+    await page.goto('/library');
+    await page.evaluate(() => {
+      window.scrollTo({ top: 200, behavior: 'instant' as ScrollBehavior });
+      const jumped = () =>
+        window.scrollY === 0 &&
+        document.querySelector('h1')?.textContent === 'Library';
+      const watch = () => {
+        if (jumped()) document.body.dataset.jumped = 'true';
+        requestAnimationFrame(watch);
+      };
+      requestAnimationFrame(watch);
+    });
+
+    await page.locator('main a[href="/commonplace"]').click();
+    await expect(
+      page.getByRole('heading', { level: 1, name: /commonplace book/i }),
+    ).toBeVisible();
+    await expect(page.locator('body')).not.toHaveAttribute('data-jumped');
   });
 
   test('renders paper reading subtrack from writings and opens Nubank paper summary', async ({

@@ -83,7 +83,6 @@ body {
   --color-topic-freedom: #4ecdc4;
   --color-topic-problem-solving: #ff8e72;
   --color-topic-research: #79c0ff;
-  --color-topic-mastery: #e3b341;
   --color-topic-focus: #c297ff;
   --color-topic-decision: #f69d50;
   --color-topic-purpose: #f28db2;
@@ -193,7 +192,6 @@ html[data-theme='light'] {
   --color-topic-freedom: #0e7c86;
   --color-topic-problem-solving: #bc4c00;
   --color-topic-research: #0969da;
-  --color-topic-mastery: #9a6700;
   --color-topic-focus: #8250df;
   --color-topic-decision: #b35900;
   --color-topic-purpose: #bf3989;

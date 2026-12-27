@@ -47,6 +47,13 @@ const resourcesDir = path.join(
   'resources',
 );
 
+const topicPostsDir = path.join(
+  process.cwd(),
+  'content',
+  'commonplace',
+  'topics',
+);
+
 function parseValue(raw: string): string | number | boolean | string[] {
   const value = raw.trim();
   if (value.startsWith('[') && value.endsWith(']')) {
@@ -149,6 +156,12 @@ export function getResource(slug: string) {
 
 export function getResourcesByTopic(slug: string) {
   return getAllResources().filter((resource) => resource.topics.includes(slug));
+}
+
+/** The written synthesis of a topic, as Markdown with footnotes for sources. */
+export function getTopicPost(slug: string) {
+  const file = path.join(topicPostsDir, `${slug}.md`);
+  return fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
 }
 
 /** Depth 0-100: grows with resource count, variety of types and ideas captured. */

@@ -3,7 +3,7 @@ title: Effective Learning
 type: other
 url: https://github.com/imteekay/machine-learning-research/blob/master/research/learning/effective-learning.md
 author: TK
-topics: [learning, mastery, research]
+topics: [learning]
 date: 2026-12-27
 ---
 

@@ -9,11 +9,13 @@ description: >-
 # Commonplace book — add a resource
 
 ## Files
+
 - Resources: `content/commonplace/resources/<slug>.md` (one file each).
+- Topic posts: `content/commonplace/topics/<topic>.md`, the written synthesis shown on each topic page.
 - Allowed topics: slugs in `data/commonplace/topics.ts`.
-- Pages derive everything from these files; no other file needs editing.
 
 ## Steps
+
 1. Get the content: fetch the URL (WebFetch) or use the pasted text. If it cannot be read, ask the user for notes.
 2. Duplicate check: search existing files for the same `url` or `title`. If found, tell the user and ask whether to update it instead.
 3. Pick 1-4 topics ONLY from `data/commonplace/topics.ts`. If none fit, propose a new topic and add it to `topics.ts` after the user confirms.
@@ -33,13 +35,18 @@ rating: 4
 Short personal notes.
 
 ## Key ideas
+
 - Concise takeaway in my own words.
 
 > A verbatim quote worth keeping.
 ```
 
-5. Report the file path and the topic pages it enriches (`/commonplace/<topic>`).
+5. Update the post of each of the resource's topics (create it if missing). Work the new ideas into the text where they belong instead of appending a paragraph per resource. Cite the resource with a footnote, which renders as a side note: `[^key]` in the text and `[^key]: Author, [Title](/commonplace/r/<slug>).` at the bottom.
+6. Run `yarn vitest run tests/unit/commonplace.test.ts`: it checks that each post cites exactly its topic's resources.
+7. Report the file path and the topic pages it enriches (`/commonplace/<topic>`).
 
 ## Rules
+
 - Key ideas: 3-7 bullets, own words. Quotes: verbatim and short.
+- Posts: neutral voice (no "I"), only what the resources say, verbatim quotes, and state caveats such as unsourced figures or opinion pieces. MDX parses them, so avoid bare `<` and `{`.
 - Frontmatter values are single-line; `topics` is an inline `[a, b]` list.

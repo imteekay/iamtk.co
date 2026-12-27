@@ -17,7 +17,8 @@ export const topics: Topic[] = [
   {
     slug: 'learning',
     name: 'Learning',
-    description: 'How to acquire, retain and apply knowledge faster.',
+    description:
+      'Acquiring and keeping knowledge, and practicing it to mastery.',
     color: 'var(--color-topic-learning)',
     icon: '🧠',
   },
@@ -62,13 +63,6 @@ export const topics: Topic[] = [
     description: 'Finding, evaluating and synthesizing evidence.',
     color: 'var(--color-topic-research)',
     icon: '🔬',
-  },
-  {
-    slug: 'mastery',
-    name: 'Mastery',
-    description: 'Deliberate practice and the long road to excellence.',
-    color: 'var(--color-topic-mastery)',
-    icon: '🏔️',
   },
   {
     slug: 'focus',

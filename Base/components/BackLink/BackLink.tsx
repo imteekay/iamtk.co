@@ -37,11 +37,22 @@ type BackLinkProps = {
   /** Parent page. Defaults to home. */
   href?: string;
   label?: string;
+  /** Set to false to show no link preview popup. */
+  preview?: boolean;
 };
 
 /** "← Parent" link shown above a page's title. */
-export const BackLink: FC<BackLinkProps> = ({ href = '/', label = 'Home' }) => (
-  <Link href={href} data-testid="home-link" className={backLinkStyle}>
+export const BackLink: FC<BackLinkProps> = ({
+  href = '/',
+  label = 'Home',
+  preview = true,
+}) => (
+  <Link
+    href={href}
+    data-testid="home-link"
+    className={backLinkStyle}
+    data-preview-off={preview ? undefined : true}
+  >
     <FontAwesomeIcon icon={faLongArrowAltLeft} className={iconStyle} />
     {label}
   </Link>
