@@ -172,9 +172,9 @@ test.describe('Core navigation and static pages', () => {
     await expect(page).toHaveURL(/\/commonplace\/software$/);
     await expect(page.locator('main h1').first()).toBeVisible();
 
-    await page.goto('/commonplace/r/deep-work');
+    await page.goto('/commonplace/r/effective-learning');
     await expect(
-      page.getByRole('heading', { level: 1, name: /deep work/i }),
+      page.getByRole('heading', { level: 1, name: /effective learning/i }),
     ).toBeVisible();
     await expect(page.locator('article.post')).toBeVisible();
   });

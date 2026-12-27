@@ -89,6 +89,7 @@ body {
   --color-topic-purpose: #f28db2;
   --color-topic-wealth: #57c48b;
   --color-topic-discipline: #9a9a9a;
+  --color-topic-goals: #b5d65a;
 
   /* Syntax highlighting tokens (dark) */
   --color-syntax-text: #e6e6e6;
@@ -197,6 +198,7 @@ html[data-theme='light'] {
   --color-topic-purpose: #bf3989;
   --color-topic-wealth: #1a7f37;
   --color-topic-discipline: #57606a;
+  --color-topic-goals: #4d7c0f;
 
   /* Syntax highlighting tokens (light) */
   --color-syntax-text: #24292f;

@@ -105,6 +105,14 @@ export const topics: Topic[] = [
     color: 'var(--color-topic-discipline)',
     icon: '🔥',
   },
+  {
+    slug: 'goals',
+    name: 'Goals',
+    description:
+      'Choosing what to aim at, and letting the target filter the rest.',
+    color: 'var(--color-topic-goals)',
+    icon: '🏁',
+  },
 ];
 
 export const topicsBySlug: Record<string, Topic> = Object.fromEntries(
