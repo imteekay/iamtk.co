@@ -254,6 +254,7 @@ const moisturizer = [
   { date: '2026-12-23', count: 1, level: 4 },
   { date: '2026-12-24', count: 1, level: 4 },
   { date: '2026-12-25', count: 1, level: 4 },
+  { date: '2026-12-26', count: 1, level: 4 },
   { date: '2026-12-31', count: 0, level: 0 },
 ];
 
