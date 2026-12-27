@@ -1,7 +1,5 @@
 import { useRouter } from 'next/router';
-import { FC, PropsWithChildren } from 'react';
-
-import { AnimatePresence } from 'framer-motion';
+import { FC, PropsWithChildren, useEffect, useRef } from 'react';
 
 import { Footer } from 'Base/components/Footer';
 import { AnimationLayout } from 'Base/components/Layout/AnimationLayout';
@@ -11,13 +9,23 @@ import { Navbar } from 'Base/components/Navbar';
 export const Layout: FC<PropsWithChildren<unknown>> = ({ children }) => {
   const { asPath } = useRouter();
   const routeKey = asPath.split(/[?#]/)[0];
+  // The server-rendered page shows as is; only later navigations fade in.
+  const isFirstPage = useRef(routeKey);
+  useEffect(() => {
+    if (isFirstPage.current !== routeKey) isFirstPage.current = '';
+  }, [routeKey]);
 
   return (
     <>
       <Navbar />
-      <AnimatePresence mode="wait" initial={false}>
-        <AnimationLayout key={routeKey}>{children}</AnimationLayout>
-      </AnimatePresence>
+      {/* No exit animation: Next scrolls to the top as soon as the route
+          changes, which would visibly move a page that is still fading out. */}
+      <AnimationLayout
+        key={routeKey}
+        animateIn={isFirstPage.current !== routeKey}
+      >
+        {children}
+      </AnimationLayout>
       <Footer />
     </>
   );

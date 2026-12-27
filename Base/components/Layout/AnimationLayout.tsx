@@ -4,14 +4,14 @@ import { motion } from 'framer-motion';
 
 import { pageTransition, pageVariants } from 'src/design-system';
 
-export const AnimationLayout: FC<PropsWithChildren<unknown>> = ({
+export const AnimationLayout: FC<PropsWithChildren<{ animateIn: boolean }>> = ({
   children,
+  animateIn,
 }) => (
   <motion.div
     variants={pageVariants}
-    initial="initial"
+    initial={animateIn ? 'initial' : false}
     animate="animate"
-    exit="exit"
     transition={pageTransition}
   >
     {children}
