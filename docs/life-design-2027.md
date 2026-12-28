@@ -166,6 +166,18 @@ Template: [`data/life-design/reviews/_weekly-template.md`](../data/life-design/r
 
 Template: [`data/life-design/reviews/_monthly-template.md`](../data/life-design/reviews/_monthly-template.md). The Q1 close is a retrospective that sets Q2.
 
+### Automation (skills)
+
+Run these in Claude Code from the `iamtk.co` repo (skills in `.claude/skills/`, helper scripts in `scripts/life-design/`, targets in `data/life-design/targets.json`).
+
+| Skill                        | When                     | What it does                                                                                                                              |
+| ---------------------------- | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `life-design-log-day`        | End of each day          | Adds that day's Tier 1 and Tier 2 habit rows (for example "log today: sunscreen, meditation, run, writing") and shows the week's progress |
+| `life-design-weekly-review`  | Sunday                   | Computes quotas and 🟢/🟡/🔴, drafts the review, scorecard row and updates entries                                                        |
+| `life-design-monthly-review` | Last Sunday of the month | Rolls up the month vs targets and baseline, drafts the review and public post                                                             |
+
+Logging a Tier 2 habit is the same as Tier 1: one row on the day it happened. The difference is scoring: Tier 1 by daily consistency, Tier 2 by the weekly count against its quota (for example 2 writing blocks in the week = 🟢).
+
 ### New tracker habits
 
 | id              | Type             | Target |
