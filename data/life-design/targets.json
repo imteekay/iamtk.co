@@ -24,7 +24,13 @@
     "srs": "spaced-repetition",
     "cards": "spaced-repetition",
     "spaced-repetition": "spaced-repetition",
-    "anki": "spaced-repetition"
+    "anki": "spaced-repetition",
+    "finance": "finance-learning",
+    "fire": "finance-learning",
+    "invest": "finance-learning",
+    "film": "film-learning",
+    "cinema": "film-learning",
+    "video": "film-learning"
   },
   "weeklyTargets": {
     "sunscreen": 6,
@@ -38,7 +44,9 @@
     "abs-workout": 2,
     "writing": 2,
     "hara-hachi-bu": 5,
-    "spaced-repetition": 3
+    "spaced-repetition": 3,
+    "finance-learning": 1,
+    "film-learning": 1
   },
   "goals": {
     "research": ["study-ml"],
@@ -53,7 +61,8 @@
       "abs-workout"
     ],
     "writing": ["writing"],
-    "nutrition": ["hara-hachi-bu"]
+    "nutrition": ["hara-hachi-bu"],
+    "learning": ["finance-learning", "film-learning"]
   },
   "researchLog": "../machine-learning-research/research/virtual-cell-research/research-log.md"
 }

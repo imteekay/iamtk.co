@@ -91,23 +91,27 @@ Weakest areas get the extra energy (power-law rule). Starting guess: meditation,
 | Family                                             | 2 calls; Sunday visit/long call every 2 weeks                       | no week with zero contact                                                                                                                                                                              | 1 call       |
 | Nutrition (fat loss)                               | weekly weigh-in (noted, not tracked); ~2 planned flex meals         | −3 to −4 kg (~0.3 kg/week, 7-day average)                                                                                                                                                              | 1 weigh-in   |
 | Doctor X cards / scripts                           | Spaced repetition 3× (15 min, inside the work block) + Friday audit | 15-card deck in week 1; top 3 scripts tightened by week 3                                                                                                                                              | audit only   |
+| Finance / FIRE-BR learning                         | 1 piece (45 min, Tue 20:30): one concept + one BRL calculation      | 12-week arc: emergency fund, Tesouro, CDB/LCI/LCA, IR, FIIs, ações/ETFs, allocation, FIRE number, previdência, own FIRE calculator                                                                     | skip         |
+| Cinematography for YouTube                         | 1 piece (45 min, Sat): one technique studied + one 30-60s shot      | 12 clips, one technique each (framing, DoF, light, motion, grade), one-line what worked/failed                                                                                                         | skip         |
 | Extras (plyometrics, deeper hair care)             | 1–2×                                                                | –                                                                                                                                                                                                      | skip         |
 
 **Nutrition rules.** Hara Hachi Bu (stop at ~80% full) is the default. Plate order: vegetables and salad first, then protein (~1.6–2 g/kg), low-calorie food as the base. Planned flex meals (burger, steak) are in the plan, not failures. An optional 14:10 eating window is a tool, not a streak. Target weight to be set from a real starting weigh-in.
 
 ## 5. Weekly goals (derived from Q1)
 
-| Quarterly goal | Weekly quota (80% sized)                                                                | Minimum            |
-| -------------- | --------------------------------------------------------------------------------------- | ------------------ |
-| ML research    | 4 research mornings, 1 paper note, 1 log entry; experiment step each Tue/Thu            | 2 mornings + 1 log |
-| Work           | 5 days of top-3; 1 Dexter or CES/NPS milestone step; 1 speed-up step; 1 boundary script | top-3 + audit      |
-| Core habits    | face + sunscreen 6/7, meditation 5/7, PM routine 6/7, water 6/7, reading 5/7            | floors above       |
-| Exercise       | 3 runs (Tue/Thu/Sat), 3 strength (Mon/Wed/Fri)                                          | 4 sessions         |
-| Writing        | 2 blocks; every month 2 issues + 1 post                                                 | 1 block            |
-| Girlfriend     | 1 date night, 2 phone-free evenings                                                     | 1 date night       |
-| Family         | 2 calls                                                                                 | 1 call             |
-| Nutrition      | 5 of 7 days on plan, 2 flex meals, weekly weigh-in noted                                | 1 weigh-in         |
-| Doctor X       | 3 spaced-repetition sessions, Friday audit                                              | audit              |
+| Quarterly goal   | Weekly quota (80% sized)                                                                | Minimum            |
+| ---------------- | --------------------------------------------------------------------------------------- | ------------------ |
+| ML research      | 4 research mornings, 1 paper note, 1 log entry; experiment step each Tue/Thu            | 2 mornings + 1 log |
+| Work             | 5 days of top-3; 1 Dexter or CES/NPS milestone step; 1 speed-up step; 1 boundary script | top-3 + audit      |
+| Core habits      | face + sunscreen 6/7, meditation 5/7, PM routine 6/7, water 6/7, reading 5/7            | floors above       |
+| Exercise         | 3 runs (Tue/Thu/Sat), 3 strength (Mon/Wed/Fri)                                          | 4 sessions         |
+| Writing          | 2 blocks; every month 2 issues + 1 post                                                 | 1 block            |
+| Girlfriend       | 1 date night, 2 phone-free evenings                                                     | 1 date night       |
+| Family           | 2 calls                                                                                 | 1 call             |
+| Nutrition        | 5 of 7 days on plan, 2 flex meals, weekly weigh-in noted                                | 1 weigh-in         |
+| Doctor X         | 3 spaced-repetition sessions, Friday audit                                              | audit              |
+| Finance learning | 1 piece (Tue evening; Sun buffer)                                                       | skip               |
+| Film learning    | 1 piece (Sat, second half of writing block; Sun buffer)                                 | skip               |
 
 ## 6. The week, day by day
 
@@ -131,15 +135,15 @@ Work 10:00–17:00. Workout 17:30–18:30.
 
 **Week**
 
-| Day | Morning (07:00)                         | Workout              | Evening                                    |
-| --- | --------------------------------------- | -------------------- | ------------------------------------------ |
-| Mon | Research: paper deep-dive               | Back + abs           | Phone-free evening; family call            |
-| Tue | Research: experiment                    | Run 5–6 km           | Read                                       |
-| Wed | Writing: newsletter                     | Legs (+ plyometrics) | Weigh-in; family call                      |
-| Thu | Research: experiment                    | Run 5–6 km           | Phone-free evening                         |
-| Fri | Research + failure-mode ledger          | Back + abs           | Date night; Friday leverage audit (15 min) |
-| Sat | Long-ish run (30 min), writing 2 h      | –                    | Free time with girlfriend                  |
-| Sun | Rest; weekly review (30 min); meal prep | –                    | Family visit / long call (every 2 weeks)   |
+| Day | Morning (07:00)                                        | Workout              | Evening                                        |
+| --- | ------------------------------------------------------ | -------------------- | ---------------------------------------------- |
+| Mon | Research: paper deep-dive                              | Back + abs           | Phone-free evening; family call                |
+| Tue | Research: experiment                                   | Run 5–6 km           | Finance piece 45 min, then read (10 pages min) |
+| Wed | Writing: newsletter                                    | Legs (+ plyometrics) | Weigh-in; family call                          |
+| Thu | Research: experiment                                   | Run 5–6 km           | Phone-free evening                             |
+| Fri | Research + failure-mode ledger                         | Back + abs           | Date night; Friday leverage audit (15 min)     |
+| Sat | Long-ish run (30 min), writing 1 h + film piece 45 min | –                    | Free time with girlfriend                      |
+| Sun | Rest; weekly review (30 min); meal prep                | –                    | Family visit / long call (every 2 weeks)       |
 
 ## 7. Measurement and reviews
 
@@ -185,6 +189,8 @@ Logging a Tier 2 habit is the same as Tier 1: one row on the day it happened. Th
 | `hara-hachi-bu`     | daily, nutrition | ≥ 5/7  |
 | `writing`           | weekly quota     | 2/week |
 | `spaced-repetition` | weekly quota     | 3/week |
+| `finance-learning`  | weekly quota     | 1/week |
+| `film-learning`     | weekly quota     | 1/week |
 
 Date nights, family calls and weigh-ins are not tracked as habits: note them in the weekly review. `meditation` moves from paused to active. `practice-guitar` stays paused.
 

@@ -1,6 +1,8 @@
 import absWorkout from 'data/habit-tracker/abs-workout';
 import backWorkout from 'data/habit-tracker/back-workout';
 import drinkWater from 'data/habit-tracker/drink-water';
+import filmLearning from 'data/habit-tracker/film-learning';
+import financeLearning from 'data/habit-tracker/finance-learning';
 import haraHachiBu from 'data/habit-tracker/hara-hachi-bu';
 import intermittentFasting from 'data/habit-tracker/intermittent-fasting';
 import meditation from 'data/habit-tracker/meditation';
@@ -120,5 +122,19 @@ export const habitRegistry: HabitDefinition[] = [
     category: 'learning',
     status: 'active',
     entries: spacedRepetition,
+  },
+  {
+    id: 'finance-learning',
+    label: 'finance learning',
+    category: 'learning',
+    status: 'active',
+    entries: financeLearning,
+  },
+  {
+    id: 'film-learning',
+    label: 'film learning',
+    category: 'learning',
+    status: 'active',
+    entries: filmLearning,
   },
 ];

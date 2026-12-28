@@ -14,7 +14,7 @@ Wraps the same row format as `habit-tracker-add-entry` (`{ date, count: 1, level
 ## Steps
 
 1. Date: use today's date unless the user gives one (accept "yesterday" and backfills).
-2. Map the user's words to habits with `data/life-design/targets.json` `aliases` (face/sunscreen, meditation, pm → moisturizer, water, read, study/research → study-ml, run, back, abs, plyo, writing, date, call, spaced repetition (srs/anki), hara-hachi-bu). If something is ambiguous, ask once.
+2. Map the user's words to habits with `data/life-design/targets.json` `aliases` (face/sunscreen, meditation, pm → moisturizer, water, read, study/research → study-ml, run, back, abs, plyo, writing, date, call, spaced repetition (srs/anki), finance/fire/invest → finance-learning, film/cinema/video → film-learning, hara-hachi-bu). If something is ambiguous, ask once.
 3. From `iamtk.co`, run: `node scripts/life-design/log.mjs --date YYYY-MM-DD <habit> <habit> ...`
 4. Report per habit: added or already logged. Then show this week's progress for the habits just logged, using `node scripts/life-design/review.mjs --week <date>` (e.g. "writing 1/2, run 2/3").
 5. Mention Tier 1 habits not logged today only if the user asks. Never guess that a habit was done.

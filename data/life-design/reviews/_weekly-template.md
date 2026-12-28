@@ -13,6 +13,7 @@
 | Date night / family calls                                    | 1 / 2     |        |        |
 | Weigh-ins / days on plan                                     | 3 / 5     |        |        |
 | SRS sessions / leverage ratio                                | 3 /       |        |        |
+| Finance / film pieces                                        | 1 / 1     |        |        |
 
 Status: 🟢 >= 80% · 🟡 50-79% · 🔴 < 50%
 
