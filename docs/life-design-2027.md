@@ -168,7 +168,7 @@ Template: [`data/life-design/reviews/_monthly-template.md`](../data/life-design/
 
 ### Automation (skills)
 
-Run these in Claude Code from the `iamtk.co` repo (skills in `.claude/skills/`, helper scripts in `scripts/life-design/`, targets in `data/life-design/targets.json`).
+Run these in Claude Code from the `iamtk.co` repo (skills in `.agents/skills/` (symlinked from `.claude/skills` and `.cursor/skills`), helper scripts in `scripts/life-design/`, targets in `data/life-design/targets.json`).
 
 | Skill                        | When                     | What it does                                                                                                                              |
 | ---------------------------- | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
