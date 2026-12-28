@@ -22,6 +22,8 @@ Willpower is not a plan. A system is a set of processes that keeps working witho
 
 Finally, revisit. After six months, rate your life again and keep, shrink or swap each goal.[^ira] If the timeline has turned out to be unrealistic, change the goal instead of pretending.[^reverse]
 
+A plan should also leave room for what it cannot foresee. One creator reports a strong year in which the headline results were on neither the goal list nor the vision board, and argues that priorities are not permanent and can be recalibrated.[^zhang] It is a single self-reported case, in an article that also promotes the author's paid community.
+
 [^impossible]: Dr. Benjamin Hardy, [Why Impossible Goals Force You to Delete Almost Everything](/commonplace/r/why-impossible-goals-force-you-to-delete-almost-everything).
 [^tenx]: Dr. Benjamin Hardy, [10x Is Easier Than 2x: How World-Class Entrepreneurs Achieve More by Doing Less](/commonplace/r/10x-is-easier-than-2x).
 [^outlier]: Dr. Benjamin Hardy, [How to Become a 0.01% Outlier— or Even More](/commonplace/r/how-to-become-a-0-01-outlier).
@@ -30,3 +32,4 @@ Finally, revisit. After six months, rate your life again and keep, shrink or swa
 [^reverse]: Justin Sung, [How To Change Your Life In 2027 (with Reverse Goal Setting)](/commonplace/r/reverse-goal-setting).
 [^results]: Dr. Benjamin Hardy, [Apply "Results-Based Learning" to Achieve an Impossible Goal in 90 Days](/commonplace/r/results-based-learning-impossible-goal-in-90-days).
 [^systems]: Justin Sung, [How to Build Systems to Actually Achieve Your Goals](/commonplace/r/how-to-build-systems-to-actually-achieve-your-goals).
+[^zhang]: Hannah Zhang, [How I achieved all my goals in 2026 (and how to hit yours in 2027)](/commonplace/r/how-i-achieved-all-my-goals-in-2026).
