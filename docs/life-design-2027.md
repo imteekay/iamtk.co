@@ -84,14 +84,14 @@ Weakest areas get the extra energy (power-law rule). Starting guess: meditation,
 
 ### Tier 2: nurtured on a weekly quota (no streak pressure)
 
-| Area                                               | Weekly cadence                                        | Q1 outcome                                                                                                                                                                                             | Minimum      |
-| -------------------------------------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------ |
-| Writing (Deep Medicine newsletter, research posts) | 2 blocks (Wed AM, Sat 2h)                             | 2 newsletter issues/month from the [editorial plan](../../machine-learning-research/research/medicine-research/00-plan/editorial-plan.md) post cards, each with evidence grades; 1 research post/month | 1 block      |
-| Girlfriend                                         | 1 date night + 2 phone-free evenings                  | monthly "state of us" check-in done 3 of 3                                                                                                                                                             | 1 date night |
-| Family                                             | 2 calls; Sunday visit/long call every 2 weeks         | no week with zero contact                                                                                                                                                                              | 1 call       |
-| Nutrition (fat loss)                               | weigh-in 3×; ~2 planned flex meals                    | −3 to −4 kg (~0.3 kg/week, 7-day average)                                                                                                                                                              | 1 weigh-in   |
-| Doctor X cards / scripts                           | SRS 3× (15 min, inside the work block) + Friday audit | 15-card deck in week 1; top 3 scripts tightened by week 3                                                                                                                                              | audit only   |
-| Extras (plyometrics, deeper hair care)             | 1–2×                                                  | –                                                                                                                                                                                                      | skip         |
+| Area                                               | Weekly cadence                                                      | Q1 outcome                                                                                                                                                                                             | Minimum      |
+| -------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------ |
+| Writing (Deep Medicine newsletter, research posts) | 2 blocks (Wed AM, Sat 2h)                                           | 2 newsletter issues/month from the [editorial plan](../../machine-learning-research/research/medicine-research/00-plan/editorial-plan.md) post cards, each with evidence grades; 1 research post/month | 1 block      |
+| Girlfriend                                         | 1 date night + 2 phone-free evenings                                | monthly "state of us" check-in done 3 of 3                                                                                                                                                             | 1 date night |
+| Family                                             | 2 calls; Sunday visit/long call every 2 weeks                       | no week with zero contact                                                                                                                                                                              | 1 call       |
+| Nutrition (fat loss)                               | weekly weigh-in (noted, not tracked); ~2 planned flex meals         | −3 to −4 kg (~0.3 kg/week, 7-day average)                                                                                                                                                              | 1 weigh-in   |
+| Doctor X cards / scripts                           | Spaced repetition 3× (15 min, inside the work block) + Friday audit | 15-card deck in week 1; top 3 scripts tightened by week 3                                                                                                                                              | audit only   |
+| Extras (plyometrics, deeper hair care)             | 1–2×                                                                | –                                                                                                                                                                                                      | skip         |
 
 **Nutrition rules.** Hara Hachi Bu (stop at ~80% full) is the default. Plate order: vegetables and salad first, then protein (~1.6–2 g/kg), low-calorie food as the base. Planned flex meals (burger, steak) are in the plan, not failures. An optional 14:10 eating window is a tool, not a streak. Target weight to be set from a real starting weigh-in.
 
@@ -106,8 +106,8 @@ Weakest areas get the extra energy (power-law rule). Starting guess: meditation,
 | Writing        | 2 blocks; every month 2 issues + 1 post                                                 | 1 block            |
 | Girlfriend     | 1 date night, 2 phone-free evenings                                                     | 1 date night       |
 | Family         | 2 calls                                                                                 | 1 call             |
-| Nutrition      | 3 weigh-ins, 5 of 7 days on plan, 2 flex meals                                          | 1 weigh-in         |
-| Doctor X       | 3 SRS sessions, Friday audit                                                            | audit              |
+| Nutrition      | 5 of 7 days on plan, 2 flex meals, weekly weigh-in noted                                | 1 weigh-in         |
+| Doctor X       | 3 spaced-repetition sessions, Friday audit                                              | audit              |
 
 ## 6. The week, day by day
 
@@ -115,19 +115,19 @@ Work 10:00–17:00. Workout 17:30–18:30.
 
 **Daily skeleton**
 
-| Time        | Block                                                                           |
-| ----------- | ------------------------------------------------------------------------------- |
-| 06:30       | Wake, water, wash face + sunscreen                                              |
-| 06:45       | Meditation 5 min                                                                |
-| 07:00–08:30 | Research / study (Mon, Tue, Thu, Fri) or writing (Wed)                          |
-| 08:30–09:30 | Breakfast, prep, top-3 outcomes                                                 |
-| 09:30       | 3-min boundary rehearsal before Slack/email (+ SRS 15 min on Mon/Wed/Fri)       |
-| 10:00–17:00 | Work: deep block 10–12 (Dexter → CES/NPS → speed-ups), lunch away from the desk |
-| 17:30–18:30 | Workout                                                                         |
-| 19:00       | Dinner                                                                          |
-| 20:30–21:00 | Read 30 min                                                                     |
-| 22:00       | Hair care + moisturizer, wind down                                              |
-| 22:45       | Sleep (≥ 7.5 h)                                                                 |
+| Time        | Block                                                                                   |
+| ----------- | --------------------------------------------------------------------------------------- |
+| 06:30       | Wake, water, wash face + sunscreen                                                      |
+| 06:45       | Meditation 5 min                                                                        |
+| 07:00–08:30 | Research / study (Mon, Tue, Thu, Fri) or writing (Wed)                                  |
+| 08:30–09:30 | Breakfast, prep, top-3 outcomes                                                         |
+| 09:30       | 3-min boundary rehearsal before Slack/email (+ spaced repetition 15 min on Mon/Wed/Fri) |
+| 10:00–17:00 | Work: deep block 10–12 (Dexter → CES/NPS → speed-ups), lunch away from the desk         |
+| 17:30–18:30 | Workout                                                                                 |
+| 19:00       | Dinner                                                                                  |
+| 20:30–21:00 | Read 30 min                                                                             |
+| 22:00       | Hair care + moisturizer, wind down                                                      |
+| 22:45       | Sleep (≥ 7.5 h)                                                                         |
 
 **Week**
 
@@ -147,7 +147,7 @@ Every review ends with a status per goal: 🟢 ≥ 80% of target, 🟡 50–79%,
 
 ### Weekly review (Sunday, 30 min)
 
-1. **Numbers (5 min):** habit % vs weekly quota; runs and pace; strength sessions; weigh-in 7-day trend vs −0.3 kg/week; research-log entries and paper notes; writing blocks; Dexter and CES/NPS steps; minutes saved by speed-ups; date nights and calls; leverage ratio.
+1. **Numbers (5 min):** habit % vs weekly quota; runs and pace; strength sessions; weigh-in 7-day trend vs −0.3 kg/week; research-log entries and paper notes; writing blocks; Dexter and CES/NPS steps; minutes saved by speed-ups; date night and calls (noted by hand, not tracked habits); leverage ratio.
 2. **Status (3 min):** 🟢/🟡/🔴 per goal.
 3. **Diagnose (10 min):** for each 🟡/🔴 name the cause (schedule, energy, friction, goal too big). Apply never-miss-twice, switch to the minimum, and shrink the quota after two weeks in a row.
 4. **Learn (5 min):** what I learned, what failed, one failure-mode ledger entry.
@@ -180,16 +180,13 @@ Logging a Tier 2 habit is the same as Tier 1: one row on the day it happened. Th
 
 ### New tracker habits
 
-| id              | Type             | Target |
-| --------------- | ---------------- | ------ |
-| `hara-hachi-bu` | daily, nutrition | ≥ 5/7  |
-| `writing`       | weekly quota     | 2/week |
-| `date-night`    | weekly quota     | 1/week |
-| `family-call`   | weekly quota     | 2/week |
-| `weigh-in`      | weekly quota     | 3/week |
-| `srs-cards`     | weekly quota     | 3/week |
+| id                  | Type             | Target |
+| ------------------- | ---------------- | ------ |
+| `hara-hachi-bu`     | daily, nutrition | ≥ 5/7  |
+| `writing`           | weekly quota     | 2/week |
+| `spaced-repetition` | weekly quota     | 3/week |
 
-`meditation` moves from paused to active. `practice-guitar` stays paused.
+Date nights, family calls and weigh-ins are not tracked as habits: note them in the weekly review. `meditation` moves from paused to active. `practice-guitar` stays paused.
 
 ## 8. Doctor X protocol (integrated)
 
@@ -198,7 +195,7 @@ Treat technical edge cases and boundary scripts as one training loop: be the per
 | Layer             | Artifact                                                                 | Cadence                                                |
 | ----------------- | ------------------------------------------------------------------------ | ------------------------------------------------------ |
 | Technical core    | Failure-mode ledger (drift, identifiability, OOD splits, latency cliffs) | Friday entry; 60–90 min deep work on research mornings |
-| Fluency           | SRS cards on trade-offs and failure modes, not definitions               | 3×/week, 15 min                                        |
+| Fluency           | Spaced-repetition cards on trade-offs and failure modes, not definitions | 3×/week, 15 min                                        |
 | Behavioral recall | 1-sentence scope/priority scripts                                        | 3 min before Slack/email                               |
 | Social reps       | One concise "no / trade-off" in low-stakes threads                       | 2–3×/week                                              |
 | Audit             | Ratio of unrequested escalations solved to reactive meetings             | Fridays, 15 min                                        |

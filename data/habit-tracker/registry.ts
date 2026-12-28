@@ -1,8 +1,6 @@
 import absWorkout from 'data/habit-tracker/abs-workout';
 import backWorkout from 'data/habit-tracker/back-workout';
-import dateNight from 'data/habit-tracker/date-night';
 import drinkWater from 'data/habit-tracker/drink-water';
-import familyCall from 'data/habit-tracker/family-call';
 import haraHachiBu from 'data/habit-tracker/hara-hachi-bu';
 import intermittentFasting from 'data/habit-tracker/intermittent-fasting';
 import meditation from 'data/habit-tracker/meditation';
@@ -11,10 +9,9 @@ import plyometrics from 'data/habit-tracker/plyometrics';
 import practiceGuitar from 'data/habit-tracker/practice-guitar';
 import readBook from 'data/habit-tracker/read-book';
 import running from 'data/habit-tracker/running';
-import srsCards from 'data/habit-tracker/srs-cards';
+import spacedRepetition from 'data/habit-tracker/spaced-repetition';
 import studyMl from 'data/habit-tracker/study-ml';
 import sunscreen from 'data/habit-tracker/sunscreen';
-import weighIn from 'data/habit-tracker/weigh-in';
 import writing from 'data/habit-tracker/writing';
 import type { HabitDefinition } from 'src/lib/habits';
 
@@ -118,31 +115,10 @@ export const habitRegistry: HabitDefinition[] = [
     entries: writing,
   },
   {
-    id: 'date-night',
-    label: 'date night',
-    category: 'relationships',
-    status: 'active',
-    entries: dateNight,
-  },
-  {
-    id: 'family-call',
-    label: 'family call',
-    category: 'relationships',
-    status: 'active',
-    entries: familyCall,
-  },
-  {
-    id: 'weigh-in',
-    label: 'weigh in',
-    category: 'health',
-    status: 'active',
-    entries: weighIn,
-  },
-  {
-    id: 'srs-cards',
-    label: 'srs cards',
+    id: 'spaced-repetition',
+    label: 'spaced repetition',
     category: 'learning',
     status: 'active',
-    entries: srsCards,
+    entries: spacedRepetition,
   },
 ];

@@ -13,13 +13,7 @@
       "runs",
       "strength"
     ],
-    "tier2": [
-      "writing",
-      "date-night",
-      "family-call",
-      "weigh-in",
-      "srs-cards"
-    ]
+    "tier2": ["writing", "spaced-repetition", "hara-hachi-bu"]
   },
   "weeks": [],
   "statusKeys": [

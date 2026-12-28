@@ -19,16 +19,12 @@
     "plyometrics": "plyometrics",
     "writing": "writing",
     "write": "writing",
-    "date": "date-night",
-    "date-night": "date-night",
-    "call": "family-call",
-    "family-call": "family-call",
-    "weigh-in": "weigh-in",
-    "weigh": "weigh-in",
-    "srs": "srs-cards",
-    "cards": "srs-cards",
     "hara-hachi-bu": "hara-hachi-bu",
-    "diet": "hara-hachi-bu"
+    "diet": "hara-hachi-bu",
+    "srs": "spaced-repetition",
+    "cards": "spaced-repetition",
+    "spaced-repetition": "spaced-repetition",
+    "anki": "spaced-repetition"
   },
   "weeklyTargets": {
     "sunscreen": 6,
@@ -41,11 +37,8 @@
     "back-workout": 2,
     "abs-workout": 2,
     "writing": 2,
-    "date-night": 1,
-    "family-call": 2,
-    "weigh-in": 3,
-    "srs-cards": 3,
-    "hara-hachi-bu": 5
+    "hara-hachi-bu": 5,
+    "spaced-repetition": 3
   },
   "goals": {
     "research": ["study-ml"],
@@ -60,8 +53,7 @@
       "abs-workout"
     ],
     "writing": ["writing"],
-    "relationships": ["date-night", "family-call"],
-    "nutrition": ["weigh-in", "hara-hachi-bu"]
+    "nutrition": ["hara-hachi-bu"]
   },
   "researchLog": "../machine-learning-research/research/virtual-cell-research/research-log.md"
 }
