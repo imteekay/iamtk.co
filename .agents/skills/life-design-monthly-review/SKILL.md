@@ -14,7 +14,7 @@ Plan: `docs/life-design-2027.md` (sections 3, 4, 7). Template: `data/life-design
 ## Steps
 
 1. Month = `YYYY-MM` (default: the month containing today).
-2. From `iamtk.co` run `node scripts/life-design/review.mjs --month YYYY-MM` for habit rollups and goal statuses. Read that month's rows in `data/life-design/scorecard-2027.json` for weekly status trends and decisions, and `data/life-design/reviews/` weekly files for context.
+2. From `iamtk.co` run `node scripts/life-design/review.mjs --month YYYY-MM` for habit rollups and goal statuses. Read that month's rows in `data/life-design/scorecard-2027.json` for weekly status trends and decisions, and `data/life-design/reviews/` weekly files for context. Read that month's `data/life-design/plans/YYYY-Www.md` files: list the finance/film resources studied, clips shot, planned vs done, and what was carried over repeatedly.
 3. Compare each habit to its Q1 target and the Q4 2026 baseline table in the plan (sunscreen 83%, water 77%, moisturizer 72%, reading 71%, study ml 61%, workouts ~55%, running 50%, meditation 9%).
 4. Count outputs from files: research-log entries, paper notes (`machine-learning-research/research/virtual-cell-research/02-paper-notes`), experiments logged, posts shipped (`content/`, `medicine-research/02-posts`). If a repo is missing, say so.
 5. Ask the user in one short message: area scores 1-10 (research, work, core habits, writing, girlfriend, family, nutrition), Dexter / CES-NPS / speed-up milestones, weight trend (optional), and whether any time block kept failing.
