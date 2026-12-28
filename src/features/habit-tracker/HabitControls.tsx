@@ -117,6 +117,7 @@ const CATEGORIES: CategoryFilter[] = [
   'fitness',
   'learning',
   'mindfulness',
+  'relationships',
 ];
 
 type HabitControlsProps = {
