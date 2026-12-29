@@ -2,10 +2,9 @@ import type { CSSProperties } from 'react';
 
 import type { NextPage } from 'next';
 
-import { BackLink } from 'Base/components/BackLink';
 import { Head } from 'Base/components/Head';
-import { Title } from 'Base/components/Title';
 import { Shelf } from 'Home/components/Bookshelf/Shelf/Shelf';
+import { books } from 'data/bookshelf/books';
 
 const Page: NextPage = () => (
   <>
@@ -17,11 +16,9 @@ const Page: NextPage = () => (
     <main id="main">
       <div
         className="content"
-        style={{ '--content-max-width': 'var(--wide-width)' } as CSSProperties}
+        style={{ '--content-max-width': '1100px' } as CSSProperties}
       >
-        <BackLink href="/library" label="Library" />
-        <Title text="Bookshelf" />
-        <Shelf />
+        <Shelf books={books} />
       </div>
     </main>
   </>

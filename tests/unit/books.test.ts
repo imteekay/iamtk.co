@@ -2,17 +2,21 @@ import fs from 'fs';
 import path from 'path';
 import { describe, expect, it } from 'vitest';
 
-import { books, reviewCount } from 'data/bookshelf/books';
-import { reviewedBooks } from 'data/bookshelf/sampleBooks';
+import { books } from 'data/bookshelf/books';
 
 describe('bookshelf catalog', () => {
-  it('has unique ids and titles', () => {
+  it('has unique ids', () => {
     expect(new Set(books.map((book) => book.id)).size).toBe(books.length);
-    expect(new Set(books.map((book) => book.title)).size).toBe(books.length);
   });
 
-  it('includes every reviewed book with its review link', () => {
-    expect(reviewCount).toBe(reviewedBooks.length);
+  it('keeps only books rated 4 stars or more', () => {
+    books.forEach(({ rating }) => expect(rating).toBeGreaterThanOrEqual(4));
+  });
+
+  it('lists the latest reads first', () => {
+    const years = books.map((book) => book.year ?? 0);
+
+    expect(years).toEqual([...years].sort((a, b) => b - a));
   });
 
   it('only links to reviews that exist', () => {

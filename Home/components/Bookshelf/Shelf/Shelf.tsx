@@ -1,15 +1,23 @@
-import { type KeyboardEvent, useRef, useState } from 'react';
+import {
+  type KeyboardEvent,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 
 import styled from '@emotion/styled';
 import { flushSync } from 'react-dom';
 
 import { BookDetails } from './BookDetails';
-import { BOARD_HEIGHT, ROW_HEIGHT, Spine } from './Spine';
+import { Bookcase } from './Bookcase';
+import { Sidebar } from './Sidebar';
+import { Spine } from './Spine';
+import { arrange } from './arrange';
 import { desktopHover, desktopHoverQuery } from './media';
-import { books } from 'data/bookshelf/books';
+import type { ShelfBook } from 'data/bookshelf/books';
 
 const DETAILS_ID = 'book-details';
-const BOARD_TOP = ROW_HEIGHT - BOARD_HEIGHT;
 
 const Layout = styled.section`
   /* Room to scroll the last row above the bottom sheet. */
@@ -19,8 +27,9 @@ const Layout = styled.section`
 
   ${desktopHover} {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 280px;
-    gap: var(--space-5);
+    grid-template-columns: 120px minmax(0, 480px) 300px;
+    justify-content: center;
+    gap: var(--space-6);
 
     &[data-open='true'] {
       padding-bottom: 0;
@@ -28,46 +37,60 @@ const Layout = styled.section`
   }
 `;
 
-// Each item is exactly one row tall, so the repeating background draws a board
-// under every row however the spines wrap.
-const Books = styled.ul`
-  display: flex;
-  flex-wrap: wrap;
-  align-content: flex-start;
-  align-self: start;
-  column-gap: 2px;
-  margin: 0;
-  padding: 0 var(--space-3);
-  list-style: none;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  background: repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    var(--color-surface) ${BOARD_TOP}px,
-    var(--color-border-strong) ${BOARD_TOP}px,
-    var(--color-border-strong) ${BOARD_TOP + 3}px,
-    var(--color-surface-hover) ${BOARD_TOP + 3}px,
-    var(--color-surface-hover) ${ROW_HEIGHT}px
-  );
-`;
-
-const Slot = styled.li`
-  display: flex;
-  align-items: flex-end;
-  height: ${ROW_HEIGHT}px;
-  margin: 0;
-  padding-bottom: ${BOARD_HEIGHT}px;
-`;
-
 const isDesktopHover = () => window.matchMedia(desktopHoverQuery).matches;
 
-export function Shelf() {
+export function Shelf({ books }: { books: ShelfBook[] }) {
+  const bays = useMemo(() => arrange(books), [books]);
+  const years = useMemo(
+    () =>
+      Array.from(new Set(books.flatMap((book) => book.year ?? []))).sort(
+        (a, b) => b - a,
+      ),
+    [books],
+  );
+  const [year, setYear] = useState<number | null>(null);
   const [active, setActive] = useState(0);
   const [pinned, setPinned] = useState(false);
   const [open, setOpen] = useState(false);
   const spines = useRef<(HTMLButtonElement | null)[]>([]);
   const closeButton = useRef<HTMLButtonElement>(null);
+
+  /** Positions of the books the year filter lets through. */
+  const shown = books.flatMap((book, index) =>
+    year === null || book.year === year ? [index] : [],
+  );
+
+  // The year lives in the URL hash, so a filtered shelf can be shared.
+  useEffect(() => {
+    function readHash() {
+      const hash = Number(window.location.hash.slice(1));
+      const next = years.includes(hash) ? hash : null;
+
+      setYear(next);
+      setPinned(false);
+      setOpen(false);
+      setActive(
+        Math.max(
+          0,
+          books.findIndex((book) => next === null || book.year === next),
+        ),
+      );
+    }
+
+    readHash();
+    window.addEventListener('hashchange', readHash);
+    return () => window.removeEventListener('hashchange', readHash);
+  }, [books, years]);
+
+  function selectYear(next: number | null) {
+    window.location.hash = next === null ? '' : String(next);
+  }
+
+  /** The neighbor among the shown books, wrapping at both ends. */
+  function step(from: number, by: number) {
+    const position = shown.indexOf(from) + by;
+    return shown[(position + shown.length) % shown.length];
+  }
 
   function dismiss() {
     setPinned(false);
@@ -109,16 +132,16 @@ export function Shelf() {
     const current = spines.current.indexOf(event.target as HTMLButtonElement);
     if (current === -1) return;
 
-    const next = {
-      ArrowLeft: current - 1,
-      ArrowRight: current + 1,
-      Home: 0,
-      End: books.length - 1,
-    }[event.key];
-    if (next === undefined) return;
+    const moves: Record<string, (() => number) | undefined> = {
+      ArrowLeft: () => step(current, -1),
+      ArrowRight: () => step(current, 1),
+      Home: () => shown[0],
+      End: () => shown[shown.length - 1],
+    };
+    const index = moves[event.key]?.();
+    if (index === undefined) return;
 
     event.preventDefault();
-    const index = (next + books.length) % books.length;
     setActive(index);
     setPinned(false);
     spines.current[index]?.focus();
@@ -126,15 +149,25 @@ export function Shelf() {
 
   return (
     <Layout aria-label="Bookshelf" data-open={open} onKeyDown={onKeyDown}>
-      <Books aria-label="Books">
-        {books.map((book, index) => (
-          <Slot key={book.id}>
+      <Sidebar years={years} selected={year} onSelect={selectYear} />
+      <Bookcase
+        bays={bays}
+        renderSpine={(volume, pose, style) => {
+          const { book, index } = volume;
+          const filteredOut = year !== null && book.year !== year;
+
+          return (
             <Spine
-              book={book}
+              key={book.id}
+              volume={volume}
+              pose={pose}
+              style={style}
               ref={(element) => {
                 spines.current[index] = element;
               }}
               tabIndex={active === index ? 0 : -1}
+              disabled={filteredOut}
+              data-picked={year !== null && !filteredOut}
               data-active={active === index}
               data-open={open && active === index}
               aria-pressed={(pinned || open) && active === index}
@@ -150,15 +183,25 @@ export function Shelf() {
               }}
               onClick={(event) => select(index, event.detail === 0)}
             />
-          </Slot>
-        ))}
-      </Books>
+          );
+        }}
+      />
       <BookDetails
         id={DETAILS_ID}
         ref={closeButton}
         book={books[active]}
         open={open}
         onClose={dismiss}
+        position={[
+          year ?? books[active].year,
+          `${shown.indexOf(active) + 1} / ${shown.length}`,
+        ]
+          .filter(Boolean)
+          .join(' · ')}
+        onStep={(by) => {
+          setPinned(false);
+          setActive(step(active, by));
+        }}
       />
     </Layout>
   );

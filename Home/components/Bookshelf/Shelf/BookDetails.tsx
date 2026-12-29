@@ -32,9 +32,9 @@ const Panel = styled.aside`
       z-index: auto;
       align-self: start;
       max-height: calc(100vh - var(--navbar-height) - var(--space-6));
-      padding: var(--space-4);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius);
+      padding: 0;
+      border: 0;
+      background: none;
       box-shadow: none;
     }
   }
@@ -70,7 +70,7 @@ const Cover = styled.div`
   line-height: 1.4;
   text-align: center;
   overflow-wrap: anywhere;
-  box-shadow: inset 6px 0 6px -3px rgb(0 0 0 / 35%), var(--shadow-float);
+  box-shadow: inset 6px 0 6px -3px var(--color-overlay), var(--shadow-float);
 
   /* The bottom sheet is short, so it goes straight to the text. */
   ${desktopHover} {
@@ -96,9 +96,31 @@ const Rating = styled.p`
   color: var(--color-accent);
 `;
 
+const Browse = styled.div`
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+
+  button {
+    padding: var(--space-1) var(--space-2);
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: var(--text-base);
+    cursor: pointer;
+  }
+`;
+
 const Summary = styled.p`
   margin: var(--space-3) 0 0;
   font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+  white-space: pre-line;
 `;
 
 const Links = styled.p`
@@ -114,12 +136,18 @@ type Props = {
   book: ShelfBook;
   open: boolean;
   onClose: () => void;
+  /** Where this book sits among those shown, e.g. "2025 3 / 12". */
+  position: string;
+  onStep: (by: number) => void;
 };
 
 export const BookDetails = forwardRef<HTMLButtonElement, Props>(
-  function BookDetails({ id, book, open, onClose }, closeRef) {
+  function BookDetails(
+    { id, book, open, onClose, position, onStep },
+    closeRef,
+  ) {
     return (
-      <Panel id={id} data-open={open} aria-label="Book details">
+      <Panel key={book.id} id={id} data-open={open} aria-label="Book details">
         <Close
           ref={closeRef}
           type="button"
@@ -140,19 +168,36 @@ export const BookDetails = forwardRef<HTMLButtonElement, Props>(
           <Author>{book.author}</Author>
           {book.rating ? (
             <Rating role="img" aria-label={`${book.rating} out of 5 stars`}>
-              {'★'.repeat(book.rating) + '☆'.repeat(5 - book.rating)}
+              {'★'.repeat(Math.floor(book.rating)).padEnd(5, '☆')}
             </Rating>
           ) : null}
-          {book.summary ? <Summary>{book.summary}</Summary> : null}
+          <Browse>
+            <button
+              type="button"
+              aria-label="Previous book"
+              onClick={() => onStep(-1)}
+            >
+              ←
+            </button>
+            <span>{position}</span>
+            <button
+              type="button"
+              aria-label="Next book"
+              onClick={() => onStep(1)}
+            >
+              →
+            </button>
+          </Browse>
+          {book.myReview || book.summary ? (
+            <Summary>{book.myReview ?? book.summary}</Summary>
+          ) : null}
           <Links>
             {book.review ? (
               <Link href={book.review.href}>{book.review.label}</Link>
             ) : null}
-            {book.goodreadsHref ? (
-              <a href={book.goodreadsHref} target="_blank" rel="noreferrer">
-                Goodreads
-              </a>
-            ) : null}
+            <a href={book.goodreadsHref} target="_blank" rel="noreferrer">
+              Goodreads
+            </a>
           </Links>
         </div>
       </Panel>

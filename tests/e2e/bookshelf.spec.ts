@@ -1,10 +1,16 @@
 import { books } from '../../data/bookshelf/books';
 import { devices, expect, type Page, test } from '@playwright/test';
 
-const [first, second, third] = books;
+const first = books[0];
+const [second, third] = books.filter((book) =>
+  book.review?.href.startsWith('/bookshelf/'),
+);
 
 const spine = (page: Page, book: typeof books[number]) =>
-  page.getByRole('button', { name: `${book.title}, ${book.author}` });
+  page.getByRole('button', {
+    name: `${book.title}, ${book.author}`,
+    exact: true,
+  });
 
 const details = (page: Page) =>
   page.getByRole('complementary', { name: 'Book details' });
@@ -19,7 +25,7 @@ test.describe('Bookshelf on desktop', () => {
 
   test('shows every book and previews on hover', async ({ page }) => {
     const spines = page
-      .getByRole('list', { name: 'Books' })
+      .getByRole('group', { name: 'Books' })
       .getByRole('button');
     await expect(spines).toHaveCount(books.length);
     await expect(heading(page, first.title)).toBeVisible();
@@ -44,11 +50,25 @@ test.describe('Bookshelf on desktop', () => {
     await expect(heading(page, first.title)).toBeVisible();
   });
 
+  test('filters by the year a book was read', async ({ page }) => {
+    const year = first.year!;
+    const other = books.find((book) => book.year && book.year !== year)!;
+
+    await page
+      .getByRole('navigation', { name: 'Filter by reading year' })
+      .getByRole('button', { name: String(year) })
+      .click();
+
+    await expect(page).toHaveURL(new RegExp(`#${year}$`));
+    await expect(spine(page, other)).toBeDisabled();
+    await expect(spine(page, first)).toBeEnabled();
+  });
+
   test('moves between books with the arrow keys', async ({ page }) => {
     await spine(page, first).focus();
     await page.keyboard.press('ArrowRight');
-    await expect(spine(page, second)).toBeFocused();
-    await expect(heading(page, second.title)).toBeVisible();
+    await expect(spine(page, books[1])).toBeFocused();
+    await expect(heading(page, books[1].title)).toBeVisible();
 
     await page.keyboard.press('End');
     await expect(spine(page, books[books.length - 1])).toBeFocused();
