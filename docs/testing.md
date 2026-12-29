@@ -35,6 +35,7 @@ Configured in `vitest.config.mjs` with `tests/setup.ts` and `tests/vitest-dom.d.
 - `marks.test.ts` — domain icon detection, PDF/image matching, internal/GitHub opt-out, and mark precedence.
 - `triangle.test.ts` — hover-triangle geometry (`aiming`) for LinkPopup pointer intent.
 - `getPaths.test.ts` & `getPostMetadata.test.ts` — static path discovery and metadata loading across EN and `pt-BR`.
+- `books.test.ts` — shelf catalog ids are unique and review links resolve to content.
 - `components.test.tsx` — React Testing Library checks for `BackLink`, `Title`, `PostAndDate`, and `Footer`.
 
 ### End-to-end tests (`tests/e2e/`)
@@ -42,14 +43,15 @@ Configured in `vitest.config.mjs` with `tests/setup.ts` and `tests/vitest-dom.d.
 Configured in `playwright.config.ts`, which starts `yarn start -H 127.0.0.1 -p 3000`:
 
 - `navigation.spec.ts` — Home landmarks, `/writings` (sourced directly from `postsList.ts`), `/series` (sourced from `seriesList.ts`), `/habit-tracker`, and `/commonplace` search & topic navigation.
-- `bookshelf.spec.ts` — `/bookshelf` accessible fallback with WebGL disabled via `page.addInitScript`, review detail panel, custom essay/series links, and Escape / button focus restoration.
+- `bookshelf.spec.ts` — `/bookshelf` shelf: hover preview, click to pin, keyboard navigation, review links, and the touch bottom sheet.
+- `legacy-bookshelf.spec.ts` — `/legacy-bookshelf` (3D shelf) accessible fallback with WebGL disabled via `page.addInitScript`, review detail panel, custom essay/series links, and Escape / button focus restoration.
 - `theme-and-search.spec.ts` — Display Settings dark/light mode persistence across reloads and `kbar` command palette search & navigation.
 - `link-popup.spec.ts` — internal page preview, external card popup with site icon, pin/maximize/restore/collapse controls, header link exclusion, and Settings opt-out.
 
 ## Writing flake-free specs
 
 - **No arbitrary sleeps:** Never use `waitForTimeout` / fixed delays. Rely on Playwright web-first assertions (`await expect(locator).toBeVisible()`, `toHaveAttribute()`, `toHaveCount()`).
-- **Single source of truth for content assertions:** Import real data lists (`postsList`, `seriesList`, `reviewedBooks`) rather than duplicating hardcoded slug arrays that drift.
+- **Single source of truth for content assertions:** Import real data lists (`postsList`, `seriesList`, `books`) rather than duplicating hardcoded slug arrays that drift.
 - **Query by accessibility roles and semantic attributes:** Prefer `getByRole`, `getByLabel`, `getByPlaceholder`, and stable `href`/`data-*` selectors over brittle CSS class chains.
 
 ## Continuous Integration

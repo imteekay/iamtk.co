@@ -1,0 +1,911 @@
+[
+  {
+    "goodreadsId": 24453082,
+    "title": "Big Magic: Creative Living Beyond Fear",
+    "author": "Elizabeth Gilbert",
+    "rating": 4.25,
+    "pages": 276,
+    "year": 2026,
+    "review": "A very honest discussion about the creative process and how to deal with everything that comes with living creatively. Living that way, you need to be very open. Open to giving 100% of yourself and still failing. Open to doing the work even when you're scared. Open to persisting even when your progress is too slow. Open to loving your game. For most of the things in life, you don't actually need permission to do the thing, or to be that person. Curiosity has zero gatekeepers. There's an entire chapter she wrote about the permission to do the work or to be that professional. For people who are stuck in this mindset, this could be the right message to break these limiting beliefs. But even if you're not living a creative life, we can still extract those ideas and transfer them to other lifestyles.\n\nIt felt like a great friend, not only giving you advice, but encouraging you to play your game, with or without fear, just enjoying what you love doing, with the possibility of failure, but the courage to give 100% of yourself nevertheless."
+  },
+  {
+    "goodreadsId": 54785515,
+    "title": "Four Thousand Weeks: Time Management for Mortals",
+    "author": "Oliver Burkeman",
+    "rating": 4.25,
+    "pages": 245,
+    "year": 2026,
+    "review": "It felt like a mix of a meditation and a philosophy book about how to live the finite time we have in life. As someone who is always looking for ways to do more and be more productive, I found this book quite helpful in painting a whole new perspective on how to think about time, especially because \"productivity is a trap\". Not because it's not good or doesn't work. It's because it works, and \"paradoxically you feel busier, more anxious, and somehow emptier as a result\". I also liked the \"tools\" he mentioned for thinking about embracing finitude, especially how to adopt a fixed-volume approach to productivity, how to serialize (one big project at a time - especially in this age when computers can do so much in parallel), and how to celebrate the \"done\" rather than complaining about what is missing in your previous to-do list."
+  },
+  {
+    "goodreadsId": 11797471,
+    "title": "The Idea Factory: Bell Labs and the Great Age of American Innovation",
+    "author": "Jon Gertner",
+    "rating": 4.5,
+    "pages": 432,
+    "year": 2026,
+    "review": "Tremendous book. As always, what makes a company interesting is the people working there. The ones who lead and achieve great things. Bell Labs operated in a very different way compared to any other corporate job. Their approach was to focus on research to advance science, targeting especially the communication system. You have physicists, chemists, computer scientists, and mathematicians, all working separately and together simultaneously. Separately because each one of them had their own big projects, but together because there was a whole lot of collaboration through meetings, technical discussions, and intersection of scientific knowledge. The book talks about the company, how it worked, how it operated, and then shows the most interesting work and projects and a mini-biography of the people behind it.\n\nIn some ways, I think AI Labs are trying to operate with the same approach Bell Labs did. Even using the same terminology like \"Member of Technical Staff\" for people who worked at the Labs. I quite like this terminology because it doesn't add constraints and limitations on what you can actually do. You don't put yourself in a box like \"I'm a mathematician, and I only do math\", but more towards \"we have some interesting problems and projects to work on; I will solve them\". It doesn't matter if your tool is software, machine learning, chemistry, or physics. You want to solve the problem.\n\nHopefully, someday, if we actually don't have it yet, it would be amazing to have a \"Bell Labs for biotech\", where we advance the science of medicine, healthcare, and biology."
+  },
+  {
+    "goodreadsId": 32899495,
+    "title": "Hands-On Machine Learning with Scikit-Learn and TensorFlow",
+    "author": "Aurélien Géron",
+    "rating": 4,
+    "pages": 450,
+    "year": 2026,
+    "review": "This is a good book on practical machine learning. Even though the book briefly explains the theory behind each topic (ML problems, algorithms, techniques, optimizations), the main focus is to provide the code and notebooks to follow, so you can practice and visualize how they work. This is especially a great book for people who have already learned the theory and want to be more hands-on, and people who like a project-based learning experience.\n\nThis version was written in TensorFlow, but (most of) the concepts are still learnable and translatable to PyTorch and JAX. There's a new version in PyTorch with updated content. I would suggest reading the new updated version instead of this one, though."
+  },
+  {
+    "goodreadsId": 40230101,
+    "title": "The Mamba Mentality: How I Play",
+    "author": "Kobe Bryant",
+    "rating": 4,
+    "pages": 208,
+    "year": 2026,
+    "review": "\"There's something about being in a big arena when no one else is there\" — This quote got me. Even when I'm sharing my learning journey publicly, it doesn't show the whole story. I feel great when I'm on my own, just practicing, studying, learning, honing and improving my game. Because when the opportunity appears, I'll be ready.\n\n\"I play to figure things out. I play to learn something.\" — I always liked how elite athletes approach their game, how they practice to perform at game time. Kobe didn't just improve his game. He learned the game of competition. You can see in the book how he describes each player he played against, their strengths and weaknesses, and how he practiced to fill the gaps and become a more complete basketball player.\n\nYou should have no fear when it comes to your game: \"If I wanted to implement something new into my game, I'd see it and try incorporating it immediately. I wasn't scared of missing, looking bad, or being embarrassed. [...] I always focused on the fact that I had to try something to get it, and once I got it, I'd have another tool in my arsenal\". Better: You should use new ideas to become even better.\n\nThe photography is amazing."
+  },
+  {
+    "goodreadsId": 216848047,
+    "title": "AI Engineering: Building Applications with Foundation Models",
+    "author": "Chip Huyen",
+    "rating": 4,
+    "pages": 532,
+    "year": 2026,
+    "review": "Coming from a person who built agents and shipped them to production, I can say it's a good conceptual book, meaning it is good at showing and explaining AI and agents' techniques, but it lacks how it should be implemented and more detailed examples or case studies. Example: I could understand what the evaluation process for agents is, but it was not enough to implement one from scratch and improve it.\n\nIn retrospect, I think this is the kind of book that is more valuable in two cases:\n1. Review concepts\n2. Go straight to the topic you need (e.g. you're implementing offline/online evals for your agent; you'll gain a lot of valuable insights if you read the \"Evaluation Methodology\" and \"Evaluate AI Systems\" chapters)\n\nI'm not saying it's not worth reading it cover to cover, but in my opinion, it's more valuable approaching in these case scenarios. If possible, I would pair it with building simple examples (e.g. ADK, Langfuse guides) to visually understand the concepts you are learning in practice.\n\nThat said, the two most interesting chapters for me were \"RAG\", \"Finetuning\", \"Evaluation Methodology\", \"Evaluate AI Systems\". They are a great backbone for agent iteration improvement. A bit biased, because they were the exact topics I was working on at the time."
+  },
+  {
+    "goodreadsId": 246358670,
+    "title": "The Book of Elon: A Guide to Purpose and Success",
+    "author": "Eric Jorgenson",
+    "rating": 4,
+    "pages": 371,
+    "year": 2026,
+    "review": "It's less about a biography and more about timeless ideas. If you separate the art from the artist and focus on the ideas, there are many interesting insights you can steal and apply in your life.\n\nI found these ideas quite useful:\n\n- About The Algorithm (Try to Delete the Part or Process → Simplify → Accelarate/Optimize → Automate): as engineers, we learn that \"premature optimization is the root of all evil\", because we waste enormous amounts of time and effort optimizing things that shouldn't be there in the first place or they are actually not a bottleneck at all. If we simplify and cut all the distractions, we have the main workflow we should be optimizing and then automating. Simplicity creates both reliability and low cost.\n- About self-improvement: You can teach yourself anything. Read widely; talk to experts. Assume you are wrong, then aspire to be less wrong. You are capable of more than you think. Keep pushing; Teach yourself about good taste, train yourself to notice what makes something beautiful\n- About building things: Prototypes are proof, especially in the AI age, where the distance between ideas and execution is narrowing; Refinement and iterations are differentiators; Focus on one metric to optimize to; For impossible problems/solutions, break down into small pieces and start by asking \"What would it take?\". This helps frame the problem/solution into manageable solutions.\n- About Purpose: Increase the odds of the future being good. Time is a scarce resource; you need a sense of urgency to make something important happen"
+  },
+  {
+    "goodreadsId": 209234015,
+    "title": "Build a Large Language Model",
+    "author": "Sebastian Raschka",
+    "rating": 4,
+    "pages": 400,
+    "year": 2026,
+    "review": "I quite liked going through the whole process of building an LLM from scratch, understanding each concept from theory to practice, from the beginning with tokenization and embeddings, to the advanced stuff with causal multi-head attention, pretraining, and finetuning. \n\nThe book was very heavy on the implementation side, and even though it presents some of the concepts before/while implementing them, I think it could be even better if theory was added to the book to complement the practical parts.\n\nBecause I noticed this 'hole' in the book, I started watching the \"Language Modeling from Scratch\" to complement what I was missing. It turns out, both together are a nice combo to really understand foundation models, how to train them, and go deep into technical concepts from hardware (GPU, kernel) to software (tokenization, embeddings, attention, pretraining, finetuning).\n\nI was able to do a lot of experiments and build my own GPT model. I also wrote a piece about what I've learned through the journey: Self-Attention, Foundation Models, and the GPT Architecture from Scratch."
+  },
+  {
+    "goodreadsId": 530415,
+    "title": "The Art of Doing Science and Engineering: Learning to Learn",
+    "author": "Richard Hamming",
+    "rating": 4,
+    "pages": 376,
+    "year": 2026,
+    "review": "The idea of the book is to teach people meta-concepts and styles of thinking to help them prepare themselves to be successful in their careers. There are many anecdotes to illustrate each concept/chapter, especially stories from Bell Labs (which made me interested in the The Idea Factory book again).\n\nThe part I felt like a good introduction to computer science, where he talks about orientation and the history of computers (Hardware, Software, Applications). Nothing really new if you come from a CS background.\n\nThe second part focuses on information, communication, and finding a signal in noise. I quite liked the simulation chapters, which are faster, cheaper, and safer than real-world experiments, something that can be applied to any field: think about the small experiment you can try to prove your hypothesis, and extract value from it.\n\nThe last part was the best one, especially the chapters where he talks about systems engineering. A classic error in engineering is \"sub-optimization\"—optimizing one component so much that it degrades the performance of the whole system. Systems engineering teaches us to think broadly and have a big picture rather than just optimizing small components of a project (or life in general).\n\nAnd the best chapter is the last one: You and Your Research.\n\nAsking \"Why aren't you working on the most important problems in your field?\", Hamming argues that most people waste their lives on safe, minor problems because they lack the courage to fail at great ones. Use a dedicated time for \"Great Thoughts\", to think about ideas and the problems you really want to focus on. You need to prepare for your future. As he mentions time after time, \"Luck favours the prepared mind\"."
+  },
+  {
+    "goodreadsId": 212806718,
+    "title": "The 5 Types of Wealth: A Transformative Guide to Design Your Dream Life",
+    "author": "Sahil Bloom",
+    "rating": 4,
+    "pages": 400,
+    "year": 2026,
+    "review": "I enjoyed this book more than I thought. It's a compilation of well-known self-improvement advice, but the core idea of this book is not the advice per se, but how to use a system to follow them, and accomplish a wealthy life.\n\nThe book is broken down into 5 types of wealth: time, social, mental, physical, and financial. And then, each chapter:\n- Starts with a story, similar to any self-help book. It's good to give context to the wealth type and serve as motivation, but if you have already heard about the topic, it's skippable\n- Explains the 3 pillars behind the wealth type. e.g., Time wealth: awareness (memento mori), attention (focus, remove distractions), control (freedom to own your time)\n- Gives a wealth guide: shows what the goals and anti-goals are, and how to handle them, and is full of advice on each pillar\n- Shows a summary of the wealth type so you can use it as your system\n\nAfter reading the pillars and the guide explanations, the goal is to review the summary and adjust your system to improve each type of wealth."
+  },
+  {
+    "goodreadsId": 228440534,
+    "title": "AI and ML for Coders in PyTorch: A Coder's Guide to Generative AI and Machine Learning",
+    "author": "Laurence Moroney",
+    "rating": 4,
+    "pages": 442,
+    "year": 2026,
+    "review": "I was looking for a good book to apply PyTorch knowledge to projects and this is definitely one of the best ones I read so far. The language is simple and accessible, like reading a blog post. It's targeted to software engineers, so it has a lot of code in it, and each chapter's project shows an important concept in PyTorch, which was what I was looking for.\n\nIf you are a software engineer, this book is for you, because despite having a bit of theory, there are a lot of coding and practical projects, so we get to learn by doing. It's a good starting point to learn practical deep learning.\n\nBecause I come from a more theoretical ML background, I didn't miss the heavy ML theory. But if you haven't read much about ML theory, I recommend pairing it with another theory book or course, because it doesn't go deep into ML theory and focuses more on the code. Good candidates are \"Understanding Deep Learning\" and the \"Deep Learning Specialization\" by Coursera.\n\nAnother thing I think could be better is the fact that I needed to keep going back and forth between the book and the notebooks. The book should have a more complete code, making it less confusing and easier to understand, without relying on the github notebooks."
+  },
+  {
+    "goodreadsId": 223853703,
+    "title": "Deep Learning for Biology: Harness AI to Solve Real-World Biology Problems",
+    "author": "Charles Ravarani",
+    "rating": 5,
+    "pages": 434,
+    "year": 2026,
+    "review": "I absolutely loved reading this book. It's challenging, opened my eyes to many problems in Biology and how I can use Deep Learning for those challenges. It has a ton of theory and code, which is a great balance between giving the building blocks of (biology and ML) knowledge and very practical projects.\n\nI highly recommend it for people who are interested in the intersection of ML and biology/medicine. It always covers 3 important parts: A biology primer, an ML primer, and the data problem we will be solving in each chapter.\n\nThese are topics in biology covered:\n- Proteins\n- DNA\n- Drug-Drug Interaction\n- Skin Cancer\n- Spatial Organization in Cells\n\nThe ML topics covered:\n- Transformers and Multi-Head Attention\n- Latent Representation/Embeddings\n- Large Language Models\n- Convolutional Neural Networks\n- Graph Neural Networks\n- Autoencoders, Variational Autoencoders (VAEs), and Vector-Quantized Variational Autoencoders (VQ-VAEs)\n\nIt ends with a very insightful chapter about tips and tricks for Deep Learning in Biology\n- Debugging strategies\n- Common data issues\n- Biology-specific issues\n- Common model issues\n- Handling poor performance\n\nThe notebooks are easy to follow, especially if you run them yourself and get a sense of the data and the ML algorithms. If you have experience with any ML framework, you'll be fine, even though it's all written in Flax."
+  },
+  {
+    "goodreadsId": 60715378,
+    "title": "Designing Machine Learning Systems: An Iterative Process for Production-Ready Applications",
+    "author": "Chip Huyen",
+    "rating": 4,
+    "pages": 368,
+    "year": 2026,
+    "review": "Accessible, well-written, and it covers a complete workflow of ML systems. It has a strong theory about practical stuff in machine learning and data science in real-life production ML systems. A good theoretical ML book, but you still need to gain experience through code, projects, and put all the learnings into practice to make sense of some of the topics and gain proficiency.\n\nIf you are looking for a book to learn ML algorithms, Deep Learning, and practical projects, this is not the book to read (as stated in the book). But a great book to learn the step-by-step process of ML systems and processes, from data cleaning and data preprocessing to training and evaluating models, to infrastructure, deployment, and monitoring in production.\n\nSome tips on how to read it:\n\n- It looks like a detailed written version of the ML in Production by DeepLearning.ai, which is great too. I would also recommend pairing this book with the course to better visualize the theory.\n- I think it's a nice resource to read cover-to-cover, but also use as a reference to brush up on the topics and to help fill in the (knowledge) gaps as you grow as a data scientist/ML engineer.\n- ML is a fast-moving field. Most of the content remains valid, but like many books, it is not frequently updated. Another complementary, more-complete book that can be read afterwards is the ML System book."
+  },
+  {
+    "goodreadsId": 209564616,
+    "title": "Breakthrough: The Quest for Life-Changing Medicines",
+    "author": "William Pao",
+    "rating": 4,
+    "pages": 371,
+    "year": 2025,
+    "review": "This book reminds me of The Emperor of All Maladies, a masterpiece by Siddhartha Mukherjee, specifically the (meta) parts about science, and how this is constructed. It's hard to believe people spend years and sometimes decades to find a medicine that targets a specific disease. The amount of effort, energy, time, and resilience required to keep working, keep failing, and finally have a breakthrough is outstanding. On the other hand, it's fascinating how science is unpredictable and interdisciplinary: decades of work from multiple people that come together over time. As Teresa Klinowska says about iteration in the innovation process, \"These things don't come from nowhere. They come from good people having great ideas but working on knowledge accumulated in the past\".\n\nFrances Arnold: \"If you're going to change the world, you've got to try really different things.\" — in her The Nobel Prize interview. It's impressive how, in her speech and in the book, there are fearless and adventuresome people who come to the lab knowing nothing, and they learn, they try new things, and eventually, they change the world. Fascinating that sometimes we put barriers in front of us. A common one is adding pre-requisites to do work and research. Of course we need foundation knowledge, but we should just start, learn, and keep making progress on the fields we are interested about.\n\nThe last chapter about how to innovate is also interesting and worth reading for anyone in science."
+  },
+  {
+    "goodreadsId": 231980728,
+    "title": "Time is a Tool: How to Scale Your Company 10x Faster",
+    "author": "Benjamin Hardy",
+    "rating": 4,
+    "pages": 250,
+    "year": 2025,
+    "review": "The book is a combination of framework theory and interviews in the form of case studies. This is a follow-up of the \"The Science of Scaling\" book, stripping everything out and keeping only the topic of time, and it can be used as a tool to filter your present based on the future.\n\nThis framework is a really interesting idea that I'm still experimenting with.\n1. Think about a 10x goal: a goal so big that it requires a 'new you'. This will help filter out all the things that won't lead to the goal. In other words, it removes all the distractions.\n2. Going even further with setting extreme deadlines: with a big goal, with short deadlines helps us focus on the few paths that lead to the goal, creates urgency, accelerates our growth (because it requires a 'new you')\n\nBoth big goals and extreme deadlines help remove 80% of the things that are mere distractions or pure procrastination. They help us focus on what really matters, gain time, and make progress on goals. This is what I call 'productivity'. It's not about doing more or faster. It's about choosing the right pathway and really making progress on the things that matter to us."
+  },
+  {
+    "goodreadsId": 32710068,
+    "title": "鬼滅の刃 2 [Kimetsu no Yaiba 2]",
+    "author": "Koyoharu Gotouge",
+    "rating": 5,
+    "pages": 192,
+    "year": 2025
+  },
+  {
+    "goodreadsId": 32708007,
+    "title": "鬼滅の刃 1 [Kimetsu no Yaiba 1]",
+    "author": "Koyoharu Gotouge",
+    "rating": 5,
+    "pages": 197,
+    "year": 2025
+  },
+  {
+    "goodreadsId": 212659366,
+    "title": "The Science of Scaling: Grow Your Business Bigger and Faster Than You Think Possible",
+    "author": "Benjamin Hardy",
+    "rating": 4,
+    "pages": 256,
+    "year": 2025,
+    "review": "It kinda reminded me of the same ideas of his other books, which were also great:\n\n- Impossible/stretching goals: filter good-but-not-great paths out towards impossible goals. Focus on the few strategies, methods that would help accomplish those impossible goals. This topic is highly covered in the 10x is easier than 2x\n- Work on the 20% of the tasks that have 80% of the outcome\n- Redefine your identity: raise your floor by eliminating all the unnecessary components that won't help you achieve your goals\n\nThe most interesting part of the book was the idea of using \"time\" as a tool to weed out all the things that won't help you achieve a bold goal with an impossible deadline. Using time as a tool is an interesting framework because it builds this sense of urgency, keeping us on the right track (with the right tactics, methods, and paths) and motivated.\n\nThe rest of the book was not that interesting because I'm not running a business nor I'm a manager."
+  },
+  {
+    "goodreadsId": 232525570,
+    "title": "Advice on Upskilling",
+    "author": "Justin Skycak",
+    "rating": 4,
+    "pages": 271,
+    "year": 2025,
+    "review": "Fast paced, good advices, some are well known, especially if you are into self-help books like atomic habits, and productivity in general. What I liked the most are the ideas behind the science of learning, memorization, and retrieval/deliberate practice.\n\nFrom my notes, these are the best pieces of advice I wrote down, which can be very practical and used to improve ourselves.\n\nAbout mindset & productivity: making progress\n\n- Be disciplined, set up a habit, compound compound compound. If you continue to make short-term progress, the long-term will sort itself out.\n- Be extra consistent x extra time: The diﬀerence between 20 minutes 3 days per week and 30 minutes 4 days per week = Progressing twice as fast. That’s 60 versus 120 minutes every week. Up that to 40 minutes 5 days per week, and you’re nearly doubling again at 200 minutes per week.\n- Transformation Is Discomforting: To avoid the feeling of strain is to avoid the process of adaptation, and thus, to avoid performance improvement.\n- The parallel between Knowledge/mental and physical exercises is real. You need to be uncomfortable to make progress.\n- Time/Task management\n    - One main focus (workload equivalent to a full-time job)\n    - One semi-focus (workload equivalent to a part-time job),\n    - Everything else is a hobby with whatever time you have left over\n- Why intrinsic and extrinsic motivation are important\n    - Intrinsic motivation gets you working on interesting things with a unique perspective. Extrinsic motivation keeps you on the rails with your long-term goals and keeps you from falling victim to fascinating distractions.\n\nAbout math\n\n- Being rock-solid on the applied math that shows up all the time across all fields of engineering: linear algebra, calculus-based probability & statistics, algorithms, etc.\n- Having broad knowledge of advanced approaches to mathematical modeling: diﬀerential equations, machine learning\n- Going deep into mathematical modeling supporting the particular domains you're interested in.\n\nAbout elite performers\n\n- Elite performers combine 3 things: a more eﬃcient training environment, advantageous individual diﬀerences leading to more rapid skill acquisition, or by allocating way more of their time into training than is typical\n- The way they sustain such a high volume of work is by interleaving a wide variety of productive activities. They've gotten far enough in the skill domain that they're well past the narrow tree trunk of fundamentals, and now they have many diﬀerent branches they can be traveling outwards along.\n- Practice eﬀectively:\n    - 1) have some concrete way of measuring your progress\n    - 2) make sure that whatever you’re doing is actually increasing that progress\n    - 3) make sure that the progress is increasing fast enough that you’ll reach your goal in a reasonable (but realistic) amount of time.\n\nAbout Learning\n\n- Actively doing is the key to learning. Don't passively consume, actively do.\n- About the myth of passive/low-effort learning: A common theme in the science of learning is that eﬀective learning feels like a workout with a personal trainer. It should center around deliberate practice, a type of active learning in which individualized training activities are specially chosen to improve specific aspects of performance through repetition and successive refinement. These practice activities are done entirely for the purpose of pushing one’s limits and improving performance; consequently, they tend to be more eﬀortful and less enjoyable. Comfortable fluency in consuming information is not a proxy for actual learning.\n- The solution to forgetting is review (retrieval practice) – and not just passively re-ingesting information, but actively retrieving it, unassisted, from long-term memory.\n- Retrieval is the act of pulling information from long-term memory into working memory. Practicing retrieval under challenging but achievable conditions is what increases your ability to remember and use information.\n    - Pulling information from memory should feel challenging. Not feeling comfortable learning a new topic is natural\n- Whereas a beginner perceives individual isolated pieces of information, an expert perceives \"chunks\" of information organized into meaningful patterns and structures\n    - Building and interconnecting these chunks is related to the higher-order learning and encoding\n\nThe biggest misconception I had: \"If you don't realize that learning is memory, then you won’t realize that the most eﬀective way to learn is to use memory-supporting training techniques.  It’s easy to get confused, thinking: \"Truly understanding something is diﬀerent from just memorizing it, so learning doesn’t require memory-focused techniques like retrieval practice, spaced review, and interleaving (mixed practice). Those are about memorization, not true understanding.\" And if that’s what you think, then you'll likely shirk the hard work required to build memory, use fun/easy but ineﬀective training techniques instead, and end up not actually learning much.\"\n\nAbout risk\n\nAn underrated component of finding career fit is building enough savings to pursue opportunities where reward is uncertain."
+  },
+  {
+    "goodreadsId": 56645907,
+    "title": "Bourdain: The Definitive Oral Biography",
+    "author": "Laurie Woolever",
+    "rating": 4,
+    "pages": 442,
+    "year": 2025,
+    "review": "It's like a love letter in the form of a biography. A raw biography, peeling every layer of Bourdain. The good and the bad. The hero and the heroin, literally.\n\nIt's so cool and intimate to see your friends, colleagues, and family talking about you, how weird and cool you are.\n\nThe most interesting parts of the biography are the fact that he couldn't miss any opportunity. Actually, he didn't see things as \"opportunities\"; he saw them as adventures, and he couldn't miss that for nothing. One episode stroke to me when a director joked with him: \"Do you ever have people tag along?\" and he said back, \"Where do you want to go?\", then the director joked, \"Madagascar\" and he responded, \"When?\".\n\nIt inspires me to be present and enjoy every opportunity, or should I say \"adventure\", in my life.\n\nThe end of the book also taught me that if you want to have a great life, you need to have great people around you and remove all toxic, egoistic others. All his friends know what she did to him. She knows what she did. And he knew how it was going to end."
+  },
+  {
+    "goodreadsId": 56587388,
+    "title": "How the World Really Works: A Scientist's Guide to Our Past, Present and Future",
+    "author": "Vaclav Smil",
+    "rating": 5,
+    "pages": 326,
+    "year": 2025,
+    "review": "From time to time, I stumble upon books like this that make me question how and why I waste so much time with bad books and how I can find remarkable books like this one.\n\nThis is the kind of book that makes you smarter. It tries to explain the world from the ground up. From \"first principles\", as people would say. It's so interesting how it goes deeply into the most fundamental parts of the world like \"the most important materials\" like concrete (\"a world created by cement\". e.g. machines, buildings, roads, bridges), ammonia (\"the gas the feeds the world\" — without the nitrogen fertilizer, it would be impossible to feed at least 40 to 50% of today's nearlly 8 billion people).\n\nIt's very science-based, with many numbers and statistics, and shows how people are predicting a better future in terms of fossil fuel reduction and a greener world, but doesn't relate it to the fundamental parts of our economy and how everything works with the current infrastructure. It would need a deep transformation to match the current predictions.\n\nThe only thing I didn't like about the book was that he went in a very deep rabbit hole about \"risks\". It was difficult to engage in that topic, and to be honest, it didn't help me expand my understanding of the world."
+  },
+  {
+    "goodreadsId": 36302879,
+    "title": "まるごと 日本のことばと文化 初級2 A2 かつどう: Marugoto: Japanese Language and Culture Elementary 2 (A2) Katsudou",
+    "author": "国際交流基金",
+    "rating": 4,
+    "pages": 186,
+    "year": 2025
+  },
+  {
+    "goodreadsId": 55784796,
+    "title": "Tokyo Junkie: 60 Years of Bright Lights and Back Alleys . . . and Baseball",
+    "author": "Robert Whiting",
+    "rating": 4,
+    "pages": 384,
+    "year": 2025,
+    "review": "I don't know why I thought this was a history book about Tokyo, like a 'biography' or so. It turns out, even though it doesn't cover every bit of the history, it was a very interesting and entertaining way to talk about Japan. Mr. Whiting's storytelling is just brilliant. I loved how he intertwined his experience and adventures in Tokyo, like a memoir, and Japan's history since WWII, and used this combination to talk about Japanese culture, manners, and 'social rules'.\n\nIn terms of culture, coming from a Japanese family, most of the manners I already knew (and did myself), but it was fascinating how many interesting stories he could tell about Japanese culture through Yakuza (the biggest gang in Japan) and baseball. I don't even know and like gangs and baseball, but it was fascinating. I think he has a talent for getting in trouble and writing about these adventures. I'm looking forward to reading more of his books, especially 'Tokyo Underworld'."
+  },
+  {
+    "goodreadsId": 36239623,
+    "title": "Marugoto: Japanese language and culture Starter A1 Coursebook for communicative language competences",
+    "author": "The Japan Foundation",
+    "rating": 4,
+    "pages": 200,
+    "year": 2024
+  },
+  {
+    "goodreadsId": 52377625,
+    "title": "Deep Learning",
+    "author": "John D. Kelleher",
+    "rating": 4,
+    "pages": 296,
+    "year": 2024,
+    "review": "It was a great read, especially if you want to review Deep Learning concepts. It has good explanations and illustrations, but in my opinion, it's far from complete. If you are beginning with Deep Learning and Neural Networks, I suggest starting with Understanding Deep Learning because of better ML and math explanations and better illustrations. And then use this book as a spaced repetition tool to reinforce the DL concepts. The last chapter about the future of DL is great but also far from complete."
+  },
+  {
+    "goodreadsId": 123239515,
+    "title": "The AI Revolution in Medicine: GPT-4 and Beyond",
+    "author": "Peter Lee",
+    "rating": 4,
+    "pages": 304,
+    "year": 2024,
+    "review": "It depicts insightful ideas on how technologies like GPT-4, and similar ones, can revolutionize the healthcare and medicine ecosystem. It also provides important negative implications, especially in a consequent field such as healthcare. Even though it felt like an ad for chatgpt, I understand how this kind of technology can have a significant impact on people's health. It would feel incomplete if I had not read Deep Medicine by Eric Topol. Both together picture a pretty concrete overview of what we have ahead of us for the healthcare ecosystem going forward. There was a tiny chapter on the use of this technology in science, but I missed more ideas on this, especially in the intersection of life science, medicine, and AI, and how it's and can contribute in the future."
+  },
+  {
+    "goodreadsId": 41744010,
+    "title": "The Woodpecker Method",
+    "author": "Axel Smith",
+    "rating": 4,
+    "pages": 392,
+    "year": 2024
+  },
+  {
+    "goodreadsId": 178815107,
+    "title": "An Introduction to Statistical Learning: with Applications in Python",
+    "author": "Gareth James",
+    "rating": 4,
+    "pages": 607,
+    "year": 2024,
+    "review": "It took me 5 months to read this book but I am so happy to have finished it (and the course). \n\n\"An Introduction to Statistical Learning\" is a solid resource for anyone interested in understanding the fundamentals of machine learning. The lab exercises are particularly helpful—most are easy to follow and provide practical insights into the models discussed. On the other hand, the book has its own library for handling data, which can be a bit confusing if you're used to working with standard tools like Pandas and NumPy.\n\nThe mathematical content may sometimes feel dense, but with a bit of effort and some revisiting of core math concepts, it becomes much more \"digestible\". If you're willing to brush up on the fundamentals, especially math and statistics, you'll find the book's explanation of machine learning model internals more intuitive and accessible. \n\nWith the theory (and practice) from this book, I was able to train some ML models (cancer classification blogpost) and put all the knowledge and theory into practice.\n\nFor anyone planning to read this book, I recommend following the course on edX (or their own youtube videos) and use google colab ou jupiter notebooks to follow the labs and exercises to practice them. I also recommend brushing up on mathematics and statistics to follow the theory and Python for the labs."
+  },
+  {
+    "goodreadsId": 58107,
+    "title": "Bobby Fischer Teaches Chess",
+    "author": "Bobby Fischer",
+    "rating": 4,
+    "pages": 352,
+    "year": 2024,
+    "review": "I loved reading this book.\n\nBobby Fischer Teaches You Chess is a great introductory book for those looking to sharpen their checkmating skills. A more fitting title might be \"The Basic Elements of Checkmate\" or \"The Art of Mating Themes\". But I liked how he wrote in a way that made me think critically about mating positions and the tactics that lead to them. The book shows foundational strategies like pinning, back-rank mating, and driving away key defenders, often using subtle sacrifices that make you second-guess initially obvious moves.\n\nI liked its interactive nature and how engaging it is. He walks you through mating themes with puzzles, growing progressively more challenging as you move forward. \n\nThe puzzles are broken down into two different ideas: attacking and defense.\n\n- Attacking: back-rank mates, driving away the king to have enough power, attacking defenders to have enough power, sacrificing to demolish pawn structures, covering potential fleeing squares, driving away a piece that could potentially defend against an attack\n- Defense: interposition (useless vs useful), escape/flight square, back-rank backfiring, keep pieces in place to have enough power (to defend, interpose or have fleeing squares)\n\nI especially appreciated puzzles that forced me to calculate multiple possible outcomes—sometimes the solution was unexpected, and that process helped build real chess insight.\n\nOne interesting way to enhance my experience was to set up boards for each puzzle using the Chess.com board to visualize the possible moves, experiment with new ideas, and check solutions from the computer. This combination can help fill gaps in memory, especially when you forget about captured pieces or miss flight squares, as I learned from program #205.\n\nThe book is a great brain teaser for newer chess players or those looking to solidify basic checkmate techniques."
+  },
+  {
+    "goodreadsId": 5497240,
+    "title": "No Limits: The Will to Succeed",
+    "author": "Michael Phelps",
+    "rating": 4,
+    "pages": 240,
+    "year": 2024,
+    "review": "I enjoyed reading this book even though I'm not a big fan of swimming. There is a lot of swimming lingo but it doesn't get in the way of the conversation. Yes, the book feels like someone telling a story of a relentless pursuit of excellence.\n\nI liked the parts that talk about the intense routine, rigorous workouts, disciplined nutrition, and strategic mental preparation. It focused on the idea that success comes from hard work, perseverance, and the right attitude.\n\nAnother interesting idea is the importance of mental preparation. he talks about visualizing not just the best-case scenarios but also the worst. This mental rehearsal helps with handling unexpected challenges, reinforcing the idea that being mentally prepared for any situation is crucial.\n\nIt's also inspiring to see how he set huge goals and worked conscientiously towards them every day and the influence of the author’s coach, who purposefully created uncomfortable situations to build resilience: the importance of pushing yourself beyond your comfort zone to achieve greatness.\n\nBesides the swimming lingo, which is expected, I had a good time reading this book."
+  },
+  {
+    "goodreadsId": 6271219,
+    "title": "Problem Solving 101: A Simple Book for Smart People",
+    "author": "Ken Watanabe",
+    "rating": 4,
+    "pages": 111,
+    "year": 2024,
+    "review": "This was a really insightful read. The book brings interesting concepts about closing the gap between problem and solution, goal and current state with many \"tool kits\".\n\nOne of them is all about identifying the root cause of a problem and setting specific goals. Stay focused on what can be changed rather than what already happened. Come up with specific action plans to fix problems and focus on execution. Finally, an important part of this process is to constantly monitor our own progress.\n\nAnother part of the tool kit is about evolution. You need to evolve at an amazing rate. You check your actions and try to learn from your successes as well as your failures. How do you do that?\n\n- Take action: if you never take action, you'll never get any feedback on your attempts, and without feedback, you'll never grow\n- In every action, any result is an opportunity to reflect and learn valuable lessons\n\nIt puts \"problem solving\" in a simple process:\n\n1. Understand the current situation\n2. Identify the root cause of the problem\n3. Develop an effective action plan\n4. Execute until the problem is solved, making modifications as necessary\n\nThere's an effective way to approach the situation and the problem's root cause: first, you list all the potential root causes and then develop a hypothesis, designing an experiment to test it. With all experiments, you'll probably identify the root cause so you can design and develop a solution for it.\n\nAnother part of the tool kit is to understand impact: impact = plan effectiveness x quality of execution.\n\nTo plan effectively, you can use approaches like the pros-and-cons and the criteria-and-evaluation tools to make better decisions and select the best option out of many."
+  },
+  {
+    "goodreadsId": 857333,
+    "title": "The Art of Learning: A Journey in the Pursuit of Excellence",
+    "author": "Josh Waitzkin",
+    "rating": 4,
+    "pages": 265,
+    "year": 2024,
+    "review": "I've learned so much from reading this book. It's part a memoir, part describing meta-learning in the pursuit of excellence. I won't lie, the first time I read it, it took some time to really understand some abstract concepts, but as you reflect on them, they start to make sense and build form in your head.\n\nThe first 3 concepts talk about mastery:\n\n1. Start with principles and basics: mastering the fundamental principles of a topic, a game, or a sport. Begin with simplified versions of a discipline to grasp the essential concepts and then expand to more complex scenarios. Learning from first principles is a core idea here.\n2. Number to Leave Numbers, Form to Leave Form: train your mind and the skills until they get internalized. The more you internalize the fundamentals, the more you build creativity and intuition.\n3. Smaller Circles: Depth Over Breadth: Rather than skimming over a wide range of topics, prefer concentrating on smaller, more manageable aspects of a skill. That way, you achieve a more profound understanding and mastery\n\nThere are other 2 concepts I really like and I'm investing in applying them in my life: \"Investing in Loss\" and \"Tension and Release\".\n\nInvestment in loss because you should view losses not as setbacks but as essential experiences that provide valuable insights and fuel growth. It's very common to keep yourself in comfortable, non-risky situations when you always \"win\", but you never really grow or improve. You need to invest time in tasks and situations that will push you to upgrade.\n\nTension and release is a really interesting concept because hard work is confused with working all the time. But it's well-known how recovery is important. In sports, this concept is applied in every situation. The book talks about how important it is to oscillate between focused, intense work and periods of relaxation, which can enhance retention and performance by preventing burnout. He talks about the usage of \"intensive interval training\" to help you have intense work with a period of recovery. The more you do it, the easier it is to recover (using breaks to the max).\n\nOther than that, the book describes other principles like soft zones, building your trigger, being true to your natural disposition, slowing down time, and creating adversity as a stimulant for creativity and growth.\n\nIf you're into meta-learning, this book is for you."
+  },
+  {
+    "goodreadsId": 40915762,
+    "title": "Deep Medicine: How Artificial Intelligence Can Make Healthcare Human Again",
+    "author": "Eric J. Topol",
+    "rating": 4,
+    "pages": 400,
+    "year": 2024,
+    "review": "Eric Topol's \"Deep Medicine\" is an essential read for anyone interested in the intersection of artificial intelligence, medicine, and healthcare. As a respected doctor and medical expert, Topol's insights into how AI can support and improve the quality of care are invaluable.\n\nHe defines \"deep medicine\" through three key components: 1. Deep Individualization: the ability to deeply define each individual using all relevant data, including anatomy, physiology, and environment; 2. Deep Learning: leveraging pattern recognition and machine learning to support healthcare workers; and Deep Empathy: fostering a deep connection between patients and clinicians.\n\nHe highlights the drawbacks of today's \"shallow and fast\" medical practices, which lead to significant waste, suboptimal outcomes, and unnecessary harm. Deep medicine, with its comprehensive approach, promises a more effective and empathetic healthcare system.\n\nAI's potential in medicine is immense and exciting. One example highlighted in the book is machine processing in medical imaging can be remarkably fast and cost-effective. He notes that over 250 million scans could be read in just twenty-four hours at a cost of about $1,000.\n\nDespite its potential, AI in medicine faces several challenges: much of the medical data is unstructured, such as free text in electronic medical records, and lacks proper labeling. Machine-generated decisions should ideally be clear and explainable to ensure trust and reliability. Adoption of new technology takes time, as exemplified by the slow acceptance of automatic elevators, which took decades despite existing technology. Additionally, while deep learning networks can achieve human-level performance in controlled environments, they often underperform in real-world settings.\n\nThe book does an incredible job of breaking down how AI can support various subfields within healthcare (mental health, drug discovery, diet, health system productivity, and clinician support). Although the book was written in 2018, the advances in AI technology over the past six years have only increased its relevance and impact on medicine and healthcare.\n\nOne minor \"critique\" is the use of the term \"Deep Learning\" for many AI solutions he describes. Not all of these solutions rely on deep learning; some could be based on other machine learning algorithms. Deep learning is not a silver bullet, especially for tabular data.\n\nPersonally, I am most excited about the potential of machine learning to pattern-match DNA sequences, which could significantly advance precision health and support drug discovery.\n\n\"Deep Medicine\" is a compelling and informative book that offers a visionary look at the future of healthcare. Eric Topol's expertise and thorough analysis make it a must-read for anyone interested in the transformative power of AI in medicine."
+  },
+  {
+    "goodreadsId": 18290401,
+    "title": "Show Your Work!: 10 Ways to Share Your Creativity and Get Discovered",
+    "author": "Austin Kleon",
+    "rating": 4,
+    "pages": 215,
+    "year": 2024,
+    "review": "Show Your Work! is a straightforward guide for anyone who wants to share their creativity and connect with others. The author offers simple and practical advice on how to share your process, learn publicly, and build a community around your work.\n\nOne of the main ideas in the book is to keep sharing what you’ve learned. He suggests figuring out what you want to learn and doing it in front of others. By joining a supportive group of creative people and paying attention to what they share, you can find gaps to fill with your own work. It doesn’t have to be perfect at first — just share what you love, and the right people will find you.\n\nAnother key point is focusing on the process and documenting it. People are interested in seeing how things are made. He advises keeping a work journal, taking photos, making videos, and using simple tools to document your work. This isn’t about making art; it’s about sharing your journey. As he says, “There is a distinction between the painter's process, and the products of her process”.\n\nFinding amazing people is another important theme. By putting yourself and your work out there, you’ll meet great people. To be interesting, you need to be curious and show interest in others. When you make and talk about things you love, you’ll attract people who love the same things.\n\nHe also talks about doing better work. He encourages getting rid of old work to make room for new ideas. This takes courage, but it helps you improve and push yourself further. “You have to have the courage to get rid of work and rethink things completely”.\n\nI liked how it was like reading blog posts. A fast and insightful read."
+  },
+  {
+    "goodreadsId": 15731248,
+    "title": "The Ph.D. Grind: A Ph.D. Student Memoir",
+    "author": "Philip J. Guo",
+    "rating": 4,
+    "pages": 115,
+    "year": 2024,
+    "review": "Even though it's his own (unique) experience, that's a glimpse into the life of a Ph.D. student, presenting a stark reality check, stripping away from a life often painted as a glamourous one. This memoir chronicles Guo's journey through his doctoral program, providing readers with an insightful overview of the challenges and triumphs that define the pursuit of a Ph.D.\n\nOne of the most striking aspects of the book is Guo's candid discussion of his struggles. Three years into his program, Guo found himself with no clear idea of how to piece together a dissertation. It's a reminder of the uncertainty and frustration that often accompany academic research.\n\nEven though he spent three unproductive years in his Ph.D. program, he took internships at Google and Microsoft. These experiences were transformative, giving him the clarity and direction to find a new and viable research idea.\n\nGuo shares several pieces of practical advice that can benefit current and prospective Ph.D. students:\n\n- Short-term Goals and Feedback: he emphasizes the productivity boost he experienced during his internships, attributing it to the combination of well-defined, short-term goals and continual helpful feedback.\n\n- Selling Ideas: Another valuable lesson from the book is the importance of selling ideas. he learned that one of the most effective ways to promote his projects was to get influential people excited about them. This strategy of leveraging social influence is crucial in academia, where the endorsement of respected figures can open doors and create opportunities.\n\n- Results Over Intentions: he advocates for a results-oriented mindset, where outputs are prioritized over inputs.\n\n- Grinding Hard and Smart: he stresses the necessity of both hard work and smart work. He details his disciplined approach: consistently showing up, grinding hard to make incremental progress, taking breaks to recharge, and persistently attacking research problems. He also emphasizes the importance of perceptiveness and the willingness to seek help, which is essential for avoiding futile efforts and optimizing productivity."
+  },
+  {
+    "goodreadsId": 123025953,
+    "title": "Breaking Through: My Life in Science",
+    "author": "Katalin Karikó",
+    "rating": 4,
+    "pages": 336,
+    "year": 2024,
+    "review": "“She'll sit for hours without getting up. She may just sit for forty years. If you were watching the scene from the outside, you'd grow bored, and quickly. And who could blame you? She's just sitting there. From the inside, though, it's a different story. The woman's body may be still, but her mind is whirling, filled to overflowing with big ideas.”\n\nThis quote from \"Breaking Through\" perfectly encapsulates the essence of Katalin Karikó’s journey—a relentless pursuit of innovation against all odds. From the moment I first saw Katalin in the Noble Laureate round-up discussions, I was captivated by her story. Her memoir is an inspirational and life-changing story that reveals the resilience and determination behind groundbreaking scientific achievements.\n\n\"Breaking Through\" provides a deeply personal account of Karikó's life and her pivotal role in developing mRNA technology, a foundation that became crucial during the COVID-19 pandemic. Her story highlights a significant issue within the academic and research industry: the frequent underfunding and dismissal of basic research. Despite facing numerous rejections and setbacks, Karikó’s unwavering belief in her work eventually led to one of the most significant medical advancements of our time.\n\nKarikó’s journey and experiences tell a lot about scientific discovery and perseverance in the face of adversity."
+  },
+  {
+    "goodreadsId": 55051662,
+    "title": "Genius Makers: The Mavericks Who Brought AI to Google, Facebook, and the World",
+    "author": "Cade Metz",
+    "rating": 5,
+    "pages": 384,
+    "year": 2024,
+    "review": "An Artificial Intelligence \"biography\". Definitely one of the most fun books I've read this year. Cade Metz did a great job making it accessible and engaging. Even though it has more than 300 pages, it's surprisingly a fast read.\n\nI tweeted that I loved Geoffrey Hinton's sense of humor. Throughout the book, there are a bunch of quotes from him that are so funny and clever.\n\nI was also impressed by how many people in this book have so many strong opinions and most of them are very wrong about their ideas. Having strong opinions is very cheap these days. Actually, not that cheap, it hurts your credibility.\n\nIf you're starting AI/ML studies, I highly recommend this book, not only because it's fun, but also because it's a gold mine of interesting resources and people in AI like the godfathers of AI (Hinton, Bengio, and LeCun), DeepMind (which I needed to stop the book and watch the whole AlphaGo documentary), new research scientists, and many more characters in this field.\n\nThe book starts with the AI Winter and ends with the \"Godfathers of AI\" winning the Turing Award but states that this is only the beginning of a revolution."
+  },
+  {
+    "goodreadsId": 199277807,
+    "title": "Advanced React: Deep dives, investigations, performance patterns and techniques",
+    "author": "Nadia Makarevich",
+    "rating": 4,
+    "pages": 383,
+    "year": 2024,
+    "review": "A good read. As a senior engineer, most of the concepts I already knew but the content is still great and well-written. I especially liked chapters 2 (Elements, children as props, and re-renders) and 6 (Deep dive into diffing and reconciliation) as they provide valuable knowledge. You'll enjoy those chapters especially if you're interested in understanding how React works under the hood: Basically how the compiler transforms React's declarative code into JavaScript objects and the algorithm behind rendering (and re-rendering) React components into the DOM.\n\nMaybe if I could suggest new content to the book in the future would be to have a chapter on rendering architectures (CSR, SSR, SSG, Island, Streaming SSR, RSC, etc). The rest is great.\n\nI recommend it to frontend engineers interested in React and wanting to advance their knowledge and careers."
+  },
+  {
+    "goodreadsId": 51021122,
+    "title": "How to Write a Scholarship-Winning Field of Study and Research Program Plan: The TranSenz Guide",
+    "author": "Travis Senzaki",
+    "rating": 4,
+    "pages": 211,
+    "year": 2024,
+    "review": "I enjoy this book very much. This is the perfect example of \"the right book for the right time\". As I'm prepping to do research in computer science, I wanted to understand how to write better research proposals. I liked how the author breaks down each topic we should think of. Not only that, but he also brings to the book exercises and questions that drive us to write the right/expected content for the proposal.\n\nIf you're writing a research proposal, especially the first part of the book is a pretty good resource. It talks about how to do literature reviews, create research questions, think about questions that make your research topic more focused and clear, and how to think about the methodology you would use.\n\nThe second part is more focused on the Mext scholarship, and how you should write the 2-pages research plan. I like his break down but I also should say that not all embassies require the same 2-pages. For example, in Brazil, some embassies require a 6-pages research plan. But there's still a lot of value from reading this second part of the book."
+  },
+  {
+    "goodreadsId": 40201522,
+    "title": "How to Apply for the MEXT Scholarship",
+    "author": "Travis Senzaki",
+    "rating": 4,
+    "pages": 263,
+    "year": 2024,
+    "review": "Even though I already have a good understanding of the Mext process, that was a nice read, full of details and explanations about the Mext application. I liked how he detailed the interpretation of each Embassy section's content. But the most valuable part of the book is definitely the application strategy. The book goes deep into how to position yourself in the eyes of reviewers (Embassy, professor/advisor, government, etc), it talks about smart goals and breaks them down to handle each and every part of the application. One other thing that I liked was the exercises. All the questions lead you to think, reflect, and write the main points for the research application. Now I want to read the book #2 of this series."
+  },
+  {
+    "goodreadsId": 40200949,
+    "title": "Ikigai: Giving every day meaning and joy",
+    "author": "Yukari Mitsuhashi",
+    "rating": 4,
+    "pages": 106,
+    "year": 2024,
+    "review": "Every time I'm lost in life, I organically tend to take action to get out of it very fast to not sink into deep depression. I was feeling that a couple of months ago. Lost, tired, and missing a deep meaning in my life. Born and raised in a Japanese family, I always felt a deep connection to Japanese principles and culture. Learned very young about discipline, hard work, and the collective over individualism. \n\nLiving in Japan for a while now and a bit lost, I felt the need to learn more about this Japanese concept called Ikigai. I read about it before, especially the ones written from Western perspectives. You probably saw this concept illustrated as the combination of what you love, what you're good at, what the world needs, and what you can be paid for. But this is a very Western view of the concept.\n\nI liked how the book, even though short, brought a view of the real meaning of Ikigai, from the Japanese people. Ikigai is not about career or work per se. It's not really about life purpose, but about \"joy a person finds in living day-to-day, the value of life, or happiness in life, the reason you get up in the morning\". It's more about focussing on individual moments.\n\nThe book interviews 5 Japanese people to talk about their Ikigai and I like how they describe it:\n\n\"Ikigai is what makes you feel grateful for being alive\"\n\"I think ikigai is something you do even though no one has asked you to, simply because you want to\"\n\"Ikigai is more about feeling alive in your everyday life\"\n\nHow to find it? They say:\n\n\"Ask yourself, at what moments in your life do you feel truly happy or fulfilled? Looking back at your life to pick up the clues and trying to connect them may give you insights into what your ikigai might be\"\n\"Find out what you love doing by paying attention to your feelings. Ask yourself 'When do I feel most uplifted and excited?'\"\n\nAnd to end the review, I love this quote about the intersection of ikigai and courage:\n\n\"Having ikigai allows you to be courageous and helps you to make life-altering decisions because you know what is important to you\""
+  },
+  {
+    "goodreadsId": 144405196,
+    "title": "The Worlds I See: Curiosity, Exploration, and Discovery at the Dawn of AI",
+    "author": "Fei-Fei Li",
+    "rating": 4,
+    "pages": 336,
+    "year": 2024,
+    "review": "An inspiring memoir from a brilliant scientist. As someone who is passionate about science, this book boosted my motivation to keep learning and being (grateful for being) curious.\n\nThere are some passages from the book that caught my attention:\n\nThis is always how I think about technology. It's fun in itself but the potential to reinvent the future, solve problems, and make the world better is something that brings me joy and purpose.\n\nI was sure of one thing: this technology had the power to transform the world for the better \n\nHer dad seems to be a very nice and chill person to meet. Not only that, he also helped expand her vision.\n\nThe trips weren't especially educational — my father was a lover of nature, not an expert on it — but they planted the seeds of a philosophy that would shape my life more than any other: an insatiable urge to search beyond my horizons\n\nHer mom, besides all her difficulties and health problems, always pushed her to do what was best for her\n\n— Mom: Is that what you want?\n— Fei-Fei: Well, I mean… the salary alone would be life-changing for us, and \n— Mom: Fei-Fei, is it what you want?\n— Fei-Fei: You know what I want, Mom I want to be a scientist\n— Mom: So what are even talking about?\n\nThis is a powerful combination when you grow up in an environment like that.\n\nNot only the environment is important but her own curiosity made a huge impact on her life:\n\nI kept reading in the meantime, with an ever-growing interest in the minds behind the ideas that had so captured my imagination. I devoured biographies of thinkers like Einstein, Feynman, and Bohr, Studying their histories as intently as my own coursework\n\nThis relates a lot to me as someone curious to understand how things and the world work.\n\nAnd again, the purpose behind each grand decision. For her, science and technology.\n\nI wondered, in fact, if the true value of the North Star as a metaphor wasn't just its ability to guide but the fact that its distance remains perpetually infinity, It can be pursued until the point of exhaustion, the object of a lifetime's obsession, but never be reached. It's a symbol of the scientist's most distinctive trait: a curiosity so restless that it repels satisfaction, like opposing magnets, forever\n[…]\nThis is what science has always been. A journey that only grows longer and more complex as it unfolds. Endlessly branching paths. An ever-expanding horizon. New discoveries, new crises, new debates. A story forever in its first act.\n\nIf I may leave a criticism for the book is the fact that I expected to read more about the future of the world through AI lenses. But maybe it was more of an expectation problem than an issue with the book. Also, sometime I felt the book tries to hard to use adjectives and to describe the scenario. A whole paragraph could re-rewritten in one sentence and make it easier to read it."
+  },
+  {
+    "goodreadsId": 2195464,
+    "title": "What I Talk About When I Talk About Running",
+    "author": "Haruki Murakami",
+    "rating": 5,
+    "pages": 188,
+    "year": 2023,
+    "review": "This is the kind of book you should read and re-read for the rest of your life. It's not about anything out of the ordinary, but about doing ordinary things with extraordinary consistency. This \"memoir\" by Haruki Murakami is so relatable, especially if you are a runner, with a casual style of writing, depicting what is going through his mind while running or prepping to run a marathon.\n\nRunning is the main topic of the book, but he casually talks about why he started running, why he kept running, and the challenges, lessons, and failures he faced, almost like using running as a metaphor to tell us how you should live life.\n\nThe main reason why he started running is the fact that he changed jobs, from Jazz bar owner to writer of novels. And because of that, he started gaining weight, and his health was even worse because of his smoking habits. He suddenly decided to stop smoking and to run every single day. He started his morning working and writing, and stopped to run 10km before going back to write his novels again.\n\nThe way he sees life and challenges is inspiring to me:\n\n” I just realized that since failure was out of the question, I needed to give it my all. I had to do my best. If I failed, I could accept. But I knew that if I did things only half-heartedly and they didn't come to fruition, I would feel remorse forever.”\n\nHe always talks about doing his best. All in. Anything less than 100% is out of the question. Doing his best means not having remorse in the future. Failure is acceptable and part of life. Remorse is something you have to deal with, thinking you could have given all you had, but you didn't.\n\nTalking about failure, there's a small part where he wrote about having arrogant behavior. He thought he could run a marathon without any problem, without training. After failing this marathon, he was obsessed with why he failed.\n\n“When I was running that race, I felt like I never wanted to go through that again. Freeze to death and feel like crap? No, thank you. The reason for failure? Lack of training. Lack of training. Lack of training.”\n\nNot only this part, but the whole book is full of thoughts on how he was obsessed with perfection and always trying to understand what he could do and be better at. Always trying to understand why he failed and what needs to be improved. With these feelings, he had thoughts, as all runners do. Like how it's a mental game, how the thoughts of failing, giving up, and self-sabotage are always there. It's like a game of the runner's mind fighting and trying to manage all these thoughts and trying to focus only on the “now”, one step at a time.\n\nHe talks about the most important skills of a novelist: Talent, focus, and perseverance, and how these skills are intertwined with running. Talent is something you are born with, but with focus and perseverance, you learn along the way. He uses running as one of the factors that help him to be a better writer.\n\nThroughout the book, while talking about running, I like how he describes the places he's running, the people he passes, and the feelings he has. It's almost like painting the vision he had and the thoughts going through his mind.\n\n\"New York in November really has a special charm. The air is clean and fresh, and the leaves on the trees in Central Park are just starting to take on their golden hues. The sky is so clear you can see infinity, and the skyscrapers' heavens deeply reflect the rays of the sun.”\n\nThe fact that he ran a 100km ultramarathon in his 50s is quite an achievement. But what impressed me most about him is his determination to always be running, training, and being extremely consistent for over 2 decades. Doing ordinary things with extraordinary consistency."
+  },
+  {
+    "goodreadsId": 122765395,
+    "title": "Elon Musk",
+    "author": "Walter Isaacson",
+    "rating": 4,
+    "pages": 688,
+    "year": 2023,
+    "review": "Walter Isaacson is just a brilliant writer. I'm definitely a big fan of his books, this is the third one I read so far and the depth and the quality are as great as the other ones.\n\nBecause I've read the other biography, a lot of the information I already knew, but I liked how transparent it was. Some key takeaways I liked the most are to question every specification and impossible deadlines. If you care about something, you need to question everything to make the most out of it, especially if it's a global product. Besides the pressures, I reframe impossible deadlines to impossible goals and impossible goals always push us to be better, to make progress, even failing to achieve that.\n\nThere are probably more 30-40 years to come and the book can be even better in the future. Let's see what the future holds for us."
+  },
+  {
+    "goodreadsId": 58735037,
+    "title": "True Age: Cutting-Edge Research to Help Turn Back the Clock",
+    "author": "Morgan Levine",
+    "rating": 4,
+    "pages": 304,
+    "year": 2023,
+    "review": "I enjoyed reading the book, more than Young Forever. Nothing new though, especially if you have already read content on this topic — caloric restriction, plant-based diet, HIIT, mindfulness, etc, etc. I liked the introduction to epigenetics. This idea is not that common in the country where I live. I hope I can measure it someday and make adjustments based on my own experience."
+  },
+  {
+    "goodreadsId": 48570456,
+    "title": "Effective TypeScript: 62 Specific Ways to Improve Your TypeScript",
+    "author": "Dan Vanderkam",
+    "rating": 4,
+    "pages": 266,
+    "year": 2023,
+    "review": "I come from a place where I'm pretty familiar with TypeScript before reading this book. But it was a great experience learning more about this language in depth.\n\nThe first chapter was awesome in a way that the book shows more about language than simply about syntax. It talks about the relationship between JavaScript and TypeScript, how does structural typing works, and the differences between the type and value spaces.\n\nThe second chapter discusses how TypeScript can improve the developer experience with a code editor.\n\nThe following chapters are about how we can use types to be more effective.\n\nI used this book as a reference to write my long-format essay about A Mental Model to think in TypeScript.\n\nI really recommend this book for beginners and experienced developers."
+  },
+  {
+    "goodreadsId": 122218302,
+    "title": "Mestrado e Doutorado em Computação: Um guia para iniciação e sobrevivência, sem academês",
+    "author": "Bruno Cartaxo",
+    "rating": 4,
+    "pages": 249,
+    "year": 2023,
+    "review": "For a person who is finishing a computer science degree, has more than 10 years of experience writing software, and is willing to do a master's and Ph.D. in the near future, this book fits so well. It was a speedy read, with many learnings I didn't even know about academia, and it got me excited to follow this path. I'm currently researching different PL topics to research and I have started some proposals. I'll definitely come back to my notes on this book and re-read it when I start my phd."
+  },
+  {
+    "goodreadsId": 136251,
+    "title": "Harry Potter and the Deathly Hallows",
+    "author": "J.K. Rowling",
+    "rating": 5,
+    "pages": 759,
+    "year": 2023,
+    "review": "Definitely one of the best of the series (the book, not the movie). You can see how Rowling's writing skills got better and better in the same way Harry grew. You expect a seventeen-year-old to be very immature about everything in life like love (especially love) and tough situations (which he is), but having a teenager accept death and fight against one of the most dangerous people in the world shows how Harry was brave at a very high level.\n\nI need to mention the \"Story of the Prince\" chapter. I like how Snape is portrayed at the end of the story.\n\nNow I need to read the spin-off books. That are so many unknowns yet."
+  },
+  {
+    "goodreadsId": 18077875,
+    "title": "Essentialism: The Disciplined Pursuit of Less",
+    "author": "Greg McKeown",
+    "rating": 4,
+    "pages": 260,
+    "year": 2023,
+    "review": "This book is wonderful. As a frugal, minimalist person, I quite enjoyed the concepts shown in the book. But being an essentialist goes even further than just being frugal or minimalist. It's the art of designing your whole life to choose what's really essential, what's really important for you. It's \"designing a routine that enshrines what is essential, making execution almost effortless\". It's choosing less but higher in quality. It's the art of choosing because you have the power to choose but you also know that it always has a tradeoff and you'll probably say no to a thousand things to focus on \"this one decision that eliminates 1000 later decisions\".\n\nYou make tradeoffs\nYou make decisions\nYou eliminate\nYou have extreme criteria\n\nSo you can have clarity, you can find signals in the noise, and make progress on the things that are truly important and essential for you.\n\nHighly recommend."
+  },
+  {
+    "goodreadsId": 1,
+    "title": "Harry Potter and the Half-Blood Prince",
+    "author": "J.K. Rowling",
+    "rating": 5,
+    "pages": 652,
+    "year": 2023,
+    "review": "I absolutely loved the movie version, the best of the series in my opinion. But the book is even better, with many more details, explaining the past story and presenting the context of (mostly) everything but still leaving some hidden mysteries. Definitely the best of the series so far."
+  },
+  {
+    "goodreadsId": 61108468,
+    "title": "Young Forever: The Secrets to Living Your Longest, Healthiest Life",
+    "author": "Mark Hyman",
+    "rating": 4,
+    "pages": 352,
+    "year": 2023,
+    "review": "Ok, aging is a disease, now what. All comes down to:\n\n- Move: exercises, runnings, walking, HIIT, weight training, sports\n- Better diet: plants as the main course, fruits, good proteins, no exaggeration\n- Recovery: sleep optimization\n- Mental health and stress management: breathing exercises, meditation, yoga, massage\n\nPlus, supplements and therapy.\n\nWhat I liked\n\n- based on a lot of scientific research\n- how detailed were his suggestions for each category\n- simple and “common sense”\n\nWhat I didn't like\n\n- it's not that accessible. I needed to search for a bunch of technical terms\n- a bit repetitive: same diseases, same root causes, same answers (diet, exercise routine, purpose, and community)\n\nI'm always conflicted with “I'm showing the solutions for the problem I wrote in the book, but you need to pay for this service”. On one side it's nice that we have solutions for problems and not only presenting issues. On the other side, it feels like half of the book is selling a product to me."
+  },
+  {
+    "goodreadsId": 4099,
+    "title": "The Pragmatic Programmer: From Journeyman to Master",
+    "author": "Andy Hunt",
+    "rating": 4,
+    "pages": 321,
+    "year": 2023,
+    "review": "A timeless book.\n\nAs someone who is working for more than 10 years in the industry, most of the topics shared in the book I already have learned through experience but it still has good insights, tips, and advice. IMO, this book can be very insightful and valuable for people who are starting in the field of software engineering or have 1-3 years of experience. Especially the chapter on agility (and no silver bullet), I think it is super valuable to someone who is starting a career in tech.\n\nThe topics I liked the most are mob programming, solving complex puzzles, and the investment portfolio for L&D."
+  },
+  {
+    "goodreadsId": 63338662,
+    "title": "10x Is Easier Than 2x: How World-Class Entrepreneurs Achieve More by Doing Less",
+    "author": "Dan Sullivan",
+    "rating": 4,
+    "pages": 288,
+    "year": 2023,
+    "review": "Probably one of the best non-fiction, self-help books I've read this year. The concept is pretty simple: focus on quality over quantity and on the things that will bring you to the next 10x phase of your journey. All these activities he calls the 20% that will catapult you to your next 10x transformation.\n\nThis is exactly what the Pareto principle is. The 80% that got you in this phase won't get you in the next 10x one. You need to focus on the 20% that will get you there. This is why 10x is about less and not more or faster. It's about quality. It's not about focusing on the 80%, making it faster, making more of it. This is a linear mindset, it's a 2x mindset. You need to let that go and focus on the 20%.\n\nWhat I liked about the book\n\n- The main topic is a simple and straightforward idea\n- Every chapter has questions for you to reflect on the ideas\n- Every chapter comes with the takeaways\n- Good storytelling. I liked how he used Michelangelo’s David story throughout the whole book. David was the 10x of Michelangelo\n- There are dozens of literature he brought into the book, and most of them are already on my bookshelf\n\nNow it's time to put it into practice!"
+  },
+  {
+    "goodreadsId": 15953250,
+    "title": "Stone Giant: Michelangelo's David and How He Came to Be",
+    "author": "Jane Sutcliffe",
+    "rating": 4,
+    "pages": 32,
+    "year": 2023,
+    "review": "Fun and interesting story about David and Michelangelo. I'm even more interested in reading Michelangelo's biography."
+  },
+  {
+    "goodreadsId": 2,
+    "title": "Harry Potter and the Order of the Phoenix",
+    "author": "J.K. Rowling",
+    "rating": 4,
+    "pages": 576,
+    "year": 2023,
+    "review": "It's incredible how they care so much about school exams and quidditch when this whole story is happening.\n\nLily was a decent girl. James was an arrogant boy. Hermione is a brilliant girl. Malfoy is a Mama's boy. Dumbledore was not a wise man in this book. The Wesley twins are the funniest and most enjoyable people. Luna is a weird and lovely girl. Umbridge is annoying but she was portrayed even worse in the movie.\n\nI lot of interesting details I didn't know in the movie or I would only see later on. I like when a character explains what's actually happening. I have a new respect for Aunt Petunia."
+  },
+  {
+    "goodreadsId": 55189231,
+    "title": "The Art and Business of Online Writing: How to Beat the Game of Capturing and Keeping Attention",
+    "author": "Nicolas Cole",
+    "rating": 4,
+    "pages": 340,
+    "year": 2023,
+    "review": "⭐️ 4.5\n\nI absolutely loved this book — So much valuable advice.\nAs a writer myself, I felt the need to learn about this craft, specifically for the internet. My website's niche is the intersection of software engineering & self development, so most of the tips are really helpful and I'm beginning to apply them to my writing.\n\nThe parts that I found the most interesting\n— The rate of revelation\n— Create an entirely new category of your own\n— The 5 types of writing on the internet\n— Structuring the article: strategies, main points, structures (1/3/1, 1/5/1, 1/4/1/1, etc)\n— How to make it shorter and faster\n— The three types of content buckets & pillar pieces\n— How to make money"
+  },
+  {
+    "goodreadsId": 40168384,
+    "title": "Me Poupe! 10 passos para nunca mais faltar dinheiro no seu bolso",
+    "author": "Nathalia Arcuri",
+    "rating": 4,
+    "pages": 162,
+    "year": 2023,
+    "review": "A good read even for people who are financially well organized, know a bit about investments, and consistently invest. \n\nIt goes from the fundamental mindset to organizing your personal finances to the basic type of investments to financial independence.\n\nI liked her sense of humor and straight-to-the-point ideas. Its style reminded me of the \"The Subtle Art of Not Giving a F*ck\"."
+  },
+  {
+    "goodreadsId": 6,
+    "title": "Harry Potter and the Goblet of Fire",
+    "author": "J.K. Rowling",
+    "rating": 4,
+    "pages": 734,
+    "year": 2023,
+    "review": "Had a wonderful time reading the fourth year of Harry in Hogwarts. Among 1-4, this is the best one so far. I was impressed by how the story improved a lot since the first book. From someone who only watched the movie, it was nice to have more details about the whole story including the original characters."
+  },
+  {
+    "goodreadsId": 7170627,
+    "title": "The Emperor of All Maladies: A Biography of Cancer",
+    "author": "Siddhartha Mukherjee",
+    "rating": 5,
+    "pages": 472,
+    "year": 2023,
+    "review": "A masterpiece.\n\nAmong the 34 books I have read this year already, The Emperor of All Maladies was the best. More than 600 pages of patient stories, the history of science, the involvement of politics, and the relentless search for a cure for one of the most devastating diseases in human history. A true biography of cancer. A masterpiece.\n\nThis book talks about how imprecise and imperfect the discovery process is and how imperfect the current solutions still are.\n\n“How old is cancer? What are the roots of our battle against this disease? Or, as patients often asked me: Where are we in the “war” on cancer? How did we get here? Is there an end? Can this war even be won?\nThis book grew out of the attempt to answer these questions. I delved into the history of cancer to give shape to the shape-shifting illness that I was confronting. I used the past to explain the present.”\n\n“The secret to battling cancer, then, is to find means to prevent these mutations from occurring in susceptible cells, or to find means to eliminate the mutated cells without compromising normal growth.”\n\nI just loved the end passage about Atossa and how it would be her story if she was not in 500 BC, but in 1778, in the 1950s, in the 1970s, in 1986, and in the mid-1990s. And how sad it encapsulated this disease into a person's story. Cancer fucking sucks."
+  },
+  {
+    "goodreadsId": 5,
+    "title": "Harry Potter and the Prisoner of Azkaban",
+    "author": "J.K. Rowling",
+    "rating": 4,
+    "pages": 547,
+    "year": 2023,
+    "review": "How irritating is Snape (for a good reason?). How silly was the relationship between Hermione and Ron (then I remembered they were just kids and that's ok). How are they into quidditch even though an assassin was around the castle. How was Dumbledore so wise. Just had a wonderful read."
+  },
+  {
+    "goodreadsId": 8112865,
+    "title": "No Excuses!: The Power of Self-Discipline",
+    "author": "Brian Tracy",
+    "rating": 4,
+    "pages": 304,
+    "year": 2023,
+    "review": "It turned out to be a very interesting book. This was better than his book \"Eat That Frog!\" and a good complementary resource for the \"Self Discipline the Neuroscience\" book. What I liked the most is how it's action-driven, so it's easier to read the book and try to apply it to your life. Because the book is a bit biased on info about sales and business, it talks about leadership and how to dress. That was the part of the book that I didn't really like that much but confess the leadership part can be useful someday."
+  },
+  {
+    "goodreadsId": 57558394,
+    "title": "Mindsets: Growing Your Brain: A Conversation with Carol Dweck",
+    "author": "Howard Burton",
+    "rating": 4,
+    "pages": 64,
+    "year": 2023,
+    "review": "A good read. It's a nice intro to Carol Dweck's work \"Growth Mindset\". I like the ideas on the growth mindset (and the \"growing your brain\" idea), but it's very interesting how a fixed mindset is so powerful and hard to go from it to a growth one.\n\nThere's a particular part of the book about how the brain of a growth vs fixed mindset works that fascinated me:\n\n“When students with a growth mindset make an error, the relevant parts of the brain light up orangey-red, which shows heightened activity indicating that they detected the error, they’re processing it deeply, and they’re correcting it.\nWhen you look at the same parts of the brain when students in a fixed mindset make an error, you see almost nothing. Green, cool, cold. They detect the error and they flee from it as quickly as possible.”\n\nNow I'm excited to read Mindset."
+  },
+  {
+    "goodreadsId": 19228934,
+    "title": "Minds and Machines: A Conversation with Miguel Nicolelis",
+    "author": "Howard Burton",
+    "rating": 4,
+    "pages": 46,
+    "year": 2023,
+    "review": "Professor Nicolelis is probably one of the most intelligent men on earth today. I first stumbled upon his work in 2014 when I was watching the World Cup in Brazil. The first game was in my city, São Paulo, and one of the openings in the ceremony was his work on the exoskeleton demonstration. It was nearly 70,000 people in the Stadium and a lot of people watching it on television. Football is the most famous sport in Brazil, so the event was and still is a big deal in the country. It was amazing to see the demonstration even though it was for about 20s or so. Unfortunately, people in Brazil, in general, don't care that much about science and the repercussion of this work.\n\nThe second time was in 2020 when he was in Brazil, and every time I turned on the TV, he was there on the news, helping to clarify any questions about covid and how the government should think strategically to prevent more deaths.\n\nI've been watching a whole lot of shows about him talking about science but never really went deep into his work. So I started with this book as an introduction to it. And I'm even more fascinated by the science and project he's been working on for the past 30 years.\n\nBuilding the infrastructure and technology to enable brain-machine interfaces and the repercussion on paralysis and Parkinson’s victims, the possibility of using this technology by rehabilitation centers and part of desktops/laptops as an OS and interacting with applications by thinking. That's just mind-blowing.\n\nI don't just want the answers: I want the pathway to find them. I think science is about that. I don't worry about the fact that we may never touch the truth because invariably the truth will never be found anyway. What I want is the opportunity to pursue it. That, I think, is what the right scientific mission is: this journey toward this elusive truth. That's what matters."
+  },
+  {
+    "goodreadsId": 48855,
+    "title": "The Diary of a Young Girl",
+    "author": "Anne Frank",
+    "rating": 4,
+    "pages": 340,
+    "year": 2023,
+    "review": "I started reading the diary during my first time in Amsterdam. It was a crazy feeling reading the book exactly in front of the place Anne was living and hiding from the Nazis.\n\nIn between the book read, I also watched some WWII documentaries and the “Anne Frank: Parallel Stories” doc. It brought up a different feeling I need to confess.\n\nI was already very impressed by the 14 years old Anne right when she started writing the diary. It seems she used the diary almost like an old friend you tell everything. The first part of the diary is most likely a way to spit out everything she couldn't express while living at that house. But you can clearly see how she grew up and became a more mature girl. The writing and ideas got better and I was even more impressed by her style.\n\nI like her ideas on justice and how she wanted to be (or already was very) independent. But what amazed me the most was how articulate she was at only 14.\n\nWhat a powerful and humanistic book."
+  },
+  {
+    "goodreadsId": 25744928,
+    "title": "Deep Work: Rules for Focused Success in a Distracted World",
+    "author": "Cal Newport",
+    "rating": 4,
+    "pages": 296,
+    "year": 2023,
+    "review": "The core idea of the book is one of the most important skills for our modern (very connected and FOMO) world, IMO.\n\nAs the book says: \"Two Core Abilities for Thriving in the New Economy\"\n1. The Ability to Quickly Master Hard Things\n2. The Ability to Produce at an Elite Level, in terms of both quality and speed\n\nDeep work enables these two abilities."
+  },
+  {
+    "goodreadsId": 41881472,
+    "title": "The Psychology of Money: Timeless Lessons on Wealth, Greed, and Happiness",
+    "author": "Morgan Housel",
+    "rating": 4,
+    "pages": 242,
+    "year": 2023,
+    "review": "I enjoyed reading this book as it doesn't only talk about common ideas like the \"compound effect\" but it brings interesting chapters like \"Luck & Risk\" and how they always around the decisions we make, \"Never Enough\", and \"Freedom\", that for me is the ultimate goal. The main point of the book, for me, is that it tries to bring ideas on the relationship between people (ego, ambition) and money, and how it translates into smart or poor decisions.\n\nAs the frugal person I am, I really enjoyed the ideas from the chapters \"Confounding Compounding\", \"Freedom\", \"Wealth is what you don't see\", and \"Save money\"."
+  },
+  {
+    "goodreadsId": 59564395,
+    "title": "Self Discipline the Neuroscience by ray clear",
+    "author": "Ray Clear",
+    "rating": 5,
+    "pages": 250,
+    "year": 2023,
+    "review": "One of the best non-fiction books I've read this year. It's almost a lecture, a program you strictly follow step by step. All steps of the formula make sense and help you think about life, your purpose/goals, and how to achieve them.\n\nThis is the kind of book I'll definitely re-read in the future.\n\nHere are my notes on the book\n\n10 characteristics common among highly disciplined achievers\n\n1. They have a strong well-defined sense of purpose. They know what they want\n2. They seek out positive role models for inspiration and learning.\n3. They use sensory-rich visions and a vivid imagination to set the stage for their own achievement.\n4. They have a positive sensory orientation. They expect to succeed rather than fail.\n5. They have a deep-rooted belief in their ability to achieve; they are immeasurably self-assured.\n6. They have the ability to plan and organize. they can break down what they want to achieve into manageable steps and set priorities that let them accomplish the most important things first.\n7. They know how and when to acquire essential knowledge and skills. they're not intimidated by the thought of having to learn something new.\n8. They have patience; the passing of time doesn't bother them; they'll keep working toward their goal for as long as it takes.\n9. They persevere; they're stubborn and they don't give up even when the going gets tough\n10. They view work as a pleasure because work is bringing them closer and closer to the realization of the goal that will be their final reward.\n\n7-step formula for developing self-discipline\n\n1. Create a  purpose\n2. Find role models/mentors\n3. Sensory goal setting\n4. Planning\n5. Time\n6. Knowledge and skills\n7. Persistence & perseverance\n\nI highly recommend the book ✨"
+  },
+  {
+    "goodreadsId": 57110082,
+    "title": "Busy Doing Nothing",
+    "author": "Rekka Bellum",
+    "rating": 4,
+    "pages": 218,
+    "year": 2023,
+    "review": "I first got interested in the book because of the Hundred Rabbits' work on open source and their digital garden. They write and share a lot of knowledge on their website and their youtube channel. It's not only about sailing and traveling, but technology, software, books, and food. I'm really inspired by their work.\n\nBusy Doing Nothing is a book by Hundred Rabbits. It's more like a diary or a logbook of the whole journey they had sailing from Japan to Canada through the Pacific Ocean.\n\nRekka is the writer and narrator of their journey. The book is very human because she shares her fears, pains, and accomplishments, and then very relatable. I could picture a lot about their food diet (and you can see more about it in their food blog) as she tells each meal they had.\n\nIt's also interesting how nature, the sea, and the weather influenced how they lived in the boat, what they ate in each meal, and how they sailed. In the ocean, nature has a huge impact on your life.\n\nIf you romanticize leaving in a boat or even sailing from one continent to another, I highly recommend reading the book to have some reality check.\n\nLoved this part\n\n\"LAND!\" Devine screams at me as I sleep. \"LAND!\" I scream back at him, sitting up in the bed. It's land. It's here. It's real.\n\nSome things to consider:\n- I needed to learn some sailing and sea vocabulary but overall easy to understand.\n- I wanted to read more about their work while sailing but I guess traveling from Japan to Canada by boat is not an easy task and their focus was primarily on sailing\n- I wish I could see more illustrations and photos of the trip\n\n---\n\nI've read the book in its  open-sourced form but you can also buy the physical book support their work."
+  },
+  {
+    "goodreadsId": 4069,
+    "title": "Man's Search for Meaning",
+    "author": "Viktor E. Frankl",
+    "rating": 5,
+    "pages": 165,
+    "year": 2023,
+    "review": "Maybe I am a bit biased because this is something I was looking for in my current situation. But I still believe it has wonderful lessons we can apply on a daily basis in our lives.\n\nI read and re-read passages from this book whenever I'm lost in life, when I'm depressed, when I think I don't have a choice. It's like having a wise friend that I've never had, telling me how to think about life.\n\nI think the book can be distilled into three pieces\n\n1. reflect on my life and find my greater cause, purpose, meaning, and a strong why. In life or any situation.\n2. how I think about my attitude toward my current situation\n3. the freedom of choice: it depends on decisions and not conditions\n\n“The pain he caused me was not from any insults or any blows. That guard did not think it worth his while to say anything, not even a swear word, to the ragged, emaciated figure standing before him, which probably reminded him only vaguely of a human form. Instead, he playfully picked up a stone and threw it at me. That, to me, seemed the way to attract the attention of a beast, to call a domestic animal back to its job, a creature with which you have so little in common that you do not even punish it.”\n\n“Beatings occurred on the slightest provocation, sometimes for no reason at all. For example, bread was rationed out at our work site and we had to line up for it. Once, the man behind me stood off a little to one side and that lack of symmetry displeased the SS guard. I did not know what was going on in the line behind me, nor in the mind of the SS guard, but suddenly I received two sharp blows on my head. Only then did I spot the guard at my side who was using his stick. At such a moment it is not the physical pain which hurts the most (and this applies to adults as much as to punished children); it is the mental agony caused by the injustice, the unreasonableness of it all.”\n\n“The attempt to develop a sense of humor and to see things in a humorous light is some kind of a trick learned while mastering the art of living.”\n\n“Yet it is possible to practice the art of living even in a concentration camp, although suffering is omnipresent. To draw an analogy: a man's suffering is similar to the behavior of gas. If a certain quantity of gas is pumped into an empty chamber, it will fill the chamber completely and evenly, no matter how big the chamber. Thus suffering completely fills the human soul and conscious mind, no matter whether the suffering is great or little. Therefore the \"size\" of human suffering is absolutely relative.”\n\nImagine going through all this pain and still finding purpose and meaning in each situation. \n\nNietzsche's words, \"He who has a why to live for can bear with almost any how”"
+  },
+  {
+    "goodreadsId": 54898389,
+    "title": "The Almanack of Naval Ravikant: A Guide to Wealth and Happiness",
+    "author": "Eric Jorgenson",
+    "rating": 4,
+    "pages": 244,
+    "year": 2023,
+    "review": "I especially liked 1/3 of the book that talks about compound interest, game theory, and how to think about retirement, habits, and leverage. Another 1/3 is interesting but not novel ideas if you read tons of non-fiction on productivity/self-improvement/microeconomics/habits. Basically: meditation + exercise for the body + exercise for the mind. The last 1/3 is also partially interesting, especially the ideas on building yourself and your personal  purpose in life. \n\nQuotes from the book I liked:\n\nRetirement is when you stop sacrificing today for an imaginary tomorrow.\n\nYou generally want to lean into things with short-term pain, but long-term gain.\n\nImpatience with actions, patience with results.\n\nPick an industry where you can play long-term games with long-term people. Arm yourself with specific knowledge, accountability, and leverage. Keep redefining what you do until this is true. Become the best in the world at what you do."
+  },
+  {
+    "goodreadsId": 59994485,
+    "title": "Cabeça Fria, Coração Quente",
+    "author": "Abel Ferreira",
+    "rating": 4,
+    "pages": 408,
+    "year": 2023,
+    "review": "Interesting book on leadership, strategy, and football. My dad bought this book. When I came to his house, I didn't have my computer with me and saw this book in the living room. I got it and read it in one afternoon. I don't understand much about football but I liked how he talks about his leadership style, about people management, and motivation."
+  },
+  {
+    "goodreadsId": 72193,
+    "title": "Harry Potter and the Philosopher’s Stone",
+    "author": "J.K. Rowling",
+    "rating": 4,
+    "pages": 223,
+    "year": 2023,
+    "review": "Super easy and fast read. Enjoyed reading HP for the first time. I liked how Harry is portrayed, talented, courageous, and curious. Playing quidditch in his first year and getting the Golden Snitch two times was a bit out of this world. The courageous trait is one of the main traits in the movies but I liked how he's curious, someone who keeps asking questions, tries to learn, and always seeking how to solve problems.\n\nAlso liked how Ron and Harry didn't like Hermione before and how they started their friendship after the Troll episode and they cared about each other til the end of the book.\n\nTo be honest, without the movie, I think I wouldn't be able to have the same visuals as I did after watching it.\n\n*Dumbledore giving points to Gryffindor at the end was a bit biased, I guess lol"
+  },
+  {
+    "goodreadsId": 17707768,
+    "title": "Jony Ive: The Genius Behind Apple's Greatest Products",
+    "author": "Leander Kahney",
+    "rating": 4,
+    "pages": 274,
+    "year": 2023,
+    "review": "I need to start by saying Jony Ive is a brilliant designer. No one would deny it, I guess. This is the third book I read about Apple. Reading the biography of Steve Jobs is inspiring, you learn things you can try out someday and maybe some behavior you wouldn’t be proud of if you did. I’ve also read Build, by Tony Fadell. He also shows the perspective on the business and entrepreneurship side of Apple’s product. Reading Jony Ive’s biography is a totally different vibe. If you’re passionate about product and design, this book is for you — Apple products with the design perspective.\n\nDesign\n\nJony Ive was very influenced by the Bauhaus school\n\n- It has the Foundation Year: the students need to start from scratch, from zero, and not from things from the past\n- The minimalist principle is also derived from traditional german pedagogy: the idea of designing only the necessary\n\nHumanizing the products\n\n- The IT sector had become an incredibly conservative industry, from a design point of view\n- It's also very inhumane and very cold. Due to the industry's obsession with absolute values, there is a tendency to overlook product characteristics that are difficult to measure or discuss. In this sense, the industry left aside the more emotional and less tangible aspects. But that was the primary reason why I bought an Apple computer. That's why I came to work for Apple\n- Jony wanted to humanize the Apple products, make them more intimate\n\nSimple vs Complex\n\n- If there's a unique secret to what Jony Ive does, it's following the philosophy of simplification.\n- There are a number of stories in the book describing each product Jony worked on and how he was always trying to simplify the products, reduce the number of things, features, etc\n\nDetail obsession\n\n- Jony had an incredibly thorough attitude toward work. What Jony did was never enough, he was always trying to improve the design. He was an exceptionally attentive and diligent student. He never did things the bureaucratic way\n- It's the handcrafted details that make the difference\n    - The deciding factor is fanatical care that goes beyond the obvious: the studio's obsessive attention to details that are often overlooked\n    - When we designed a button, we could come up with fifty volume button models. We looked at the edge detail and asked how much it stands out, if it has an edge, if it is rounded, if it is metallic, if it is plastic. What size, width, height. Every detail was worked out very cleverly.\n- Jony's obsession: Grinyer took five hours by road from London to Jony's tiny apartment in the Gateshead region, one of the poorest in Newcastle. When he arrived, Grinyer was surprised to find the apartment crammed with over a hundred Styrofoam prototypes of the project. While most students built half a dozen models, Jony had built a hundred.\n    - “I had never seen anything like it: the absolute focus in pursuit of perfection”, recalls Grinyer. He says the differences from one model to another were subtle, but the step-by-step evolution spoke to Jony's obsession with meticulously exploring his ideas until he got them right.\n\nSilent Leadership\n\n- When they said that the idea would be too expensive, Jony presented them with a price analysis showing that it was not; when they said that it would take too long to produce and deliver the new idea, Jony would show that he had already spoken with the factory and that they were capable of producing in the time that was left.\n- Jony seems like that person who regardless of the problem, will work in silence, will get the answers, the solutions, and will show what is impossible to other people, that it is possible\n- Jony was so good that you could learn a ton of things when you saw his work\n\nHistorical Documentation\n\n- Apple's entire design process was documented\n    - Everything was documented: English and another photographer, Beverly Harper, photographed all the finished designs and several of the conceptual ones. As they moved away from beige boxes, designers felt the need to register their work.\n    - “The idea was that there should be a historical archive of everything they were working on,” says English. “They really believed that their work was of such importance.” The custom continued, and Jony's design team continues to this day to document everything they do.\n\n---\n\n“It's great when you find something you love to do. Finding it is one thing, but being able to practice and just worry about it is another.” — Jony Ive."
+  },
+  {
+    "goodreadsId": 32681092,
+    "title": "Writing An Interpreter In Go",
+    "author": "Thorsten Ball",
+    "rating": 4,
+    "pages": 200,
+    "year": 2023,
+    "review": "The book has very thorough explanations. And even though it's a complex topic, I found it super accessible and easy to understand even if you don't have experience with golang. But you probably need to be comfortable with programming in general, at least the basic stuff.\n\nI liked the explanations of the Pratt parser even though I think it would be easier to explain with animation but it's impossible to do it with books. With this limited book aspect, I think it did a really pretty good job explaining this complex part of the interpreter.\n\nAnother interesting thing was the implementation of the REPL. For every little implementation I did, the lexer, parser, or evaluator, I could see it in action and experiment with it on the REPL.\n\nThe testing part was a bit confusing for me because I don't have experience with tests in golang. But it starts becoming easier and easier to parse in your head over time as you start getting familiar with how you test code in golang.\n\nStill, about testing, I liked the TDD approach but I would also like to see a chapter on proofs using something like Coq. Maybe it's out of scope but it would be nice to see proofs implemented for the PL.\n\nI highly recommend it to people who want to learn more about interpreters and compilers or want to do something hard.\n\nThese are my contributions:\n\n- My own implementation: Crafting an Interpreter github repository\n- Blog posts about my journey implementing the interpreter"
+  },
+  {
+    "goodreadsId": 60018575,
+    "title": "Discipline Is Destiny: The Power of Self-Control",
+    "author": "Ryan Holiday",
+    "rating": 4,
+    "pages": 312,
+    "year": 2023,
+    "review": "Ryan Holiday is a master of storytelling. The book talks about many different ways of looking at self-discipline synthesized by interesting stories from people who mastered self-discipline in the past: how to manage your body, your inner domain, and your soul.\n\nI like how the book is structured: quick chapters, and interesting and small stories exemplifying different types of self-discipline. Some of them are more relatable to me, and others I carefully read to see if I could practically use them in my life.\n\nI appreciate how much time and effort he puts into his research and book reading as he can illustrate dozens of different stories from many historical characters. He mentioned at the end of the book what's the actual “cost” of writing a book:\n\n“Creating the book is a work of excruciating manual labor, sitting in a chair, grinding out each consecutive sentence—a process not measured in hours or days, but months and years. It’s a marathon of endurance, cognitive and physical.”\n\nI absolutely love this finishing part of the book:\n\n“But the purpose of writing this book, and the hours you spent reading it, was not mere entertainment. That’s not what philosophy is about. We are here trying to actually get better. Trying to answer the call, to make that Herculean choice ourselves. Today. Tomorrow. At every moment”.\n\nIt's not mere entertainment, it needs to be used for us to get better."
+  },
+  {
+    "goodreadsId": 324750,
+    "title": "High Output Management",
+    "author": "Andrew S. Grove",
+    "rating": 4,
+    "pages": 272,
+    "year": 2023,
+    "review": "I consider this book a must-have for managers. Even I who is not a manager myself could see so much value in reading this book. Maybe because I'm a software engineer, the chapters I most liked were the \"Production\" and \"Leverage\" ones. As an individual contributor, I see so much value in understanding production (\"production\" is the word for his that time at Intel, but in my environment, I would say software projects, products, and processes) and how to think about valuable deliveries. \n\n- Understanding the big picture of a project, software, product, and process\n- Focus on the high-quality output\n- Identify limiting steps to fix, improve, or optimize them\n- Monitor to maintain quality\n\nBut it's also interesting in the chapters he talked about effective meetings and performance. They were more focused or fit better the working life of a manager, but I can definitely put them into work as an IC.\n\nAnd even if I didn't have anything interesting to apply in my career as an IC engineer, it's nice to understand how effective managers should work, how they should approach the business, and how I can use this knowledge to help my current and future managers.\n\nHighly recommend it. Especially for managers."
+  },
+  {
+    "goodreadsId": 41817546,
+    "title": "The Intelligence Trap: Why Smart People Make Dumb Mistakes",
+    "author": "David Robson",
+    "rating": 4,
+    "pages": 336,
+    "year": 2023,
+    "review": "A good decision-making process is not only a reflection of a high IQ. The book starts with the \"termites research\" and how a high IQ is not enough to make good decisions and how you can train yourself individually or as an organization to reduce common mistakes and bias when making decisions.\n\nI liked he took a lot of effort into interviewing scientists/researchers and explaining their research together with real-life stories. The book is full of \"links\" to the specific research listed at the end of it.\n\n---\n\nNotes from the book: https://www.iamtk.co/bookshelf/the-intelligence-trap"
+  },
+  {
+    "goodreadsId": 791506,
+    "title": "Genki I: An Integrated Course in Elementary Japanese",
+    "author": "Eri Banno",
+    "rating": 4,
+    "pages": 344,
+    "year": 2021
+  },
+  {
+    "goodreadsId": 56481725,
+    "title": "Staff Engineer: Leadership Beyond the Management Track",
+    "author": "Will Larson",
+    "rating": 4,
+    "pages": 337,
+    "year": 2021,
+    "review": "A very interesting book if you intend to follow the technical leadership track and are not really into management. This is a career I want to follow and helped me have a clear understanding of how staff+ engineers can operate in an organization.\n\nEach engineer's story was a little different because each organization requires different skills to solve their specific problems, but the ones that caught my attention were related to engineering sponsorship, technical vision & strategy, a lot of collaboration, and leadership.\n\nMost of the stories and content are in Will's blog: https://staffeng.com"
+  },
+  {
+    "goodreadsId": 41795733,
+    "title": "Range: Why Generalists Triumph in a Specialized World",
+    "author": "David Epstein",
+    "rating": 4,
+    "pages": 339,
+    "year": 2021
+  },
+  {
+    "goodreadsId": 40121378,
+    "title": "Atomic Habits: An Easy & Proven Way to Build Good Habits & Break Bad Ones",
+    "author": "James Clear",
+    "rating": 4,
+    "pages": 319,
+    "year": 2021,
+    "review": "→ https://www.iamtk.co/bookshelf/atomic-habits\n\nThe idea of the book is to break down goals into systems. And systems into habits. And habits into atomic habits.\n\nThe small behavior on a daily basis will compound and have an extraordinary effect on your life. We make good habits clear, attractive, easy, and satisfactory. And make bad habits invisible, unattractive, hard, and unsatisfactory.\n\nAtomic Habits & Compound Effect\n\nAtomic habits can have an enormous impact in our lives because the composition of small habits compounds in the long term. He talks about the idea of improving small parts of an \"engine\" in 1% to make this \"engine\" works better and better.\n\nThe example was his small habits while preparing to be one of the best players at college.\n\n- Make the bed\n- Organize the room\n- Sleep better\n- Constant training\n- Big impact: baseball national star\n\nAnother example was the improvement of the whole system for the British Cycling team.\n\nRedesign the bikes' saddles to make it more comfortable, electrically heated shorts to make the ideal muscular temperature, different muscular gel to better recovering, the best way to clean their hands to not get cold. The compound effect of all these little improvements had a big impact: Olympics gold medals, won the Tour de France, and many other championships.\n\nHabits are for the long run. Because it compounds over time. But the same time it can compound good habits, it can also compound bad habits. Examples:\n\n- Productivity: One more task in a day is small, but if you do an extra task each day for years, it compounds and have enormous impact. Impact: more projects done.\n- Stress: Compounding different kind of stress in a day-to-day life like bad relationship, bad sleep, toxic work have a very negative impact inside you. Impact: burnout.\n\nThe book also talks about other habits that compounding can have a good or bad impact on you: knowledge (good), negative thoughts (bad), good relationship and friends (good).\n\nSystems and Goals\n\nFocus on the [system](/designing-my-lifes-system), not (only) the goal.\n\nThe goal is related to the results I want to happen. The [system](/designing-my-lifes-system) is related to the process that lead to these results.\n\nThe goal is important to give a sense of direction, but the [system](/designing-my-lifes-system) is what makes the progress.\n\nThe [system](/designing-my-lifes-system) makes you have a mindset of continuous improvement and refinement cycle. The commitment to the process will determine the progress.\n\nBehavior Change\n\nTo change or create new habits, we need to change or create new behaviors.\n\nWe have 3 levels of behavior change:\n\n- Results: what we get\n- Process: what we do\n- Identity: what we believe\n\nThe idea is to get from `identity` to `results` by the `process`. The habits need to be part of the identity and it must not end when we get the results. Our behavior is the reflex of our identity.\n\n- The goal is not to read a book. The goal is to be a reader.\n- The goal is not to run a marathon. The goal is to become a runner.\n- The goal is not to play a instrument. The goal is to become an artist.\n\nThe process is simple:\n\n- Decide the type of person you want to become.\n- Prove it to yourself based on small wins.\n\nCreating habits\n\nWhat's the science behind habits?\n\n- Four stages:\n  - `cue`: the cue triggers your brain to initiate a behavior\n  - `craving`: the motivational force behind every habit\n  - `response`: the practice, the behavior, the habit\n  - `reward`: it satisfies us and teaches us\n\nIt's easy to set habits like \"I will study more\" or \"I will write more\". But this is very vague and you don't know where and when to actually do these things.\n\nBe specific with your habits. With an implementation intention, you don't need motivation or inspiration. You just do what you set to do.\n\nThe first rule to change a behavior is to make it crystal clear: write where and when to do it.\n\n- E.g.: I will [behavior] in [local] at [time]\n\nExamples:\n\n- Meditation: I will meditate for 5 minutes at 7 a.m. in my kitchen\n- Study: I will study Japanese for 20 minutes at 6 p.m. in my office\n- Exercise: I will exercise for an hour at 7 p.m. at the gym\n\nMaking good habits work\n\nThe process of creating a good habit works:\n\n- Make it clear\n- Make it attractive\n- Make it easy\n- Make it satisfactory\n\nHabit Stacking\n\nHabit stacking is the idea of linking a new habit to another. Examples:\n\n- After I pour my cup of coffee each morning, I will meditate for ten minutes.\n- After meditation, I will stretch my body with some exercises.\n- After stretching, I will run.\n- After running, I will take a cold shower.\n- And so on.\n\nHabits as freedom\n\nCreating habits is a way of freedom.\n\n- If you don't create a health finance habit, you don't have financial freedom\n- If you don't create a health life (eating, sleeping, exercising), you don't have freedom to use your energy at the best way possible\n- If you don't create a learning habit, you don't progress in your career\n\nEnvironment & Minimum Effort\n\n- It's easy to not play a guitar if it is kept in the wardrobe.\n- It's easy to not read a book if it is in hidden spot in the house.\n\nBefore doing the actual habit, the goal is to master the habit to show up.\n\nUse the minimum effort rule to ease the habit creation and the decision making. Create the environment to to make it easier to do the right thing.\n\n- If you want to be healthier, separate the fruits and vegetables to eat\n- If you want to exercise, prepare your clothes, shoes, and everything to be easier to do it\n- If you want to read more, make the book or the kindle accessible\n\nThe idea is to reduce the resistance to do the good habits. Creating an environment using the minimum effort rule is a way make it easier.\n\nReprogram your brain to do hard habits\n\nReassign the meaning of the habit with positive outcomes\n\n- Exercise: associate the running with positive skills\n  - Good: Healthier, stronger\n  - Bad: drain energy\n- Finances: associate with more freedom instead of sacrifice\n  - Good: financially freedom\n  - Bad: sacrifice\n\nMovement and Action\n\nWhat's the difference between movement and action?\n\n- `movement`: planing, learning, strategizing, but not actually doing, not actually acting\n- `action`: do the actual work\n\nThe concept is pretty simple:\n\n- Instead of only writing down 20 ideas for a blog post (movement), sit down and actually write the post (action).\n- Instead of only plan the best diet and listen to the best nutrition podcast (movement), start eating healthy (action).\n\nSometimes we use movement just to feel that we are acting. Sometimes we use it as a procrastination tool. The key for the habit is starting with repetition, not perfection. We will improve the habit along the way."
+  },
+  {
+    "goodreadsId": 26312997,
+    "title": "Peak: Secrets from the New Science of Expertise",
+    "author": "K. Anders Ericsson",
+    "rating": 5,
+    "pages": 336,
+    "year": 2020,
+    "review": "The main idea of the book is to present the idea of deliberate practice, a way to purposefully practice your craft to gain mental representation and become an expert in your field. The concept is simple:\n\n- Well-defined specific goals, not just repetition.\n- Focused, full of attention practice.\n- Get out of your comfort zone.\n- Monitor your progress.\n- Figure out how to maintain your motivation.\n\nYou design the learning process to learn how to do the craft, learn the mental representations that experts use in this field, and design a feedback loop (the regular cycle of try, fail, get feedback, try again, and so on is how the students will build their mental representations.)\n\nThe book has plenty of research and examples. It's a bit repetitive, but I like the idea of reinforcing the concept and make me think and rethink my ways of learning throughout the book."
+  },
+  {
+    "goodreadsId": 25238425,
+    "title": "The Effective Engineer: How to Leverage Your Efforts In Software Engineering to Make a Disproportionate and Meaningful Impact",
+    "author": "Edmond Lau",
+    "rating": 4,
+    "pages": 260,
+    "year": 2020,
+    "review": "I've been reading this book for 3 years now and it had different values for different moments in my career. As a new grad (or as a junior software engineer), the first time I read this book, I saw it with a lot of great tips and started applying in my career. The second time I read this book I was a more senior engineer and had a lot of different experiences in my career.\n\nReading this book for the second time was like remembering good examples from my career and things I could apply in some moments.\n\nFor new engineers, I think this book can be very valuable. Senior engineers, though, probably had these experiences before, but I think it can also be valuable for them as well. By the way, we are always learning.\n\nSo here are the notes I liked and documented while reading this book:\n\n## Dedicate time to develop a new skill\n\nAt Google, engineers have the 20/80 rule, where they can spend 20% of their time investing on innovation activities, personal projects, or learn new skills.\n\n- Think of using 20% of the time to make investments that will make you more effective in the long run.\n- Think of adjacent disciplines related to your core role. eg. product engineer learns product management, user research, frontend engineering. You can find adjacent disciplines to enrich your knowledge.\n- Using the time to master the programming language that you use: focus on developing a solid grasp of the advanced concepts, read one or two good books, use platforms like [exercism](https://exercism.io/) to receive feedback on your code.\n- Send Pull Requests to everyone you feel you can be benefited. Feedback on the code is really important to improve your coding skills. The feedback on the code can also start an interesting discussion about the language, clean code, system design, etc.\n- Use the time to discuss software design and architecture.\n- Have no fear jumping into code you don’t know: fear of failure hold us back. New codebases can be challenge at first, but we can always learn something new reading code.\n- Use the time to study new technologies: programming languages, frameworks, tools, etc\n- Read books: learn from lessons and mistakes of others. Re-apply knowledge without having to start from scratch.\n- Join discussion groups: a group of people to discuss and talk about a specific topic.\n- Attend talks / meetups / conferences. Maintain relationships\n- Follow blogs / Write posts\n- Build side projects / do what you love: hone your skills and do something that interest you.\n\n## Prioritize Regularly\n\nThere will always be more tasks to do than you have time for. Working on one task means not working on another. This is why prioritization is so important. Some tasks will have more impact and more value (business or engineering value) than others. It's important to sort these tasks.\n\n- List everything you need to do to start prioritizing: \"the human brain is optimized for processing, not for storage.\" - David Allen, Getting Things Done\n- Sort tasks by leverage: Estimate work by percentage of impact (0.1%, 1%, 10%, 100%) and the time each would take to implement (hours, days, weeks, months). With this visibility, we start to understand how we can prioritize by value and effort/time.\n- Focus on what directly produces value: \"when you get the important things right, the small things often don't matter\". At the end of the day, what matters is how much value you've created. Don't try to get everything done. Focus on what matters  - and what matters is what produces value. This value can be a business value like increase percentage of conversion in the landing page. Or it can be an engineering value like refactor this module, because it was a tech debit and will make the software easier to maintain and the developers more productive.\n\n## Productivity Engineering\n\nWe can always improve the developer experience and productivity.\n\n- Use the Checklist Manifesto by Dr. Atul Gawande: adoption of checklists has drastically reduced errors in fields after fields. eg. Pilots with pre-flight checklists. Surgeons with operations checklist. ToDo list for a feature implementation, from database design to backend to frontend, and automated tests.\n- Protect your schedule: engineers need longer and more contiguous blocks of time. Focused time, called by *flow* by psychologist Mihály Csíkszentmihályi. *Flow* is a state of effortless concentration so deep that they lose their sense of time, of themselves, of their problems. When possible preserve larger blocks of focused time in your schedule.\n- Limit the amount of work in progress: it can be tempting to try to tackle many things at once. When we fragment our attention too much, we end up reducing our overall productivity\n\n## Invest in iteration speed\n\nTo improve the iteration speed, we need to basically improve the engineering cycle. From when the engineer gets a new task to shipping it to production. When the iteration speed is fast, we take business opportunities and we learn faster.\n\n- Move fast to learn fast: The faster that you can iterate, the more that you can learn about what works and what doesn't work. With the \"Move fast and break things\" mantra, Facebook is a brilliant example of why investing in iteration speed is such a high-leverage decision. Many new employees ship code to production in their first few days. Facebook's culture emphasizes iterating quickly and focusing on impact rather than being conservative and minimizing mistakes. When you move too slowly trying to avoid mistakes, you lose opportunities.\n- Invest in time-stamping tools\n    - \"I’ve found that almost all successful people write a lot of tools. A very good indicator of future success of the first things a person did on a problem was to write a tool.\"  -  Bobby Johnson, former Facebook director of infrastructure engineering.\n    - \"if you have to do something manually more than twice, then write a tool for the third time\" -  Raffi Krikorian, former VP of Platform Engineering at Twitter.\n- The time-saving tools also scale with team adoption. A tool that saves you one hour per day saves 10 times as much when you get 10 people on your team to use it. That's why companies like Google, Facebook have entire teams devoted to improving internal development tools.\n\n## **Master your programming environment**\n\nTo improve your experience developing software, mastering your coding environment is essential to be productive.\n\n- **Get proficient with your favorite text editor or IDE**: figure out the workflows for efficient file navigation, search, replace, auto-completion. Learn and practice.\n- **Get familiar with shell commands**: use grep, sort, uniq, find, wc, awk, etc.\n- **Prefer keyboard over mouse**: moving our hands back and forth from the keyboard to the mouse takes time. Many applications offer keyboard shortcuts. This an opportunity for optimization.\n- **Automate your manual workflows**: as a rule of thumb, once you've manually performed a task three or more times, start thinking if it would be worthwhile to automate that task. Example: setup a hot reload for frontend development. When you update the HTML or CSS files, it would automatically update the browser.\n- **Test out ideas on an interactive interpreter**: Python, Ruby, and Javascript have interpreters available to test your code. Use it to build confidence that your program behaves as expected. The REPL is a very good tool to test our code and consistently get feedback.\n\n## Measure what you want to improve\n\nTo see if our work is having a real impact, we need metrics.\n\nGoogle, for example, use metrics for the quality of the search\n\n- Dan Russel, tech lead responsible for search quality at Google, explains that user happiness is correlated to \"that sense of delight\". Example: when a user query `28 euro to usd` and automatically converts it to you.\n- Steven Levy: the best indication of user happiness is \"long click\". When someone clicks a search result and doesn't return to the search page, or stays on the result page for a long time.\n- A good example of the frontend world is the performance metrics for the browser. Google created the Web Vitals, the way to measure user experience related to web performance.\n- What you don't measure is important as well: most call centers asses the performance of customer service representatives using their \"average handle time\". Reducing this metric saves costs because employees handle more phone calls per day. But this was not something that Tony Hsieh, Zappos CEO, actually want to optimize for. \"This [metric] translates into reps worrying about how quickly they can get a customer off the phone, which in our eyes is not delivering great customer service.. we just care about whether the rep goes above and beyond for every customer\".\n- Internalize useful numbers: Percona can audit your database and show how well it's performing. They internalize useful numbers as how slow queries are, number of connections, so they can benchmark a particular system's performance. The knowledge of useful numbers provides a valuable shortcut for knowing where to invest effort to maximize gains.\n\n## Instrument everything to understand what is going on\n\nMonitoring errors and system reliability have a huge importance in software engineering. \n\n- Jack Dorsey, Twitter Co-Founder, told that one of the most valuable lessons he learned years at Twitter was the importance of instrument everything. \"For the first 2 years of Twitter, we were flying blind. We had no idea what was going on with the network. We had no idea what was going on with the system, because we could not see what was happening\". After Twitter engineers started monitoring and instrumenting their systems were they able to identify problems and build a much more reliable service.\n- Adopting a mindset of instrumentation means ensuring we have a set of dashboard that surface key health metrics and that enable us to drill down the relevant data.\n\n## Validate your ideas early and quickly\n\nSometimes we have ideas to make the product or the software better, but we are not sure if it really works. Validate your ideas early and quickly to see if it is worth the time and effort, if it can be improved.\n\n- Iteration provides opportunities to validate new ideas. Iterate quickly to validate quickly.\n- Little efforts to validate if it is worth doing large implementations. It can be a very small implementation to see if the idea works. It can talking to a more experienced engineer to see if you are not forgetting anything. It can be presentation for the team explaining the change you want to do. It can be a ADR (Architecture Decision Record). Find ways to get feedback.\n- Reduce risks by breaking the project in small pieces. When you have smaller pieces, you have more control and less risks of doing the wrong thing or doing much more than the expected. This idea works well when refactoring a legacy codebase. Refactor very small pieces, run the tests, and see how the system behaves.\n\n## Balance quality with pragmatism\n\nAs software engineers, we always need to strive for quality. Sometimes we don't control over the quality because of a deadline or any other issue in the project. But we always need to find opportunities to the best work possible, but with pragmatism. \n\nImplementing an abstraction that will take 2 days but will improve the software quality and make developers productive is a good idea. Implementing an abstraction that will take a month can be a signal to not do it now.\n\nThe idea is to write down the tradeoffs and find the balance in our decisions.\n\n- Manage complexity through abstraction: it solves the hard problems once and enables the solutions to be used multiple times.\n- \"Pick the right ones (abstraction), and programming will flow naturally from design; modules will have small and simple interfaces; and new functionality will more likely to fit in without extensive reorganization. Pick the wrong ones, and programming will be a series of nasty surprises; interfaces will become baroque and clumsy as they are forced to accommodate unanticipated interactions, and even the simplest of changes will be hard to make\"\n\n## Activities where automation can help\n\n- Validating that a piece of code, an interaction, or a system behaves as expected\n- Detecting spikes in the error rate\n- Checking code to ensure it conforms to style guidelines"
+  },
+  {
+    "goodreadsId": 18051754,
+    "title": "Crafting Rails 4 Applications: Expert Practices for Everyday Rails Development",
+    "author": "José Valim",
+    "rating": 4,
+    "pages": 208,
+    "year": 2016
+  },
+  {
+    "goodreadsId": 10127019,
+    "title": "The Lean Startup",
+    "author": "Eric Ries",
+    "rating": 4,
+    "pages": 299,
+    "year": 2016
+  },
+  {
+    "goodreadsId": 6261920,
+    "title": "The Rspec Book: Behaviour Driven Development with RSpec, Cucumber, and Friends",
+    "author": "David Chelimsky",
+    "rating": 4,
+    "pages": 426,
+    "year": 2016
+  },
+  {
+    "goodreadsId": 32647859,
+    "title": "Agile Web Development with Rails, 3rd Edition",
+    "author": "Dave Thomas",
+    "rating": 4,
+    "pages": 850,
+    "year": 2014
+  },
+  {
+    "goodreadsId": 2998152,
+    "title": "JavaScript: The Good Parts",
+    "author": "Douglas Crockford",
+    "rating": 4,
+    "pages": 153,
+    "year": 2014
+  },
+  {
+    "goodreadsId": 35167685,
+    "title": "\"Surely You're Joking, Mr. Feynman!\": Adventures of a Curious Character",
+    "author": "Richard P. Feynman",
+    "rating": 5,
+    "pages": 400,
+    "review": "Probably the best book I've read this year so far. This is a collection of fun and delightful anecdotes by Richard Feynman compiled into a book.\n\nI had so much fun reading the stories of this playful, curious, and eccentric individual. Such a unique character.\n\nPlayful because of his adventures and sense of humor. Always very authentic and with pure honesty. One of the best chapters was the 'safecracker' one, that he was learning to crack safes and playing around with them in Los Alamos. Now, imagine you're working on the Manhattan Project, building a nuclear bomb, and suddenly this brilliant 24-year-old graduate student is making practical jokes.\n\nAnother passage I cracked up was when they were called to work on the bomb:\n\n“We were told to be very careful - not to buy our train ticket in Princeton, for example, because Princeton was a very small station, and if everybody bought train tickets to Albuquerque, New Mexico, in Princeton, there would be some suspicions that something was up. And so everybody bought their tickets somewhere else, except me, because I figured if everybody bought their tickets somewhere else…”\n\nAnother one was when he won a Nobel Prize and got a phone call at 3:30:\n\n—  \"Professor Feynamn? You've won a Nobel Prize.\"\n—  \"Yeah, but I'm sleeping! It would have been better if you had called me in the morning\" - and I hung up\n\nCurious because he was passionate about understanding the world, about learning, basically curious about everything. From a theoretical physicist to a radio fixer to a drummer to a bongo player to a painter to a safecracker. He not only was curious about all those things and played with them but he mastered them in some sense.\n\nEccentric because he was pure honest and integral. As a Brazilian person myself, I had fun reading about his trips to Brazil to give lectures (and have fun). One of the passages I liked the most was when he learned Portuguese and decided to give his technical lectures in this language because the students would understand him better. And then he would tell how the Brazilian education system was failing because they were too focused on memorizing for exams rather than learning and understanding (not much changed if you would ask me).\n\nThere are many anecdotes I loved reading and I can go on and on talking about them.\nI will just finish this review with how remarkable that era was. Imagine you are giving your first technical lecture and John von Neumann and Einstein were there to watch you. Or go work on one of the big projects the world had and you work together with Oppenheimer, Enrico Fermi, and Niels Bohr. Such a remarkable era."
+  },
+  {
+    "goodreadsId": 18693655,
+    "title": "A Mind for Numbers: How to Excel at Math and Science",
+    "author": "Barbara Oakley",
+    "rating": 4,
+    "pages": 336,
+    "review": "I really enjoyed reading this book. It's a fast read, really easy to grasp even though there are lots of scientific concepts. Dr. Barbara did a great job making the book very accessible for any people at any stage.\n\nMost of the topics covered about learning I've already learned before but the most interesting one, at least for me, was the “Focused vs Diffuse” modes and how taking breaks makes sense to solve challenging problems and learn difficult topics.\n\nOther important ideas from the book that help us learn better and faster are: recalling the main ideas, testing yourself, using space repetition, alternating different problem-solving techniques, taking breaks, using exploratory questioning and simple analogies, focusing and removing distractions, and creating chunks of knowledge over time."
+  },
+  {
+    "goodreadsId": 13838796,
+    "title": "Data Structures and Algorithms in Python",
+    "author": "Michael T. Goodrich",
+    "rating": 4,
+    "pages": 768,
+    "review": "I've been reading this book for 4 years now. Usually, Algorithm books are not the type of book that you read from front-to-back in one seat. It works more like a reference book. You are curious about Binary Search Tree, you get the chapter, read the theory, understand the concepts, and try to implement it. The book has all this experience, from theory and concepts to Python implementations and exercises to practice. I'm not sure if the authors use the Python best practices or clean code. Some bits are just difficult to understand."
+  },
+  {
+    "goodreadsId": 6828896,
+    "title": "Delivering Happiness: A Path to Profits, Passion, and Purpose",
+    "author": "Tony Hsieh",
+    "rating": 4,
+    "pages": 246
+  },
+  {
+    "goodreadsId": 82888,
+    "title": "Dom Casmurro",
+    "author": "Machado de Assis",
+    "rating": 5,
+    "pages": 176
+  },
+  {
+    "goodreadsId": 18197267,
+    "title": "Don't Make Me Think, Revisited: A Common Sense Approach to Web Usability",
+    "author": "Steve Krug",
+    "rating": 4,
+    "pages": 216
+  },
+  {
+    "goodreadsId": 25541028,
+    "title": "Elon Musk: Tesla, SpaceX, and the Quest for a Fantastic Future",
+    "author": "Ashlee Vance",
+    "rating": 4,
+    "pages": 392,
+    "review": "For me, there is doubt that Elon is a special and very unique person. I liked that the book painted him not only as a visionary solving real humanity's problems but as a human being that's always learning, improving, failing constantly, and very passionate about interesting problems and the space."
+  },
+  {
+    "goodreadsId": 15881,
+    "title": "Harry Potter and the Chamber of Secrets",
+    "author": "J.K. Rowling",
+    "rating": 4,
+    "pages": 341,
+    "review": "As someone who prefers reading non-fiction over fiction most of the time, it's so refreshing to get myself laughing and have a smile on my face while reading Harry Potter. Particularly the penultimate chapter was very exciting and entertaining, the episode of Harry vs the basilisk.\n\nReading Fred and George's pranks is so refreshing. They don't really care much about anything that is going on, people dying because of the beast in the chambers of secret. They just don't lose the opportunity to play around, do pranks, and make people laugh.\n\nOther things I liked:\n- Ginny had a \"crush\" on Harry \n- The brilliant research by Hermione on the basilisk\n- Professor Lockhart remembers me of today's influencers lol A lot of marketing, little skills."
+  },
+  {
+    "goodreadsId": 34684622,
+    "title": "Leonardo da Vinci",
+    "author": "Walter Isaacson",
+    "rating": 4,
+    "pages": 624,
+    "review": "600 pages of one of the geniuses of history. But Leonardo was a genius not only because of his accomplishments but also because of the process of his results. Obsessed with details, respecting the facts, trying different experiences to prove his hypothesis, and just following his curiosity. He is an artist, an engineer, an architect, a theater producer, and so many more different things. This book tries to capture all nuances and details about his life and how he was really different."
+  },
+  {
+    "goodreadsId": 27273548,
+    "title": "Marugoto: Katsudo Japanese language and culture Elementary 1",
+    "author": "The Japan Foundation",
+    "rating": 4,
+    "pages": 184
+  },
+  {
+    "goodreadsId": 13589182,
+    "title": "Mastery",
+    "author": "Robert Greene",
+    "rating": 5,
+    "pages": 318,
+    "review": "I always feel like re-reading this book every year. It's a masterpiece about being a master. I like how Robert Greene tells stories to teach us ideas and concepts from important characters of history. There are historical characters like Leonardo Da Vinci, Mozart, Goethe, and Einstein, and contemporary characters like Paul Graham, Fred Roach, and Yoky Matsuoka. He depicts each character to teach us how to be a master of our own craft.\n\nThis is the type of book I'll be re-reading my entire life in search of mastery."
+  },
+  {
+    "goodreadsId": 25614523,
+    "title": "Originals: How Non-Conformists Move the World",
+    "author": "Adam Grant",
+    "rating": 4,
+    "pages": 326,
+    "review": "This book was recommended by a very talented friend, but it took 2 years to start reading this piece. At first, the title seemed too magical, but I liked how the author deconstructed what it is like to be an Original person. For each chapter, he talks about the story of a successful person mixed and supported by social researches by his and other brilliant researchers' experiments. Even though all the concepts behind his ideas made sense to me, I think it is really difficult to unpack the idea of all Originals (aka innovative and successful people) into a 200 pages book."
+  },
+  {
+    "goodreadsId": 6732019,
+    "title": "Rework",
+    "author": "Jason Fried",
+    "rating": 4,
+    "pages": 279
+  },
+  {
+    "goodreadsId": 11084145,
+    "title": "Steve Jobs",
+    "author": "Walter Isaacson",
+    "rating": 4,
+    "pages": 630
+  },
+  {
+    "goodreadsId": 2746780,
+    "title": "Ten Basic Rules for Better Living",
+    "author": "Manly P. Hall",
+    "rating": 4,
+    "pages": 52,
+    "review": "Just loved this tiny book. It was written in 1953, but it's still timeless. I like how she gives different and new perspectives for ideas and behaviors. Personally, I liked the \"Do not accumulate more than you need\" and \"Find a reason for you existence\" rules, but what I really need to put into practices are the \"Learn to relax\" and \"Do not worry\".\n\nThese a the rules she talks about:\n\n1. Do not worry. \n2. Do not try to dominate friends and family. \n3. Have moderate ambitions. \n4. Do not accumulate more than you need. \n5. Learn to relax\n6. Cultivate a sense of humor.\n7. Find a reason for your existence. \n8. Never intentionally harm any person (neither with words or deeds). \n9. Beware of anger. \n10. Never blame others for your own mistakes."
+  },
+  {
+    "goodreadsId": 9420697,
+    "title": "The Compound Effect: Jumpstart Your Income, Your Life, Your Success",
+    "author": "Darren Hardy",
+    "rating": 4,
+    "pages": 162,
+    "review": "It is a simple book with a simple message: small, smart, actionable choices, behavior, and habits with enough time and consistency to change your entire lifestyle.\nAll my notes and reflection: https://twitter.com/leandrotk_/status/1252008581110661125"
+  },
+  {
+    "goodreadsId": 7518289,
+    "title": "The Facebook Effect: The Inside Story of the Company That is Connecting the World",
+    "author": "David Kirkpatrick",
+    "rating": 4,
+    "pages": 384
+  }
+]

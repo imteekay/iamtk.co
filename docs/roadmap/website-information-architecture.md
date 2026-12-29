@@ -28,7 +28,7 @@ The goal is to **have it all without feeling scattered**: visitors arriving for 
 - **Non-technical primitives already built:**
   - `Essays` (`content/essay/` — 5 learning/self-improvement essays, currently without a dedicated `/essays` index)
   - `Commonplace` (`/commonplace` — 14 life/learning/productivity/software topics)
-  - `Bookshelf` (`/bookshelf` — interactive 3D shelf + reviews)
+  - `Bookshelf` (`/bookshelf` — hover shelf + reviews; 3D version at `/legacy-bookshelf`)
   - `Habit Tracker` (`/habit-tracker` — health, learning, fitness, mindfulness calendars)
   - `Tags` (`/tags/stories`, `/tags/lifestyle-design`, `/tags/machine-learning`, etc.)
 
