@@ -8,6 +8,11 @@ const Wrapper = styled.header`
     position: sticky;
     top: calc(var(--navbar-height) + var(--space-4));
     align-self: start;
+
+    /* Starts on the same line as the bookcase and the details. */
+    > :first-child {
+      margin-top: 0;
+    }
   }
 `;
 

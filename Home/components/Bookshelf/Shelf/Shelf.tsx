@@ -10,7 +10,7 @@ import styled from '@emotion/styled';
 import { flushSync } from 'react-dom';
 
 import { BookDetails } from './BookDetails';
-import { Bookcase } from './Bookcase';
+import { Bookcase, CASE_WIDTH } from './Bookcase';
 import { Sidebar } from './Sidebar';
 import { Spine } from './Spine';
 import { arrange } from './arrange';
@@ -26,10 +26,12 @@ const Layout = styled.section`
   }
 
   ${desktopHover} {
+    /* Equal side columns keep the bookcase in the middle of the page. */
+    --side: clamp(190px, 20vw, 270px);
     display: grid;
-    grid-template-columns: 120px minmax(0, 480px) 300px;
+    grid-template-columns: var(--side) minmax(0, ${CASE_WIDTH}) var(--side);
     justify-content: center;
-    gap: var(--space-6);
+    column-gap: clamp(32px, 5vw, 96px);
 
     &[data-open='true'] {
       padding-bottom: 0;

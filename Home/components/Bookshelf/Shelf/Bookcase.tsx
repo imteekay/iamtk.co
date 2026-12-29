@@ -7,7 +7,7 @@ import { materials } from 'data/bookshelf/materials';
 
 const COLUMNS = 3;
 /* Small enough that the books read as objects on a shelf, not as buttons. */
-const CASE_WIDTH = 480;
+export const CASE_WIDTH = 'clamp(330px, 29vw, 500px)';
 
 /* Open metal shelving: the gaps between compartments are the uprights. */
 const Case = styled.div`
@@ -18,7 +18,7 @@ const Case = styled.div`
   column-gap: 4px;
   align-self: start;
   width: 100%;
-  max-width: ${CASE_WIDTH}px;
+  max-width: ${CASE_WIDTH};
   margin: 0 auto;
   padding: 4px 4px 0;
   border-radius: 2px;

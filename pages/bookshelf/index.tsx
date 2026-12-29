@@ -16,7 +16,7 @@ const Page: NextPage = () => (
     <main id="main">
       <div
         className="content"
-        style={{ '--content-max-width': '1100px' } as CSSProperties}
+        style={{ '--content-max-width': 'none' } as CSSProperties}
       >
         <Shelf books={books} />
       </div>
