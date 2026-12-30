@@ -97,10 +97,6 @@ Weakest areas get the extra energy (power-law rule). Starting guess: meditation,
 
 **Nutrition rules.** Hara Hachi Bu (stop at ~80% full) is the default. Plate order: vegetables and salad first, then protein (~1.6–2 g/kg), low-calorie food as the base. Planned flex meals (burger, steak) are in the plan, not failures. An optional 14:10 eating window is a tool, not a streak. Target weight to be set from a real starting weigh-in.
 
-### Goal charts (Harada Method)
-
-Each goal has an Open Window 64 chart (1 goal, 8 pillars, 64 actions) with examples and a learning technique per pillar, at [iamtk.co/life-design/goals](https://iamtk.co/life-design/goals). The charts are menus of actions; the quotas below are still what gets scored.
-
 ## 5. Weekly goals (derived from Q1)
 
 | Quarterly goal   | Weekly quota (80% sized)                                                                | Minimum            |

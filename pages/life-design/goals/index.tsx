@@ -17,11 +17,11 @@ const Page: NextPage = () => (
     <Head
       title="TK —— 2027 Goal Charts"
       description="My 2027 goals broken down with the Harada Method: one goal, 8 pillars and 64 actions per chart."
-      imageUrl="/logo.jpeg"
+      noindex
     />
     <main id="main">
       <div className="content">
-        <BackLink href="/life-design" label="Life Design 2027" />
+        <BackLink />
         <Title text="Goal charts" />
         <p>
           Each 2027 goal, broken down with the Open Window 64 chart from the

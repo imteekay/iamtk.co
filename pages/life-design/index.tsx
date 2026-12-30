@@ -33,7 +33,6 @@ const Page: NextPage<Props> = ({ content }) => (
         <BackLink />
         <Title text="Life Design 2027" />
         <p>
-          <Link href="/life-design/goals">Goal charts</Link> ·{' '}
           <Link href="/life-design/progress">Progress</Link> ·{' '}
           <Link href="/habit-tracker">Habit tracker</Link> ·{' '}
           <Link href="/updates">Updates</Link>

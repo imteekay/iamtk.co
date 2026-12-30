@@ -33,4 +33,19 @@ test.describe('Harada goal charts', () => {
     );
     expect(overflow).toBeLessThanOrEqual(0);
   });
+
+  test('stays unlisted: no link from /life-design and noindex on the pages', async ({
+    page,
+  }) => {
+    await page.goto('/life-design');
+    await expect(page.locator('a[href^="/life-design/goals"]')).toHaveCount(0);
+
+    for (const path of ['/life-design/goals', '/life-design/goals/work']) {
+      await page.goto(path);
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+        'content',
+        'noindex,follow',
+      );
+    }
+  });
 });

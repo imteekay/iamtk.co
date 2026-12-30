@@ -63,7 +63,7 @@ const Page: NextPage<Props> = ({ goal, previous, next }) => (
     <Head
       title={`TK —— ${goal.name}: 2027 goal chart`}
       description={`Harada Method chart for ${goal.name}: 8 pillars, 64 actions, with examples and learning techniques.`}
-      imageUrl="/logo.jpeg"
+      noindex
     />
     <main id="main">
       <div className={`content ${wideClass}`}>
