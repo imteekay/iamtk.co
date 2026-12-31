@@ -8,9 +8,13 @@ Aiming for ten times instead of two requires dropping about 80% of current work.
 
 A goal turns into progress through a system that does not depend on motivation: plan for what failed last time, reduce friction and design for the worst day.[^systems] A yearly version of this rates every area of life, turns a chosen end result into a 90-day target and weekly actions under your control, and reviews them after six months.[^ira]
 
+Delegation comes after understanding the work. The advice is to build the first versions yourself, or at least know the exact problem, before handing it to a hire or to AI, while keeping what depends on taste and relationships.[^zhang]
+
 ## Widen your luck
 
 Luck is doing times telling, so zero in either gives nothing.[^roberts] Doing means running many experiments, since "It’s the rate of experimentation, the number of shots on goal, that provides the magic". Telling means curious conversations with no agenda, giving before taking, writing in public and hosting small gatherings, with an awkward stretch before anything compounds.[^cate] A longer version adds two more factors, position and staying power, because "Luck surface area and positioning mean nothing if you have no staying power."[^matla]
+
+Room and company matter too. Running below full capacity leaves space for unplanned openings, and being around people a few steps ahead can prompt the first real action, which then leads to the next.[^zhang] The evidence here is one creator's own year, told in an article that also promotes their paid community.
 
 [^tenx]: Dr. Benjamin Hardy, [10x Is Easier Than 2x: How World-Class Entrepreneurs Achieve More by Doing Less](/commonplace/r/10x-is-easier-than-2x).
 [^agents]: JA Westenberg, [Agents Are Cheap. Agency Is Everything.](/commonplace/r/agents-are-cheap-agency-is-everything).
@@ -19,3 +23,4 @@ Luck is doing times telling, so zero in either gives nothing.[^roberts] Doing me
 [^roberts]: Jason Roberts, [How to Increase Your Luck Surface Area](/commonplace/r/increasing-your-luck-surface-area).
 [^cate]: Cate Hall, [How to increase your surface area for luck](/commonplace/r/how-to-increase-your-surface-area-for-luck).
 [^matla]: Sam Matla, [How to Increase Your Luck Surface Area (Ultimate Guide)](/commonplace/r/luck-surface-area).
+[^zhang]: Hannah Zhang, [How I achieved all my goals in 2026 (and how to hit yours in 2027)](/commonplace/r/how-i-achieved-all-my-goals-in-2026).

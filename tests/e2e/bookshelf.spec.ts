@@ -1,87 +1,99 @@
-import { reviewedBooks } from '../../data/bookshelf/sampleBooks';
-import { expect, test } from '@playwright/test';
+import { books } from '../../data/bookshelf/books';
+import { devices, expect, type Page, test } from '@playwright/test';
 
-test.describe('Interactive bookshelf fallback (no WebGL)', () => {
+const first = books[0];
+const [second, third] = books.filter((book) =>
+  book.review?.href.startsWith('/bookshelf/'),
+);
+
+const spine = (page: Page, book: typeof books[number]) =>
+  page.getByRole('button', {
+    name: `${book.title}, ${book.author}`,
+    exact: true,
+  });
+
+const details = (page: Page) =>
+  page.getByRole('complementary', { name: 'Book details' });
+
+const heading = (page: Page, name: string) =>
+  details(page).getByRole('heading', { level: 2, name, exact: true });
+
+test.describe('Bookshelf on desktop', () => {
   test.beforeEach(async ({ page }) => {
-    await page.addInitScript(() => {
-      const originalGetContext = HTMLCanvasElement.prototype.getContext;
-      HTMLCanvasElement.prototype.getContext = function patchedGetContext(
-        this: HTMLCanvasElement,
-        type: string,
-        ...args: unknown[]
-      ) {
-        if (
-          type === 'webgl' ||
-          type === 'webgl2' ||
-          type === 'experimental-webgl'
-        ) {
-          return null;
-        }
-        return originalGetContext.apply(this, [type, ...args] as never);
-      } as typeof HTMLCanvasElement.prototype.getContext;
-    });
-
     await page.goto('/bookshelf');
   });
 
-  test('lists all reviewed books and opens/dismisses a review preview with Escape', async ({
-    page,
-  }) => {
-    const shelf = page.getByRole('region', { name: 'Interactive bookshelf' });
-    await expect(shelf).toBeVisible();
-    await expect(shelf.getByText(/3D shelf is unavailable/i)).toBeVisible();
-
-    const bookButtons = shelf
-      .getByRole('list', { name: 'Books' })
+  test('shows every book and previews on hover', async ({ page }) => {
+    const spines = page
+      .getByRole('group', { name: 'Books' })
       .getByRole('button');
-    await expect(bookButtons).toHaveCount(reviewedBooks.length);
+    await expect(spines).toHaveCount(books.length);
+    await expect(heading(page, first.title)).toBeVisible();
 
-    const deepWork = reviewedBooks[0];
-    const deepWorkBtn = shelf.getByRole('button', { name: deepWork.title });
-    await deepWorkBtn.click();
-
-    await expect(deepWorkBtn).toHaveAttribute('aria-pressed', 'true');
-    const detail = shelf.getByRole('complementary');
-    await expect(detail).toBeVisible();
+    await spine(page, second).hover();
+    await expect(heading(page, second.title)).toBeVisible();
     await expect(
-      detail.getByRole('heading', { level: 2, name: deepWork.title }),
-    ).toBeVisible();
-    await expect(
-      detail.getByText(deepWork.author, { exact: true }),
-    ).toBeVisible();
-    await expect(
-      detail.getByRole('link', { name: 'Read the full review' }),
-    ).toHaveAttribute('href', `/bookshelf/${deepWork.id}`);
-
-    await page.keyboard.press('Escape');
-    await expect(detail).toHaveCount(0);
-    await expect(deepWorkBtn).toBeFocused();
+      details(page).getByRole('link', { name: 'Read the full review' }),
+    ).toHaveAttribute('href', `/bookshelf/${second.id}`);
   });
 
-  test('links custom essay/series books properly and restores focus via Return to shelf', async ({
-    page,
-  }) => {
-    const shelf = page.getByRole('region', { name: 'Interactive bookshelf' });
-    await expect(shelf.getByRole('list', { name: 'Books' })).toBeVisible();
+  test('pins on click until Escape', async ({ page }) => {
+    await spine(page, second).click();
+    await expect(spine(page, second)).toHaveAttribute('aria-pressed', 'true');
 
-    const artOfLearningBtn = shelf.getByRole('button', {
-      name: 'The Art of Learning',
-    });
-    await artOfLearningBtn.click();
-    await expect(
-      shelf.getByRole('link', { name: 'Read the essay' }),
-    ).toHaveAttribute('href', '/essays/the-art-of-learning');
+    await spine(page, third).hover();
+    await expect(heading(page, second.title)).toBeVisible();
 
-    const interpreterBtn = shelf.getByRole('button', {
-      name: 'Writing an Interpreter in Go',
-    });
-    await interpreterBtn.click();
-    await expect(
-      shelf.getByRole('link', { name: 'Read the series' }),
-    ).toHaveAttribute('href', '/series/building-an-interpreter');
+    await page.keyboard.press('Escape');
+    await expect(spine(page, second)).toHaveAttribute('aria-pressed', 'false');
+    await spine(page, first).hover();
+    await expect(heading(page, first.title)).toBeVisible();
+  });
 
-    await shelf.getByRole('button', { name: 'Return to shelf' }).click();
-    await expect(shelf.getByRole('complementary')).toHaveCount(0);
-    await expect(interpreterBtn).toBeFocused();
+  test('filters by the year a book was read', async ({ page }) => {
+    const year = first.year!;
+    const other = books.find((book) => book.year && book.year !== year)!;
+
+    await page
+      .getByRole('navigation', { name: 'Filter by reading year' })
+      .getByRole('button', { name: String(year) })
+      .click();
+
+    await expect(page).toHaveURL(new RegExp(`#${year}$`));
+    await expect(spine(page, other)).toBeDisabled();
+    await expect(spine(page, first)).toBeEnabled();
+  });
+
+  test('moves between books with the arrow keys', async ({ page }) => {
+    await spine(page, first).focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(spine(page, books[1])).toBeFocused();
+    await expect(heading(page, books[1].title)).toBeVisible();
+
+    await page.keyboard.press('End');
+    await expect(spine(page, books[books.length - 1])).toBeFocused();
+  });
+});
+
+test.describe('Bookshelf on touch screens', () => {
+  const { defaultBrowserType: _, ...phone } = devices['Pixel 5'];
+  test.use(phone);
+
+  test('opens and closes a bottom sheet', async ({ page }) => {
+    await page.goto('/bookshelf');
+    await expect(details(page)).toBeHidden();
+
+    // Deep Work sits where the sheet opens, so the page has to scroll.
+    await spine(page, first).tap();
+    await expect(heading(page, first.title)).toBeVisible();
+    await expect(async () => {
+      const sheet = (await details(page).boundingBox())!;
+      const box = (await spine(page, first).boundingBox())!;
+      expect(box.y + box.height).toBeLessThanOrEqual(sheet.y);
+    }).toPass();
+
+    await details(page).getByRole('button', { name: 'Close details' }).tap();
+    await expect(details(page)).toBeHidden();
+    await expect(spine(page, first)).toBeFocused();
   });
 });

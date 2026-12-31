@@ -35,3 +35,7 @@
 - **Add a commonplace resource:** Add a frontmatter Markdown file under `content/commonplace/resources/` referencing valid slugs from `data/commonplace/topics.ts`.
 - **Log a habit entry:** Append daily `{ date, count, level }` rows to the relevant file in `data/habit-tracker/`.
 - **Refresh external link previews:** Run `yarn update:link-previews` to update `data/link-previews.json` and excerpts under `public/link-previews/`.
+
+## Life design and weekly reviews
+
+`docs/life-design-2027.md` is the source for `/life-design` (rendered through `serializeMDX`, with relative repo links stripped by `stripRelativeLinks` in `src/lib/lifeDesign.ts`). Weekly status rows live in `data/life-design/scorecard-2027.json` (`Scorecard` type) and render on `/life-design/progress`. Review templates are in `data/life-design/reviews/`. Daily and weekly-quota habits are entries in `data/habit-tracker/` (new `relationships` category). Public content must follow the privacy rules in the doc: no company-confidential data, no personal details of family or partner.

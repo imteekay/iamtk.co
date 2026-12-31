@@ -6,8 +6,7 @@ import type { GetStaticProps, NextPage } from 'next';
 import { BackLink } from 'Base/components/BackLink';
 import { Head } from 'Base/components/Head';
 import { Title } from 'Base/components/Title';
-import { bookshelfList } from 'Home/components/Bookshelf/bookshelfList';
-import { reviewedBooks } from 'data/bookshelf/sampleBooks';
+import { books, reviewCount } from 'data/bookshelf/books';
 import { habitRegistry } from 'data/habit-tracker/registry';
 import { syllabiList } from 'data/syllabi';
 import { EntryList, EntryRow } from 'src/design-system';
@@ -230,9 +229,8 @@ export const getStaticProps: GetStaticProps<PageProps> = async () => {
     {
       href: '/bookshelf',
       name: 'Bookshelf',
-      description:
-        'An interactive 3D shelf of books I have read, reviewed, and returned to.',
-      meta: `${reviewedBooks.length} reviewed · ${bookshelfList.length} logged`,
+      description: 'A shelf of books I have read, reviewed, and returned to.',
+      meta: `${reviewCount} reviewed · ${books.length} logged`,
     },
     {
       href: '/commonplace',

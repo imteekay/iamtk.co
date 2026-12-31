@@ -1,5 +1,13 @@
 [
   {
+    "id": "2026-12-27-life-design-2027",
+    "date": "2026-12-27",
+    "kind": "milestone",
+    "text": "Designed Q1 2027 goals, weekly habits and a weekly/monthly review system, tracked and published openly.",
+    "href": "/life-design",
+    "linkLabel": "Life Design 2027"
+  },
+  {
     "id": "2026-06-15-finetuning-foundation-models",
     "date": "2026-06-15",
     "kind": "writing",

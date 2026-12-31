@@ -1,6 +1,9 @@
 import absWorkout from 'data/habit-tracker/abs-workout';
 import backWorkout from 'data/habit-tracker/back-workout';
 import drinkWater from 'data/habit-tracker/drink-water';
+import filmLearning from 'data/habit-tracker/film-learning';
+import financeLearning from 'data/habit-tracker/finance-learning';
+import haraHachiBu from 'data/habit-tracker/hara-hachi-bu';
 import intermittentFasting from 'data/habit-tracker/intermittent-fasting';
 import meditation from 'data/habit-tracker/meditation';
 import moisturizer from 'data/habit-tracker/moisturizer';
@@ -8,8 +11,10 @@ import plyometrics from 'data/habit-tracker/plyometrics';
 import practiceGuitar from 'data/habit-tracker/practice-guitar';
 import readBook from 'data/habit-tracker/read-book';
 import running from 'data/habit-tracker/running';
+import spacedRepetition from 'data/habit-tracker/spaced-repetition';
 import studyMl from 'data/habit-tracker/study-ml';
 import sunscreen from 'data/habit-tracker/sunscreen';
+import writing from 'data/habit-tracker/writing';
 import type { HabitDefinition } from 'src/lib/habits';
 
 export const habitRegistry: HabitDefinition[] = [
@@ -80,7 +85,7 @@ export const habitRegistry: HabitDefinition[] = [
     id: 'meditation',
     label: 'meditation',
     category: 'mindfulness',
-    status: 'paused',
+    status: 'active',
     entries: meditation,
   },
   {
@@ -96,5 +101,40 @@ export const habitRegistry: HabitDefinition[] = [
     category: 'health',
     status: 'archived',
     entries: intermittentFasting,
+  },
+  {
+    id: 'hara-hachi-bu',
+    label: 'hara hachi bu',
+    category: 'health',
+    status: 'active',
+    entries: haraHachiBu,
+  },
+  {
+    id: 'writing',
+    label: 'writing',
+    category: 'learning',
+    status: 'active',
+    entries: writing,
+  },
+  {
+    id: 'spaced-repetition',
+    label: 'spaced repetition',
+    category: 'learning',
+    status: 'active',
+    entries: spacedRepetition,
+  },
+  {
+    id: 'finance-learning',
+    label: 'finance learning',
+    category: 'learning',
+    status: 'active',
+    entries: financeLearning,
+  },
+  {
+    id: 'film-learning',
+    label: 'film learning',
+    category: 'learning',
+    status: 'active',
+    entries: filmLearning,
   },
 ];
