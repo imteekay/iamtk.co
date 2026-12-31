@@ -170,6 +170,7 @@ const backWorkout = [
   { date: '2026-12-22', count: 1, level: 4 },
   { date: '2026-12-24', count: 1, level: 4 },
   { date: '2026-12-25', count: 1, level: 4 },
+  { date: '2026-12-26', count: 1, level: 4 },
   { date: '2026-12-27', count: 1, level: 4 },
   { date: '2026-12-28', count: 1, level: 4 },
   { date: '2026-12-29', count: 1, level: 4 },
